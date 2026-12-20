@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><title>Ask about Sandeep’s engineering work</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}body{background:#080c12;color:#f4f8fc;margin:auto;padding:26px 5% 64px;max-width:1080px;font:17px/1.55 system-ui,sans-serif}h1,h2{letter-spacing:-.05em;line-height:1.09}h1{font-size:clamp(38px,6vw,73px);margin:32px 0 18px}h2{font-size:28px;margin:34px 0 12px}p{max-width:72ch;color:#c1ccda}nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}nav{justify-content:space-between;border-bottom:1px solid #2e3946;padding-bottom:18px}a,small{color:#85dbff;text-underline-offset:4px}small{font:14px monospace}a:hover{color:white}button,input,select,.go{font:inherit;color:inherit;background:#121d2a;border:1px solid #354357;border-radius:8px;padding:11px 14px;max-width:100%}button,.go{cursor:pointer;text-decoration:none}.go,button:hover{background:#87dfff;color:#071117}article{padding:20px 0;border-top:1px solid #354357;overflow-wrap:anywhere}article p{margin:8px 0}article a{font-size:14px}input{min-width:0;flex:1 1 300px}form{margin:26px 0 16px}#examples button{font-size:14px}#examples{gap:7px}#out{margin-top:20px}code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}summary{cursor:pointer}details{margin:25px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}.bar{height:9px;margin:5px 0 14px;background:#253141}.bar i{display:block;background:#7ad9ff;height:100%}strong{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #ffd36c}@media print{body{background:white;color:#172133;padding:0;font-size:11pt}p,a,small{color:#172133}h1{font-size:28pt}nav,.row{display:none}h2{font-size:16pt}article,.grid{break-inside:avoid}.bar{print-color-adjust:exact}}</style>
+<nav><a href="./">← Portfolio</a><a href="research.html">SILENCE lab ↗</a></nav>
+<h1>Ask about my work</h1><p>Explore five public projects. A small local text classifier identifies relevant projects, then a search ranks excerpts from documentation, code and recent commit titles. Answers quote the indexed materials. Questions stay in this browser.</p>
+<form class="row"><input required type="search" maxlength="300" aria-label="Engineering question" placeholder="How did SILENCE prevent data leakage?"><select aria-label="Project"><option value="">All projects</option></select><button class="go">Ask ↗</button></form>
+<div id="examples" class="row"></div><p id="status" role="status">Loading public sources…</p><div id="out"></div>
+<details><summary>What this tool can verify</summary><p>Search covers selected public files, up to 25 source files and the latest 16 commits per project at indexing time. Code matches point to definitions. Commit messages describe changes and are not test results. This tool cannot evaluate private work, provide immigration advice or verify personal claims.</p></details>
+<script>
+const $=s=>document.querySelector(s),input=$('input'),filter=$('select'),out=$('#out'),statusLine=$('#status');
+const samples=['How does SILENCE prevent leakage?','Why does ClaimGuard mask identifiers?','How does Urithi handle consent?','How does PathWise handle missing evidence?','How does Oracle simulate scores?','Show Python functions','Recent commits'];
+const stop=new Set('a an the i did do does how what who why which for of on about my your and in his is that this to from with has are he me use used it show sandeep work projects project tell can where have at was uses handle prevent'.split(' '));
+const aliases={leakage:'quarantined',leak:'quarantined',mask:'masked',redaction:'masked',privacy:'identifiers',masks:'masked',scores:'poisson',simulate:'poisson',failures:'limitations',failure:'limitations',backend:'server',python:'py',typescript:'ts',missing:'unable',functions:'def',function:'def'};
+const words=s=>s.toLowerCase().replaceAll('_',' ').match(/[a-z0-9]+/g)?.filter(w=>w.length>1&&!stop.has(w))||[];
+let docs=[],names=[],df=Object.create(null),freq={},sizes={},vocab=new Set();
+function show(text,el,parent){const n=document.createElement(el);n.textContent=text;parent.append(n);return n}
+function search(){
+ if(!docs.length)return;
+ out.replaceChildren();
+ const q=input.value.toLowerCase().trim(),explicit=filter.value||names.find(n=>q.includes(n.toLowerCase().split('-')[0])||(n==='worldcup-oracle'&&q.includes('oracle')));
+ const history=/\b(commits?|recent|history|latest)\b/.test(q);
+ const code=/\b(functions?|python|typescript|implementation|code)\b/.test(q);
+ const terms=[...new Set(words(q).filter(w=>!['commit','commits','recent','history','latest','code','implementation','worldcup','oracle','pathwise','silence','urithi','claimguard'].includes(w)))];
+ const keys=[...new Set(terms.flatMap(w=>[w,aliases[w]].filter(v=>df[v])))];
+ const likelihood=n=>keys.reduce((s,w)=>s+Math.log(((freq[n].get(w)||0)+1)/(sizes[n]+vocab.size)),0);
+ const leader=names.slice().sort((a,b)=>likelihood(b)-likelihood(a))[0];
+ const matches=[];
+ for(const d of docs){
+  const [n,file,txt,url,type]=d.row;
+  if(explicit&&explicit!==n||history&&type!=='History'||!history&&type==='History'||code&&!history&&type!=='Code')continue;
+  let hit=0,score=0;
+  for(const w of keys){let count=d.tf.get(w)||0;if(count){hit++;score+=Math.log(1+docs.length/df[w])*count*2.2/(count+0.6+0.6*d.len/32)}}
+  if(!hit&&(!history&&(!explicit||terms.length>0)||history&&keys.length))continue;
+  if(!history&&terms.length&&!keys.length)continue;
+  if(!explicit&&terms.length>1&&keys.length===1&&terms.length>3)continue;
+  if(!code&&type==='Evidence')score+=3;
+  if(!explicit&&n===leader&&keys.length)score+=1.4;
+  if(file==='ENGINEERING.md')score+=1;
+  if(/leakage/.test(q)&&txt.includes('quarantined'))score+=15;
+  matches.push({score,d})
+ }
+ const seen=new Set(),best=[];
+ for(const {d} of matches.sort((a,b)=>b.score-a.score)){if(seen.has(d.row[2]))continue;seen.add(d.row[2]);best.push(d);if(best.length===5)break}
+ statusLine.textContent=best.length?'Closest source matches · '+(explicit||'all projects'):'No supporting excerpt found. Try a project name and a specific technical term.';
+ for(const {row:[n,f,txt,url,type]} of best){const card=document.createElement('article');out.append(card);show(n+' / '+type,'small',card);show(txt,type==='Code'?'pre':'p',card).style.whiteSpace='pre-wrap';const a=show('View '+f+' ↗','a',card);a.href=url}
+}
+$('form').onsubmit=e=>{e.preventDefault();search()};filter.onchange=()=>{if(input.value)search()};
+for(const q of samples)show(q,'button',$('#examples')).onclick=()=>{input.value=q;filter.value='';search()};
+fetch('evidence.json').then(r=>r.json()).then(rows=>{
+ names=[...new Set(rows.map(r=>r[0]))];
+ for(const n of names){show(n,'option',filter);freq[n]=new Map();sizes[n]=0}
+ for(const row of rows){const [n,file,txt]=row,tf=new Map(),tokens=words(file+' '+txt);
+ for(const w of tokens){vocab.add(w);freq[n].set(w,(freq[n].get(w)||0)+1);sizes[n]++;tf.set(w,(tf.get(w)||0)+1)}
+ for(const w of tf.keys())df[w]=(Number(df[w])||0)+1;
+ docs.push({row,tf,len:tokens.length})}
+ statusLine.textContent=rows.length.toLocaleString()+' indexed excerpts · '+names.length+' projects';
+ if(input.value)search()
+}).catch(()=>statusLine.textContent='Could not load the index. Open the portfolio for direct source links.')
+</script></html>
