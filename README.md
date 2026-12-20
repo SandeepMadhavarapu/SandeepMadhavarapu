@@ -8,7 +8,14 @@ I’m looking for **Summer 2027 software engineering and applied ML internships*
 
 **Where does New York City flood without anyone calling 311?** I matched FloodNet street sensors to 311 requests across **59 storms**. Of 209 floods measuring at least four inches, **76 (36%)** had no street flooding report within 500 meters during the storm or the next 24 hours.
 
-I’m testing whether those gaps can help crews decide which streets to inspect first. [Explore the data and methods →](https://github.com/SandeepMadhavarapu/SILENCE#readme)
+In the first inspection ranking test, adding 311 context improved recall by 1.6 percentage points, but the confidence interval included zero. [Explore the data and methods →](https://github.com/SandeepMadhavarapu/SILENCE#readme)
+
+<details>
+<summary>Watch the NYC flood replay interface</summary>
+
+![SILENCE interface](assets/silence.gif)
+
+</details>
 
 ### Selected projects
 
@@ -17,6 +24,8 @@ I’m testing whether those gaps can help crews decide which streets to inspect 
 <td width="50%" valign="top">
 
 #### [ClaimGuard](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) · On-device AI
+
+[![ClaimGuard evaluation](assets/claims.gif)](https://claimguard-hackathon.vercel.app/evaluation.html)
 
 I built a web and iOS tool that catches missing preauthorization references before hospitals submit claims. Patient identifiers stay on the device.
 
@@ -29,7 +38,9 @@ I built a web and iOS tool that catches missing preauthorization references befo
 
 #### [Urithi](https://github.com/SandeepMadhavarapu/urithi) · Fintech
 
-I prototyped a way for Kenyan families to claim a relative’s M-PESA balance by phone. Families can record consent and flag disputes for human review.
+[![Urithi preview](assets/urithi.gif)](https://urithi-ke.vercel.app/)
+
+I built a bilingual prototype that turns six answers into a document checklist and printable letters for families claiming a relative’s M-PESA balance.
 
 [Try the prototype ↗](https://urithi-ke.vercel.app) · [Source](https://github.com/SandeepMadhavarapu/urithi)
 
@@ -40,5 +51,12 @@ I prototyped a way for Kenyan families to claim a relative’s M-PESA balance by
 </table>
 
 **[TriAgent Radar ↗](https://triagent-radar.vercel.app/)** · I built a dashboard for international students to track internships, hackathon deadlines and OPT/CPT updates in one place.
+
+<details>
+<summary>Preview TriAgent Radar</summary>
+
+![TriAgent Radar dashboard](assets/radar.gif)
+
+</details>
 
 **Tools I use** · TypeScript · React · Python · SQL · Supabase · Firebase
