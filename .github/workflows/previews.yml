@@ -17,6 +17,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg
           npm install --no-save --ignore-scripts playwright@1.56.1
+          git clone --depth 1 https://github.com/SandeepMadhavarapu/SILENCE.git /tmp/silence
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/silence/site &
           node previews.cjs
       - uses: actions/upload-artifact@v4
         with:
