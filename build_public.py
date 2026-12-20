@@ -1,0 +1,77 @@
+"""Build the public portfolio index from a fixed list of public repositories."""
+from pathlib import Path
+from datetime import datetime, timezone
+import json, re, subprocess, urllib.request, urllib.error, urllib.parse, shutil, html
+
+owner = "SandeepMadhavarapu"
+names = ["SILENCE","ClaimGuard-Hackathon","urithi","PathWise","worldcup-oracle"]
+site = Path('public')
+stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+docs, rows = [], []
+def api(name, path):
+    url = 'https://api.github.com/repos/'+owner+'/'+name+path
+    try:
+        with urllib.request.urlopen(url,timeout=16) as f:
+            return json.load(f)
+    except (OSError,ValueError) as e:
+        print(name,path,str(e)[:100])
+        return {}
+def git(*args):
+    return subprocess.check_output(['git',*args],cwd=folder).decode('utf8','replace').strip()
+
+for name in names:
+    base = 'https://github.com/'+owner+'/'+name
+    folder = Path('/tmp')/('source-'+name)
+    subprocess.run(['git','clone','--quiet','--depth=16','--no-tags',base+'.git',str(folder)],check=True)
+    sha = git('rev-parse','HEAD')
+    branch = git('branch','--show-current')
+    files = git('ls-files').splitlines()
+    if name=='SILENCE':
+        replay=site/'replay'
+        replay.mkdir(exist_ok=True)
+        for f in ('index.html','data.json','motion.json'):
+            shutil.copyfile(folder/'site'/f,replay/f)
+        storms=json.loads((replay/'data.json').read_text())['storms']
+        assert len(storms)>0
+        print('Replay storms',len(storms))
+        (site/'research.html').write_text(Path('research.html').read_text().replace('STORM_COUNT',str(len(storms))).replace('REVISION',sha))
+    selected=[f for f in files if f.endswith(('.ts','.tsx','.py','.js','.mjs','.swift')) and re.match(r'^(lab/|evidence-review/|lib/|src/|app/|pathwise-app/lib/|tools/|tests/|ios/)',f) and not re.search('vendor|node_modules|dist/|generated|fixture|bundle|min.js|/data/',f,re.I)]
+    selected.sort(key=lambda f:(not bool(re.search('screen|pilot|ocr|privacy|engine|predict|simulat|ledger|rules|redact|mask|poisson|evaluat',f,re.I)),len(f)))
+    for f in ['README.md','ENGINEERING.md','docs/robustness.md','docs/model-notes.md','SECURITY.md']+selected[:25]:
+        p=folder/f
+        if not p.is_file() or p.is_symlink() or p.stat().st_size>180000: continue
+        lines=p.read_text(errors='replace').splitlines()
+        url=base+'/blob/'+sha+'/'+urllib.parse.quote(f)
+        if f.endswith('.md'):
+            for i,line in enumerate(lines):
+                if len(line)<36 or line.startswith(('![','[![','    ','|---','<','git clone')):continue
+                clean=re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',line).strip(' |*-').replace('**','')
+                for m in re.finditer(r'.{30,480}(?:[.!?](?= |$)|$)',clean):
+                    docs.append([name,f,m[0],url+'#L'+str(i+1),'Evidence'])
+        else:
+            for i,line in enumerate(lines):
+                if len(line)>220 or not re.search(r'^\s*(?:export |async |public |private |static )*(?:def |class |function |func |const \w+\s*=\s*\()',line): continue
+                docs.append([name,f,line.strip(),url+'#L'+str(i+1),'Code'])
+    history=git('log','--format=%H%x09%cs%x09%s').splitlines()
+    for entry in history:
+        h,date,title=entry.split('\t',2)
+        docs.append([name,'Commit · '+date,title[:175],base+'/commit/'+h,'History'])
+    runs=api(name,'/actions/runs?branch='+urllib.parse.quote(branch)+'&per_page=20').get('workflow_runs',[])
+    run=next((r for r in runs if r['head_sha']==sha and r['event']=='push' and 'codeql' not in r['name'].lower()),None)
+    check=('['+run['name'].replace('|','/')[:26]+' · '+(run['conclusion'] or run['status'])+']('+run['html_url']+')') if run else '[No push check found]('+base+'/actions)'
+    rel=api(name,'/releases?per_page=6')
+    release=next((r for r in rel if not r['prerelease'] and not r['draft']),None) if isinstance(rel,list) else None
+    tag='['+release['tag_name'].replace('|','/')+']('+release['html_url']+')' if release else ('—' if isinstance(rel,list) else 'Unavailable')
+    rows.append(f'| [{name}]({base}) | [{sha[:7]}]({base}/commit/{sha}) · {git("log","-1","--format=%cs")} | {check} | {tag} |')
+    print(name,len(selected),'source files found',len(docs),'indexed entries so far')
+(site/'evidence.json').write_text(json.dumps(docs,ensure_ascii=False))
+readme=Path('README.md')
+start,end='<!-- review:start -->','<!-- review:end -->'
+section='\n'.join([start,'','### Engineering dashboard','',f'Public default branches · {stamp} UTC · One push workflow per revision where available. A dash means no stable release was listed.','', '| Project | Latest revision | Workflow | Release |','| --- | --- | --- | --- |',*rows,'',end])
+text=readme.read_text()
+if start in text:
+    assert end in text
+    text=text.split(start)[0]+section+text.split(end,1)[1]
+else:
+    text=text.rstrip()+'\n\n'+section+'\n'
+readme.write_text(text)
