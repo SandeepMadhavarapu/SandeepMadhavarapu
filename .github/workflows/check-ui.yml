@@ -48,10 +48,18 @@ jobs:
                 await click('#labs button:nth-child(1)');
                 await click('#reveal');
                 assert.equal(await p.locator('#cells i').count(),209);
+                await p.locator('#reveal').hover();
+                assert(await p.locator('#reveal').evaluate(el=>{
+                  const s=getComputedStyle(el);
+                  return s.color!==s.backgroundColor;
+                }));
+                await click('#labs button:nth-child(1)');
                 await click('#labs button:nth-child(2)');
                 await click('#mask');
+                assert((await p.textContent('#doc')).includes(width===360?'[NAME_1]':'Sample A'));
                 await click('#labs button:nth-child(3)');
                 await click('#lang');
+                assert((await p.textContent('#pack')).includes(width===360?'Cheti':'Death'));
                 await click('#labs button:nth-child(4)');
                 await p.selectOption('#filter','Hackathons');
                 assert.equal(await p.locator('#feed p:visible').count(),1);
