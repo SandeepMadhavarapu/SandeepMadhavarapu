@@ -1,9 +1,11 @@
 name: Portfolio
 on:
+  schedule:
+    - cron: '21 9 * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['index.html', 'assets/**', '.github/workflows/site.yml']
+    paths: ['index.html','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
 permissions:
   contents: read
   pages: write
@@ -32,8 +34,78 @@ jobs:
               with Image.open(file) as image:
                   image.convert("RGB").save(file.with_suffix(".webp"),quality=92)
           PY
+      - name: Build and check public research and search pages
+        run: |
+          cp ask.html public/
+          python3 build_public.py
+          npm install --ignore-scripts --no-save playwright@1.56.1
+          python3 -m http.server 8765 --bind 127.0.0.1 -d public &
+          node <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert');
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome'});
+            try{
+              const p=await browser.newPage({reducedMotion:'reduce'});
+              p.setDefaultTimeout(12000);
+              p.on('pageerror',e=>console.log('Page error',e.message));
+              const go=path=>p.goto('http://127.0.0.1:8765/'+path,{waitUntil:'domcontentloaded'});
+              await go('research.html');
+              await p.pdf({path:'public/silence.pdf',format:'A4',margin:{top:'14mm',bottom:'14mm',left:'15mm',right:'15mm'}});
+              await go('replay/');
+              await p.waitForFunction(()=>document.querySelectorAll('#storm option').length>1);
+              for(const s of ['[data-s="2"]','[data-r="250"]','[data-s="3"]','#next']) await p.locator(s).click();
+              await go('ask.html');
+              await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('indexed'));
+              for(const b of await p.locator('#examples button').all()){
+                await b.click();
+                console.log(await b.innerText(),(await p.locator('#out').innerText()).slice(0,150));
+                assert(await p.locator('#out a').count()>0);
+              }
+              await p.fill('input','xyzzyxyzzy');
+              await p.locator('form button').click();
+              assert.equal(await p.locator('#out a').count(),0);
+            }finally{await browser.close()}
+          })()
+          JS
+          cp README.md /tmp/dashboard.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard
+          path: /tmp/dashboard.md
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  refresh:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: dashboard
+          path: /tmp/rendered
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          f=Path('README.md')
+          a,b='<!-- review:start -->','<!-- review:end -->'
+          s=f.read_text()
+          part=Path('/tmp/rendered/dashboard.md').read_text().split(a)[1].split(b)[0]
+          assert part.count('| [')>=5
+          if a in s:
+              assert b in s
+              f.write_text(s.split(a)[0]+a+part+b+s.split(b)[1])
+          else:
+              f.write_text(s.rstrip()+'\n\n'+a+part+b+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git diff --cached --quiet || (git commit -m 'Refresh public engineering dashboard' && git push)
