@@ -1,6 +1,6 @@
 ![Sandeep Madhavarapu • Software engineering and applied ML](./assets/wave.svg)
 
-**Computer Science at George Mason University** · Class of 2029 · [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
+**Computer Science at George Mason University** · Class of 2029 · [**Portfolio ↗**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/) · [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
 
 I’m looking for **Summer 2027 software engineering and applied ML internships**. I build web and mobile apps and study what real-world datasets leave out.
 
