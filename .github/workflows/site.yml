@@ -23,6 +23,15 @@ jobs:
           mkdir -p public/assets
           cp index.html public/
           cp assets/*.gif assets/wave.svg public/assets/
+          python3 -m venv /tmp/poster-env
+          /tmp/poster-env/bin/pip install Pillow==11.3.0
+          /tmp/poster-env/bin/python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          for file in Path("public/assets").glob("*.gif"):
+              with Image.open(file) as image:
+                  image.convert("RGB").save(file.with_suffix(".webp"),quality=92)
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
