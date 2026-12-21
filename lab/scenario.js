@@ -7,15 +7,16 @@ const cases=[
 ['Make the transform instantaneous','Trial quantization still takes 4.1 seconds in the recorded CPU example.','Transform and trial quantization together took about 4.24 seconds.','Which stage deserves optimization first and why?']
 ]
 if(typeof module!=='undefined'){
- const data=require('./projects.json')
+ const data=require('node:fs').existsSync(__dirname+'/projects.json')?require('./projects.json'):require('../projects.json')
  const i=Number(process.argv[2]||1)-1
  if(!cases[i])throw Error('Select project 1 through 6')
  console.log(data[i][1],cases[i][0],cases[i][1],data[i][5],data[i][6],cases[i][3], 'Illustration only', 'https://github.com/SandeepMadhavarapu/'+data[i][0])
 }else{
  const get=id=>document.getElementById(id)
- fetch('projects.json').then(r=>r.json()).then(data=>{
+ fetch('projects.json').then(r=>{if(!r.ok)throw Error('Catalog unavailable');return r.json()}).then(data=>{
  let i=0,broken=false
  function draw(){
+ get('action').disabled=false
  const [repo,name,area,question,desc,result,limit,tools,,file,flow]=data[i],c=cases[i]
  const root='https://github.com/SandeepMadhavarapu/'+repo
  for(const [id,t] of Object.entries({area,question,desc,result,limit,tools,flow,action:broken?'Reset scenario':c[0],answer:c[broken?1:2],prompt:c[3],state:broken?'Changed input':'Baseline'}))get(id).textContent=t
@@ -33,8 +34,8 @@ if(typeof module!=='undefined'){
  }
  get('period').oninput=plot
  data.slice(0,6).forEach(([repo,name],k)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{location.hash=repo};get('tabs').append(b)})
- function select(){i=Math.max(0,data.slice(0,6).findIndex(r=>r[0]===location.hash.slice(1)));broken=false;draw()}
+ function select(){i=Math.max(0,data.slice(0,6).findIndex(r=>r[0].toLowerCase()===location.hash.slice(1).toLowerCase()));broken=false;get('period').value='60';draw()}
  window.onhashchange=select;select()
- get('action').onclick=()=>{broken=!broken;draw()}
+ get('action').onclick=()=>{broken=!broken;if(!broken)get('period').value='60';draw()}
  }).catch(()=>get('question').textContent='Unable to load the catalog. Reload to retry.')
 }

@@ -48,6 +48,10 @@ for name in names:
             z.writestr('RUN.txt','Illustrative scenario only. Run node scenario.js '+str(names.index(name)+1)+' with Node.js. See REVISION.txt for full project source.')
     branch = git('branch','--show-current')
     files = git('ls-files').splitlines()
+    if name!='worldcup-oracle':
+        with zipfile.ZipFile(site/'lab'/(name+'.zip')) as archive:
+            assert archive.testzip() is None
+            assert {'README.md','engineering/results.csv','engineering/decisions/01.md','projects.json','scenario.js','REVISION.txt','RUN.txt'} <= set(archive.namelist())
     if name=='SILENCE':
         replay=site/'replay'
         replay.mkdir(exist_ok=True)
@@ -81,6 +85,7 @@ for name in names:
     response=api(name,'/actions/runs?branch='+urllib.parse.quote(branch)+'&per_page=20')
     runs=response.get('workflow_runs',[])
     latest={}
+    runs=sorted(runs,key=lambda r:r['run_number'],reverse=True)
     for run in runs:
         if run['head_sha']==sha:
             latest.setdefault((run['workflow_id'],run['event']),run)
@@ -89,6 +94,13 @@ for name in names:
         check=' · '.join("[{} · {} · {}]({})".format(re.sub(r'[^a-zA-Z0-9 ._-]','',v['name']),v['event'],v.get('conclusion') or v['status'],v['html_url']) for v in latest.values())+' · '+check
     else:
         check='No matching run in recent sample · '+check if runs else ('No runs returned · ' if 'workflow_runs' in response else 'Status unavailable · ')+check
+    if not latest and 'workflow_runs' in response:
+        changed=git('diff','--name-only','HEAD^','HEAD').splitlines() if len(history)>1 else []
+        if name=='worldcup-oracle' and git('log','-1','--format=%an')=='github-actions[bot]' and changed and all(re.fullmatch(r'public/screenshots/[^/]+[.]png',p) for p in changed):
+            parent=git('rev-parse','HEAD^')
+            prior=next((r for r in runs if r['head_sha']==parent and r['name']=='CI' and r['event']=='push'),None)
+            if prior:
+                check=f"Screenshot-only commit · [parent CI · {prior.get('conclusion') or prior['status']}]({prior['html_url']}) · [All runs]({base}/actions)"
     rel=api(name,'/releases?per_page=6')
     release=next((r for r in rel if not r['prerelease'] and not r['draft']),None) if isinstance(rel,list) else None
     tag='['+release['tag_name'].replace('|','/')+']('+release['html_url']+')' if release else ('—' if isinstance(rel,list) else 'Unavailable')

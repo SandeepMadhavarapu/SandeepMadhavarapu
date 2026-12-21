@@ -74,12 +74,21 @@ jobs:
                 for(const tab of await p.locator('#tabs button').all()){
                   await tab.click();
                   await p.waitForFunction(()=>document.activeElement.getAttribute('aria-pressed')==='true');
+                  const pack=await p.locator('#pack').getAttribute('href');
+                  const res=await p.request.get('http://127.0.0.1:8765/lab/'+pack);
+                  assert(res.ok() && (await res.body()).subarray(0,2).toString()==='PK');
                   await p.click('#action');
                   assert.equal(await p.textContent('#state'),'Changed input');
                   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
                   await p.click('#action');
                 }
               }
+              await go('lab/#ANGSTROM-LAB');
+              await p.waitForSelector('#period');
+              await p.fill('#period','100');
+              await p.click('#action');
+              await p.click('#action');
+              assert.equal(await p.inputValue('#period'),'60');
               await go('research.html');
               await p.pdf({path:'public/silence.pdf',format:'A4',margin:{top:'14mm',bottom:'14mm',left:'15mm',right:'15mm'}});
               await go('replay/');
