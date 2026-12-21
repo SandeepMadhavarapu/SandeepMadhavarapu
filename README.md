@@ -4,6 +4,8 @@
 
 I’m looking for **Summer 2027 software engineering and applied ML internships**. I build web and mobile apps and study what real-world datasets leave out.
 
+[**Ask about my engineering work →**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/ask.html) · [Research brief](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/research.html) · [Explore 27 storms](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) · [PDF](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/silence.pdf)
+
 ### Current research  /  [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE)
 
 **Where does New York City flood without anyone calling 311?** I matched FloodNet street sensors to 311 requests across **59 storms**. Of 209 floods measuring at least four inches, **76 (36%)** had no street flooding report within 500 meters during the storm or the next 24 hours.
