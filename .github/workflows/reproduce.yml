@@ -1,0 +1,70 @@
+name: Reproduce flagship tests
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/reproduce.yml']
+  schedule:
+    - cron: '37 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  SILENCE:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: SandeepMadhavarapu/SILENCE
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          git rev-parse HEAD
+          python -m pip install -e . 'pytest>=8,<10'
+          python -m pytest tests benchmark -q
+  ClaimGuard-Hackathon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: SandeepMadhavarapu/ClaimGuard-Hackathon
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: |
+          git rev-parse HEAD
+          node --version
+          node --experimental-vm-modules --test "evidence-review/*.test.mjs" "tools/*.test.mjs"
+  urithi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: SandeepMadhavarapu/urithi
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: |
+          git rev-parse HEAD
+          npm ci
+          npm test
+  PathWise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: SandeepMadhavarapu/PathWise
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: |
+          git rev-parse HEAD
+          cd pathwise-app && npm ci
+          cd pathwise-app && npm test && npm run typecheck
