@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['index.html','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
+    paths: ['index.html','studio.cjs','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
 permissions:
   contents: read
   pages: write
@@ -40,6 +40,7 @@ jobs:
           python3 build_public.py
           npm install --ignore-scripts --no-save playwright@1.56.1
           python3 -m http.server 8765 --bind 127.0.0.1 -d public &
+          node studio.cjs
           node <<'JS'
           const {chromium}=require('playwright'),assert=require('node:assert');
           (async()=>{
