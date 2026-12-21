@@ -122,10 +122,10 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 **Recent engineering changes**
 
 <!-- recent:start -->
+- 2026-12-21 · [PathWise](https://github.com/SandeepMadhavarapu/PathWise/commit/88c095dec51360080f6e95c3f96c64c83188a057) — Gate dependency updates on tests, production build and high severity audit
 - 2026-12-21 · [urithi](https://github.com/SandeepMadhavarapu/urithi/commit/c0d5ae10bc9c8cd69b0eec04fa049703a34df28b) — Account for replenished slots in local container test and reject unexpected statuses
 - 2026-12-21 · [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE/commit/5256e16024706c6b3f714bffe16e5043389c6c9c) — Document clean setup, test scope and Codespaces entry
 - 2026-12-21 · [ClaimGuard-Hackathon](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/commit/1e38d7835dea085465d321ad8025e13bf08e46a8) — Prepare a reproducible workspace with the tested runtime and install step
-- 2026-12-21 · [PathWise](https://github.com/SandeepMadhavarapu/PathWise/commit/3cbd05ace274cfb0f4acfef492f7f6a2b16014f1) — Run documented tests on pushes and pull requests
 <!-- recent:end -->
 
 
