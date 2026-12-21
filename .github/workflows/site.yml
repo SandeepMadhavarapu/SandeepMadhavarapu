@@ -47,7 +47,7 @@ jobs:
       - name: Build and check public research and search pages
         run: |
           cp ask.html public/
-          python3 build_public.py
+          GH_TOKEN=${{ github.token }} python3 build_public.py
           python3 os/collect.py
           npm install --ignore-scripts --no-save playwright@1.56.1 axe-core@4.10.3
           python3 -m http.server 8765 --bind 127.0.0.1 -d public &
@@ -109,6 +109,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      - run: sleep 12
       - id: deployment
         uses: actions/deploy-pages@v4
 

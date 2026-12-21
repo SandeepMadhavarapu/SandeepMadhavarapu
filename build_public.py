@@ -1,7 +1,7 @@
 """Build the public portfolio index from a fixed list of public repositories."""
 from pathlib import Path
 from datetime import datetime, timezone
-import json, re, subprocess, urllib.request, urllib.error, urllib.parse, shutil, html
+import os, json, re, subprocess, urllib.request, urllib.error, urllib.parse, shutil, html
 
 owner = "SandeepMadhavarapu"
 names = ["SILENCE","ClaimGuard-Hackathon","urithi","PathWise","angstrom-lab","AAC","worldcup-oracle"]
@@ -20,7 +20,10 @@ evidence = {
 def api(name, path):
     url = 'https://api.github.com/repos/'+owner+'/'+name+path
     try:
-        with urllib.request.urlopen(url,timeout=16) as f:
+        req=urllib.request.Request(url,headers={'User-Agent':'public-project-index'})
+        if os.getenv('GH_TOKEN'):
+            req.add_header('Authorization','Bearer '+os.environ['GH_TOKEN'])
+        with urllib.request.urlopen(req,timeout=16) as f:
             return json.load(f)
     except (OSError,ValueError) as e:
         print(name,path,str(e)[:100])
@@ -75,7 +78,8 @@ for name in names:
     for entry in history:
         h,date,title=entry.split('\t',2)
         docs.append([name,'Commit · '+date,title[:175],base+'/commit/'+h,'History'])
-    runs=api(name,'/actions/runs?branch='+urllib.parse.quote(branch)+'&per_page=20').get('workflow_runs',[])
+    response=api(name,'/actions/runs?branch='+urllib.parse.quote(branch)+'&per_page=20')
+    runs=response.get('workflow_runs',[])
     latest={}
     for run in runs:
         if run['head_sha']==sha:
@@ -84,7 +88,7 @@ for name in names:
     if latest:
         check=' · '.join("[{} · {} · {}]({})".format(re.sub(r'[^a-zA-Z0-9 ._-]','',v['name']),v['event'],v.get('conclusion') or v['status'],v['html_url']) for v in latest.values())+' · '+check
     else:
-        check='No matching run in recent sample · '+check if runs else 'No runs returned · '+check
+        check='No matching run in recent sample · '+check if runs else ('No runs returned · ' if 'workflow_runs' in response else 'Status unavailable · ')+check
     rel=api(name,'/releases?per_page=6')
     release=next((r for r in rel if not r['prerelease'] and not r['draft']),None) if isinstance(rel,list) else None
     tag='['+release['tag_name'].replace('|','/')+']('+release['html_url']+')' if release else ('—' if isinstance(rel,list) else 'Unavailable')
