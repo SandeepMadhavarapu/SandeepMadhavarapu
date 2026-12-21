@@ -7,6 +7,13 @@ I build software that helps people make decisions with incomplete information. M
 
 [**Résumé**](RESUME.md)　 [Engineering passport](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/passport/)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
 
+**Hollow Twin · Four merged contributions**  
+[Backend API](https://github.com/anudeep-bonagiri/hollow-twin/pull/1) · [Clock and sensor validation](https://github.com/anudeep-bonagiri/hollow-twin/pull/6) · [ESP32 firmware](https://github.com/anudeep-bonagiri/hollow-twin/pull/8) · [Watch polling fix](https://github.com/anudeep-bonagiri/hollow-twin/pull/9)
+
+Before the first check-in, the watch polled every 2.5 seconds and got a 404. I changed a valid empty group to return `200 []`, kept missing input at `400`, and added three regression tests.
+
+[**Break my project**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/lab/) · Try six simulated failure scenarios or [explore thermal waves](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/lab/#angstrom-lab).
+
 ## Selected work
 
 [Watch the 80-second film](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#film) · [Skip to 14 more projects ↓](#more-work)

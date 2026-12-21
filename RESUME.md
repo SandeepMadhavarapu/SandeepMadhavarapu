@@ -29,6 +29,15 @@ Software engineering and applied ML · Seeking Summer 2027 internships
 
 - Built a dashboard for international students combining internship listings, hackathon deadlines and OPT/CPT updates.
 
+## Collaborative engineering
+
+**Hollow Twin · Four merged contributions**  
+[Backend API](https://github.com/anudeep-bonagiri/hollow-twin/pull/1) · [Clock and sensor validation](https://github.com/anudeep-bonagiri/hollow-twin/pull/6) · [ESP32 firmware](https://github.com/anudeep-bonagiri/hollow-twin/pull/8) · [Watch polling fix](https://github.com/anudeep-bonagiri/hollow-twin/pull/9)
+
+Before the first check-in, the watch polled every 2.5 seconds and got a 404. I changed a valid empty group to return `200 []`, kept missing input at `400`, and added three regression tests.
+
+Firmware was checked with stand-in headers. Physical hardware remains unverified.
+
 ## Tools
 
 TypeScript · React · Python · SQL · Supabase · Firebase

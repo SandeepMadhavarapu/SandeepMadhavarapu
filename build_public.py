@@ -4,11 +4,13 @@ from datetime import datetime, timezone
 import json, re, subprocess, urllib.request, urllib.error, urllib.parse, shutil, html
 
 owner = "SandeepMadhavarapu"
-names = ["SILENCE","ClaimGuard-Hackathon","urithi","PathWise","worldcup-oracle"]
+names = ["SILENCE","ClaimGuard-Hackathon","urithi","PathWise","angstrom-lab","AAC","worldcup-oracle"]
 site = Path('public')
 stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d')
 docs, rows, releases = [], [], []
 evidence = {
+    'angstrom-lab': ('Simulated thermal sweep','README.md#results'),
+    'AAC': ('CPU measurement','README.md'),
     'SILENCE': ('76 of 209 without reports', 'docs/robustness.md'),
     'ClaimGuard-Hackathon': ('Held-out OCR evaluation', 'evaluation/heldout'),
     'urithi': ('Ledger and consent checks', 'README.md#test-it'),
@@ -31,6 +33,16 @@ for name in names:
     folder = Path('/tmp')/('source-'+name)
     subprocess.run(['git','clone','--quiet','--depth=80','--no-tags',base+'.git',str(folder)],check=True)
     sha = git('rev-parse','HEAD')
+    import zipfile
+    if name!='worldcup-oracle':
+        with zipfile.ZipFile(site/'lab'/(name+'.zip'),'w',zipfile.ZIP_DEFLATED) as z:
+            z.writestr('REVISION.txt',base+'/tree/'+sha+'\n')
+            for path in ['README.md','engineering/results.csv','engineering/decisions/01.md']:
+                if (folder/path).is_file():
+                    z.write(folder/path,path)
+            for path in ['scenario.js','projects.json']:
+                z.write(site/'lab'/path,path)
+            z.writestr('RUN.txt','Illustrative scenario only. Run node scenario.js '+str(names.index(name)+1)+' with Node.js. See REVISION.txt for full project source.')
     branch = git('branch','--show-current')
     files = git('ls-files').splitlines()
     if name=='SILENCE':
