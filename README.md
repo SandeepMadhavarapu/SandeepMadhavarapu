@@ -10,7 +10,7 @@ I build software that helps people make decisions with incomplete information. M
 **Hollow Twin · Four merged contributions**  
 [Backend API](https://github.com/anudeep-bonagiri/hollow-twin/pull/1) · [Clock and sensor validation](https://github.com/anudeep-bonagiri/hollow-twin/pull/6) · [ESP32 firmware](https://github.com/anudeep-bonagiri/hollow-twin/pull/8) · [Watch polling fix](https://github.com/anudeep-bonagiri/hollow-twin/pull/9)
 
-Before the first check-in, the watch polled every 2.5 seconds and got a 404. I changed a valid empty group to return `200 []`, kept missing input at `400`, and added three regression tests.
+Before the first check-in, the watch polled every 2.5 seconds and got a 404. I updated the API to return an empty list (`200 []`) for a valid group with no readings. Missing input still returns `400`. I added three regression tests.
 
 [**Break my project**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/lab/) · Try six simulated failure scenarios or [explore thermal waves](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/lab/#angstrom-lab).
 

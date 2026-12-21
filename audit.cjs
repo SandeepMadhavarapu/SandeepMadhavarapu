@@ -1,6 +1,13 @@
 const fs=require('fs'),assert=require('node:assert'),{chromium}=require('playwright')
 const profile='https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/',owner='SandeepMadhavarapu'
 const demos=[['silence',profile+'replay/',/storm/i],['claims','https://claimguard-hackathon.vercel.app/evaluation.html',/claim|evaluation/i],['urithi','https://urithi-ke.vercel.app/',/urithi/i],['radar','https://triagent-radar.vercel.app/',/radar/i],['PathWise','https://path-wise-amber.vercel.app/',/pathwise|student/i]]
+const catalog=JSON.parse(fs.readFileSync('projects.json','utf8'))
+for(const [repo,pattern] of [['angstrom-lab',/angstrom|ångström|diffusivity/i],['worldcup-oracle',/world ?cup|calibration/i],['impiricus',/mediz|impiricus|clinical/i]]){
+ const row=catalog.find(r=>r[0]===repo)
+ assert(row&&row[8].startsWith('https://'))
+ demos.push([repo,row[8],pattern])
+}
+demos.push(['lab',profile+'lab/',/Break my project/i])
 const problems=[]
 async function check(name,test){
  try{const verified=await test();console.log(verified===false?'CHECK UNVERIFIED':'CHECK OK',name)}catch(e){console.error('CHECK FAIL',name,e.message.slice(0,140));problems.push(name)}
@@ -15,6 +22,11 @@ for(let [id,url,pattern] of demos)await check(id,async()=>{
  assert(r.ok(),String(r.status()))
  await p.waitForFunction(()=>document.body.innerText.trim().length>160,null,{timeout:12000})
  assert(pattern.test(await p.title()+' '+await p.locator('body').innerText()))
+ if(id==='lab'){
+   await p.waitForSelector('#tabs button',{timeout:10000})
+   assert.equal(await p.locator('#tabs button').count(),6)
+   assert(await p.locator('#action').isEnabled())
+ }
  if(id==='silence')await p.waitForFunction(()=>document.querySelectorAll('#storm option').length>1,null,{timeout:8000})
  }finally{await p.close()}
 })
