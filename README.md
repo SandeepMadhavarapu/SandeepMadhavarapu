@@ -4,9 +4,20 @@
 
 [**Résumé**](RESUME.md)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)　 [Ask about my work](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/ask.html)　 [Engineering journal](showcase/journal.md)
 
-[**30-second overview**](RESUME.md) · [Research lab](FIELD.md#research-lab) · [Failure museum](FIELD.md#failure-museum) · [System diagrams](FIELD.md#engineering-x-rays)
+[Research lab](FIELD.md#research-lab) · [Failure museum](FIELD.md#failure-museum) · [System diagrams](FIELD.md#engineering-x-rays)
 
-I build web and mobile tools for healthcare, finance and education. My research looks at what public data misses.
+<details>
+<summary>30-second recruiter overview</summary>
+
+I build web and mobile tools and study gaps in public data.
+
+- **ML research** · [SILENCE](FIELD.md#research-lab) found 76 qualifying floods without nearby 311 reports.
+- **AI engineering** · [ClaimGuard](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) checks hospital documents locally and defers uncertain cases.
+- **Full-stack development** · [TriAgent Radar](https://triagent-radar.vercel.app/) tracks internships, hackathons and student policy updates.
+
+[Contact me on LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
+
+</details>
 
 ### [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE) · Where does NYC flood without a 311 report?
 
@@ -98,7 +109,28 @@ Eleven rule engines evaluate a single student timeline. When evidence is missing
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="showcase/network-dark.svg">
-  <img width="100%" alt="28-day activity by project. Larger nodes and faster pulses indicate more commits." src="showcase/network-light.svg"><!-- review:start -->
+  <img width="100%" alt="28-day activity by project. Larger nodes and faster pulses indicate more commits." src="showcase/network-light.svg"></picture>
+
+[SILENCE](https://github.com/SandeepMadhavarapu/SILENCE) · [ClaimGuard](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) · [Urithi](https://github.com/SandeepMadhavarapu/urithi) · [PathWise](https://github.com/SandeepMadhavarapu/PathWise) · [Weekly changes](showcase/journal.md)
+
+</details>
+
+<details>
+<summary>Explore the 26-week contribution skyline</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="showcase/skyline-dark.svg">
+  <img width="100%" alt="26 weeks of GitHub contributions, with one tower per day" src="showcase/skyline-light.svg">
+</picture>
+
+[Inspect individual days on the interactive skyline](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#updates)
+
+</details>
+
+<details>
+<summary>Check current builds, test runs and evaluation results</summary>
+
+<!-- review:start -->
 
 ### Engineering dashboard
 
