@@ -1,0 +1,17 @@
+{
+  "name": "ClaimGuard-Hackathon",
+  "revision": "075dbdd831b34903a3874843a16d3b2f0128108b",
+  "day": "2026-12-21",
+  "source": "README.md",
+  "languages": {
+    "py": 51409,
+    "mjs": 258915,
+    "js": 1934,
+    "swift": 139992
+  },
+  "branches": 740,
+  "tests": 12,
+  "imports": 43,
+  "files": 3237,
+  "digest": "834cf1b78afdcb5d747e5dbc15235940240553cf36367f03e5ffce6360a66176"
+}
