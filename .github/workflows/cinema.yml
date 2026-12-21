@@ -2,7 +2,8 @@ name: Build project cinema
 on:
   workflow_dispatch:
   push:
-    paths: ['cinema.cjs','projects.json','.github/workflows/cinema.yml']
+    branches: [main]
+    paths: ['showcase/*.webp','cinema.cjs','projects.json','.github/workflows/cinema.yml']
 permissions:
   contents: read
 jobs:
@@ -24,6 +25,7 @@ jobs:
           path: reel/
   publish:
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
     needs: render
     permissions:
       contents: write
@@ -31,6 +33,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           name: reel
@@ -38,5 +41,6 @@ jobs:
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --quiet "${{ github.sha }}" HEAD -- cinema.cjs projects.json showcase/ || exit 1
           git add reel
-          git diff --cached --quiet || (git commit -m 'Publish ten 8-second chapters and the complete 80-second film' && git pull --rebase && git push)
+          git diff --cached --quiet || (git commit -m 'Publish twenty 8-second chapters and the complete 80-second film' && git push)
