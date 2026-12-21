@@ -29,7 +29,7 @@ jobs:
         run: |
           set -eu
           for id in silence claims urithi radar; do
-            ffmpeg -v error -y -i assets/$id.gif -t 9 -filter_complex "fps=10,scale=720:-2,pad=iw+24:ih+34:12:22:color=0x090d13,drawbox=x=12:y=10:w=32:h=2:color=0xb7d9ff:t=fill,fade=in:d=0.4,split[a][b];[a]palettegen=max_colors=160[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" -loop 0 field/$id.gif
+            ffmpeg -v error -y -i assets/$id.gif -t 9 -filter_complex "fps=10,scale=720:-2,pad=iw+24:ih+34:12:22:color=0x141715,drawbox=x=12:y=10:w=32:h=2:color=0xf0b17c:t=fill,fade=in:d=0.4,split[a][b];[a]palettegen=max_colors=160[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" -loop 0 field/$id.gif
             test "$(identify -ping -format '%n\n' field/$id.gif | head -1)" -gt 1
           done
           du -h field/*
