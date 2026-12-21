@@ -24,11 +24,11 @@ for(let [id] of demos.slice(0,4))await check(id+' freshness',async()=>{
  let age=Date.now()-Date.parse(report[id])
  assert(age>=0&&age<48*3600000,'No successful screenshot within 48 hours')
  let r=await fetch(profile+'assets/'+id+'.webp')
- assert(r.ok()&&(await r.arrayBuffer()).byteLength>5000)
+ assert(r.ok&&(await r.arrayBuffer()).byteLength>5000)
  assert(fs.statSync('showcase/'+id+'.webp').size>5000)
 })
 const urls=new Set()
-for(let f of ['README.md','RESUME.md','FIELD.md','showcase/journal.md','field/timeline.md']){
+for(let f of ['README.md','RESUME.md','FIELD.md','field/metrics.md','showcase/journal.md','field/timeline.md']){
  if(!fs.existsSync(f)){problems.push(f);continue}
  const md=fs.readFileSync(f,'utf8')
  for(let m of md.matchAll(/\]\(([^)\s]+)\)|src(?:set)?="([^"]+)"/g)){
