@@ -67,6 +67,25 @@ jobs:
                 assert((await p.textContent('#boundary')).includes('masked'));
                 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
               }
+              const root='https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/';
+              for(const path of ['research.html','ask.html']){
+                await p.goto(root+path,{waitUntil:'domcontentloaded'});
+                for(const width of [320,390,1440]){
+                  await p.setViewportSize({width,height:850});
+                  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+                }
+              }
+              await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('indexed'));
+              for(const b of await p.locator('#examples button').all()){
+                await b.click();
+                assert((await p.locator('#out a').first().getAttribute('href')).startsWith('https://github.com/SandeepMadhavarapu/'));
+              }
+              const pdf=await p.request.get(root+'silence.pdf');
+              assert(pdf.ok()&&(await pdf.body()).toString('ascii',0,4)==='%PDF');
+              await p.goto(root+'replay/',{waitUntil:'domcontentloaded'});
+              await p.waitForFunction(()=>document.querySelectorAll('#storm option').length>1);
+              for(const s of ['[data-s="2"]','[data-r="250"]','[data-s="3"]','#next'])await click(s);
+              console.log('Public replay, PDF and Q&A passed');
               assert.deepEqual(errors,[]);
             }finally{await browser.close()}
           })();
