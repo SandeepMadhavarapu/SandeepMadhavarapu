@@ -1,0 +1,38 @@
+name: Profile health
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '31 13 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/audit.yml','metrics.cjs','audit.cjs','FIELD.md','README.md']
+concurrency: profile-health
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - run: node metrics.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add field/metrics.md
+          git diff --cached --quiet || (git commit -m 'Refresh published engineering measurements' && git pull --rebase && git push)
+  monitor:
+    needs: evidence
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-save playwright@1.56.1
+      - run: node audit.cjs
