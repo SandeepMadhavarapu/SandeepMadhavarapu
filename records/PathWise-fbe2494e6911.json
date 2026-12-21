@@ -1,0 +1,17 @@
+{
+  "name": "PathWise",
+  "revision": "fbe2494e69113d098135dd8b0b8eab76f452c503",
+  "day": "2026-12-21",
+  "source": "README.md",
+  "languages": {
+    "js": 55819,
+    "tsx": 356042,
+    "ts": 558649,
+    "mjs": 11390
+  },
+  "branches": 641,
+  "tests": 9,
+  "imports": 297,
+  "files": 197,
+  "digest": "9dfb55df9f374d99f9ab2ee0fc2b698065c58c6bdbd54d877d4e4cbb6d449da3"
+}
