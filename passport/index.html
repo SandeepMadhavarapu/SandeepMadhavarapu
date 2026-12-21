@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering passport · Sandeep Madhavarapu</title>
+<meta name="description" content="Six engineering decisions with links to the tests, measurements and limitations behind them.">
+<style>
+*{box-sizing:border-box}
+body{--bg:#f7f4ec;--fg:#1c201d;--accent:#863912;--rule:#bcb9ae;margin:auto;width:min(92%,960px);background:var(--bg);color:var(--fg);font:17px/1.52 system-ui,sans-serif;padding:24px 0 56px}
+@media screen and (prefers-color-scheme:dark){body{--bg:#141715;--fg:#f7f4ec;--accent:#f0b17c;--rule:#505650}}
+a{color:var(--accent);text-underline-offset:4px}
+nav,footer,.line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer{font-size:15px}
+header{padding:46px 0 28px}
+h1{font:normal clamp(34px,7.4vw,80px)/1.04 Georgia,serif;letter-spacing:-.055em;margin:18px 0;overflow-wrap:anywhere}
+small,.line{font:600 13px/1.5 ui-monospace,monospace;color:var(--accent);letter-spacing:.05em;text-transform:uppercase}
+p{margin:8px 0;max-width:68ch}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;border-top:1px solid var(--rule);padding:22px 0;break-inside:avoid}
+h2{font:normal 29px/1.1 Georgia,serif;margin:6px 0}
+article a{font-size:.88em;font-weight:600}
+footer{border-top:2px solid;padding-top:18px}
+@media(max-width:650px){article{display:block}h2{font-size:26px}nav a,footer a{padding:6px 0}}
+@page{size:letter;margin:13mm}
+@media print{body{width:100%;font-size:10.5pt;padding:0}nav{display:none}header{padding:0 0 12px}h1{font-size:35pt;margin:7px 0}article{padding:10px 0;display:grid}h2{font-size:16pt}p{margin:3px 0}small,.line,footer{font-size:9pt}footer{padding-top:9px}}
+</style></head>
+<body>
+<nav><a href="../">← Portfolio</a><a href="../atlas/">All 20 projects</a><a href="sandeep-engineering.pdf" download>Download PDF ↓</a></nav>
+<main><header>
+<div class="line"><span>SM / Engineering passport</span><span>Summer 2027 internships</span></div>
+<h1>Sandeep Madhavarapu</h1>
+<p>Computer Science · George Mason University · Class of 2029</p>
+<p>I build software for decisions under uncertainty. These six projects show how I test what a system can tell us and when it should stop.</p>
+</header>
+<article><div><small>01 / ML evaluation</small><h2>SILENCE</h2></div><div><p>I held out entire storms when testing flood rankings. Of 209 sensor events, 76 had no matching 311 report within 500 m during the storm or the next 24 hours.</p><a href="https://github.com/SandeepMadhavarapu/SILENCE/blob/HEAD/docs/robustness.md">Inspect the matching rules ↗</a></div></article>
+<article><div><small>02 / On-device AI</small><h2>ClaimGuard</h2></div><div><p>On a synthetic benchmark, ClaimGuard made 109 correct suggestions across 170 targets and withheld all 130 cases that required a hold. These results cover the test set only.</p><a href="https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/tree/HEAD/evaluation/heldout">Read the evaluation ↗</a></div></article>
+<article><div><small>03 / Fintech</small><h2>Urithi</h2></div><div><p>I modeled disputed inheritance claims as a separate review state. In the simulation, a dispute stops the transfer before money moves.</p><a href="https://github.com/SandeepMadhavarapu/urithi/blob/HEAD/README.md#test-it">Try a contested claim ↗</a></div></article>
+<article><div><small>04 / Rules engines</small><h2>PathWise</h2></div><div><p>PathWise leaves decisions open when evidence is missing. Its verification table covers 456 assertions across six suites for 11 rule engines.</p><a href="https://github.com/SandeepMadhavarapu/PathWise/blob/HEAD/README.md#verification">Check the assertions ↗</a></div></article>
+<article><div><small>05 / Scientific computing</small><h2>Angstrom Lab</h2></div><div><p>I tested the estimator against a known value before trusting its output. One simulated aluminium sweep recovered that value to within 0.02%.</p><a href="https://github.com/SandeepMadhavarapu/angstrom-lab/blob/HEAD/README.md#results">Review the simulation ↗</a></div></article>
+<article><div><small>06 / Performance</small><h2>AAC Lab</h2></div><div><p>I timed the audio stages separately. On a two-thread CPU batch of 80 seconds of stereo audio, trial quantization took 4.1 seconds versus 143 ms for the transform.</p><a href="https://github.com/SandeepMadhavarapu/AAC/blob/HEAD/README.md">Inspect the benchmark ↗</a></div></article>
+</main>
+<footer><a href="https://github.com/SandeepMadhavarapu">github.com/SandeepMadhavarapu</a><a href="https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/blob/main/RESUME.md">Résumé</a><a href="https://www.linkedin.com/in/sandeep-madhavarapu/">LinkedIn</a></footer></body></html>
