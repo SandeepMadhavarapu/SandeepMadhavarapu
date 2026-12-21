@@ -1,11 +1,10 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="showcase/signature-dark.svg">
-  <img width="100%" alt="Sandeep Madhavarapu · Software engineering and applied machine learning" src="showcase/signature-light.svg">
-</picture>
+![SM · Sandeep Madhavarapu · Software engineering and applied ML](field/identity.gif)
 
 **Seeking Summer 2027 SWE and ML internships** · Computer Science at George Mason University · 2029
 
 [**Résumé**](RESUME.md)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)　 [Ask about my work](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/ask.html)　 [Engineering journal](showcase/journal.md)
+
+[**30-second overview**](RESUME.md) · [Research lab](FIELD.md#research-lab) · [Failure museum](FIELD.md#failure-museum) · [System diagrams](FIELD.md#engineering-x-rays)
 
 I build web and mobile tools for healthcare, finance and education. My research looks at what public data misses.
 
@@ -81,31 +80,25 @@ The dashboard groups opportunities and policy updates by topic so students can c
 
 **Tools I use** · TypeScript · React · Python · SQL · Supabase · Firebase
 
+#### [PathWise](https://github.com/SandeepMadhavarapu/PathWise)
+
+Eleven rule engines evaluate a single student timeline. When evidence is missing, the result can stay unresolved.
+
+[Watch the project clips](FIELD.md#project-screenings) · [See the project timeline](field/timeline.md) · [Nairobi to Fairfax](FIELD.md#places)
+
 ### Engineering activity
+
+[![Engineering fingerprint based on language mix and activity](field/signal.gif)](FIELD.md#digital-fingerprint)
+
+[How to read the fingerprint](FIELD.md#digital-fingerprint) · [Test and benchmark reports](field/metrics.md) · [Profile health](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/audit.yml)
+
+<details>
+<summary>View daily commit counts by project</summary>
+
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="showcase/network-dark.svg">
-  <img width="100%" alt="28-day activity by project. Larger nodes and faster pulses indicate more commits." src="showcase/network-light.svg">
-</picture>
-
-[SILENCE](https://github.com/SandeepMadhavarapu/SILENCE) · [ClaimGuard](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) · [Urithi](https://github.com/SandeepMadhavarapu/urithi) · [PathWise](https://github.com/SandeepMadhavarapu/PathWise) · [Weekly changes](showcase/journal.md)
-
-<details>
-<summary>Explore the 26-week contribution skyline</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="showcase/skyline-dark.svg">
-  <img width="100%" alt="26 weeks of GitHub contributions, with one tower per day" src="showcase/skyline-light.svg">
-</picture>
-
-[Inspect individual days on the interactive skyline](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#updates)
-
-</details>
-
-<details>
-<summary>Check current builds, test runs and evaluation results</summary>
-
-<!-- review:start -->
+  <img width="100%" alt="28-day activity by project. Larger nodes and faster pulses indicate more commits." src="showcase/network-light.svg"><!-- review:start -->
 
 ### Engineering dashboard
 
