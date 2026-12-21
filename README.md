@@ -122,10 +122,10 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 **Recent engineering changes**
 
 <!-- recent:start -->
-- 2026-12-21 · [PathWise](https://github.com/SandeepMadhavarapu/PathWise/commit/88c095dec51360080f6e95c3f96c64c83188a057) — Gate dependency updates on tests, production build and high severity audit
+- 2026-12-21 · [AAC](https://github.com/SandeepMadhavarapu/AAC/commit/62286b23d3b09605385121417fb5bf98267b0514) — Run AAC CPU tests on each push and pull request
+- 2026-12-21 · [PathWise](https://github.com/SandeepMadhavarapu/PathWise/commit/ca6734eeb8ac8ebf29817a6814d52ef525d6bfc5) — Require every test, lint, type and build check before manifest updates
 - 2026-12-21 · [urithi](https://github.com/SandeepMadhavarapu/urithi/commit/c0d5ae10bc9c8cd69b0eec04fa049703a34df28b) — Account for replenished slots in local container test and reject unexpected statuses
 - 2026-12-21 · [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE/commit/5256e16024706c6b3f714bffe16e5043389c6c9c) — Document clean setup, test scope and Codespaces entry
-- 2026-12-21 · [ClaimGuard-Hackathon](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/commit/1e38d7835dea085465d321ad8025e13bf08e46a8) — Prepare a reproducible workspace with the tested runtime and install step
 <!-- recent:end -->
 
 
