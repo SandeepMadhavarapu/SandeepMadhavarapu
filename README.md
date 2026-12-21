@@ -1,67 +1,109 @@
-![Sandeep Madhavarapu • Software engineering and applied ML](./assets/wave.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="showcase/signature-dark.svg">
+  <img width="100%" alt="Sandeep Madhavarapu · Software engineering and applied machine learning" src="showcase/signature-light.svg">
+</picture>
 
-**Computer Science at George Mason University** · Class of 2029 · [**Portfolio ↗**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/) · [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
+**Seeking Summer 2027 SWE and ML internships** · Computer Science at George Mason University · 2029
 
-I’m looking for **Summer 2027 software engineering and applied ML internships**. I build web and mobile apps and study what real-world datasets leave out.
+[**Résumé**](RESUME.md)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)　 [Ask about my work](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/ask.html)　 [Engineering journal](showcase/journal.md)
 
-[**Ask about my engineering work →**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/ask.html) · [Research brief](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/research.html) · [Explore 27 storms](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) · [PDF](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/silence.pdf)
+I build web and mobile tools for healthcare, finance and education. My research looks at what public data misses.
 
-### Current research  /  [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE)
+### [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE) · Where does NYC flood without a 311 report?
 
-**Where does New York City flood without anyone calling 311?** I matched FloodNet street sensors to 311 requests across **59 storms**. Of 209 floods measuring at least four inches, **76 (36%)** had no street flooding report within 500 meters during the storm or the next 24 hours.
+Across 59 storms, **76 of 209 floods at least four inches deep** had no street flooding report within 500 meters during the storm or the following 24 hours.
 
-In the first inspection ranking test, adding 311 context improved recall by 1.6 percentage points, but the confidence interval included zero. [Explore the data and methods →](https://github.com/SandeepMadhavarapu/SILENCE#readme)
+[![Explore the SILENCE storm replay](showcase/silence.webp)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/)
+
+[Explore 27 storms](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) · [Research brief](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/research.html) · [PDF](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/silence.pdf)
 
 <details>
-<summary>Watch the NYC flood replay interface</summary>
+<summary>How I matched reports to sensors and tested the result</summary>
 
-![SILENCE interface](assets/silence.gif)
+![FloodNet and 311 to storm matching to reporting gaps](https://github.com/SandeepMadhavarapu/SILENCE/raw/HEAD/docs/project-banner.svg)
+
+Adding 311 context improved recall by 1.6 percentage points in the first inspection ranking test, but the confidence interval included zero. [Read the robustness checks](https://github.com/SandeepMadhavarapu/SILENCE/blob/HEAD/docs/robustness.md).
+
+![Storm replay demo](assets/silence.gif)
 
 </details>
 
 ### Selected projects
 
-<table>
-<tr>
-<td width="50%" valign="top">
+#### [ClaimGuard](https://claimguard-hackathon.vercel.app/evaluation.html) · [Source](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon)
 
-#### [ClaimGuard](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) · On-device AI
-
-[![ClaimGuard evaluation](assets/claims.gif)](https://claimguard-hackathon.vercel.app/evaluation.html)
-
-I built a web and iOS tool that catches missing preauthorization references before hospitals submit claims. Patient identifiers stay on the device.
-
-[Watch the demo ↗](https://youtu.be/xeK5fRvlBDI) · [Source](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon)
-
-[![Web tests](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/actions/workflows/web-tests.yml/badge.svg)](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/actions/workflows/web-tests.yml)
-
-</td>
-<td width="50%" valign="top">
-
-#### [Urithi](https://github.com/SandeepMadhavarapu/urithi) · Fintech
-
-[![Urithi preview](assets/urithi.gif)](https://urithi-ke.vercel.app/)
-
-I built a bilingual prototype that turns six answers into a document checklist and printable letters for families claiming a relative’s M-PESA balance.
-
-[Try the prototype ↗](https://urithi-ke.vercel.app) · [Source](https://github.com/SandeepMadhavarapu/urithi)
-
-[![Urithi CI](https://github.com/SandeepMadhavarapu/urithi/actions/workflows/ci.yml/badge.svg)](https://github.com/SandeepMadhavarapu/urithi/actions/workflows/ci.yml)
-
-</td>
-</tr>
-</table>
-
-**[TriAgent Radar ↗](https://triagent-radar.vercel.app/)** · I built a dashboard for international students to track internships, hackathon deadlines and OPT/CPT updates in one place.
+I built a web and iOS tool that checks hospital claims for missing preauthorization references. Patient identifiers stay on the device.
 
 <details>
-<summary>Preview TriAgent Radar</summary>
+<summary>What happens when the model is uncertain?</summary>
 
-![TriAgent Radar dashboard](assets/radar.gif)
+[![ClaimGuard preview](showcase/claims.webp)](https://claimguard-hackathon.vercel.app/evaluation.html)
+
+![How ClaimGuard works](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/raw/HEAD/docs/project-banner.svg)
+
+On a 300-document evaluation, the system suggested 109 of 170 target values correctly. It made no incorrect suggestions and withheld all 130 cases that required a hold. Those results apply to this set. [Watch the walkthrough](https://youtu.be/xeK5fRvlBDI).
+
+![ClaimGuard demo](assets/claims.gif)
+
+</details>
+
+#### [Urithi](https://urithi-ke.vercel.app/) · [Source](https://github.com/SandeepMadhavarapu/urithi)
+
+My bilingual prototype turns six answers into a document checklist and letters for families claiming a relative’s M-PESA balance.
+
+<details>
+<summary>How do consent and disputed claims work?</summary>
+
+[![Urithi preview](showcase/urithi.webp)](https://urithi-ke.vercel.app/)
+
+![How Urithi works](https://github.com/SandeepMadhavarapu/urithi/raw/HEAD/docs/project-banner.svg)
+
+The prototype separates family consent from payment decisions and flags disputed cases for human review. [Explore the ledger and consent checks](https://github.com/SandeepMadhavarapu/urithi#test-it).
+
+![Urithi demo](assets/urithi.gif)
+
+</details>
+
+#### [TriAgent Radar](https://triagent-radar.vercel.app/)
+
+I built a dashboard for international students to track internships, hackathon deadlines and OPT/CPT updates in one place.
+
+<details>
+<summary>See how the dashboard works</summary>
+
+[![TriAgent Radar preview](showcase/radar.webp)](https://triagent-radar.vercel.app/)
+
+The dashboard groups opportunities and policy updates by topic so students can check the original source.
+
+![TriAgent Radar demo](assets/radar.gif)
 
 </details>
 
 **Tools I use** · TypeScript · React · Python · SQL · Supabase · Firebase
+
+### Engineering activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="showcase/network-dark.svg">
+  <img width="100%" alt="28-day activity by project. Larger nodes and faster pulses indicate more commits." src="showcase/network-light.svg">
+</picture>
+
+[SILENCE](https://github.com/SandeepMadhavarapu/SILENCE) · [ClaimGuard](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) · [Urithi](https://github.com/SandeepMadhavarapu/urithi) · [PathWise](https://github.com/SandeepMadhavarapu/PathWise) · [Weekly changes](showcase/journal.md)
+
+<details>
+<summary>Explore the 26-week contribution skyline</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="showcase/skyline-dark.svg">
+  <img width="100%" alt="26 weeks of GitHub contributions, with one tower per day" src="showcase/skyline-light.svg">
+</picture>
+
+[Inspect individual days on the interactive skyline](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#updates)
+
+</details>
+
+<details>
+<summary>Check current builds, test runs and evaluation results</summary>
 
 <!-- review:start -->
 
@@ -80,3 +122,5 @@ Public default branches · 2026-12-21 UTC · One push workflow per revision wher
 [![Portfolio deployment](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml/badge.svg)](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml)
 
 <!-- review:end -->
+
+</details>
