@@ -3,7 +3,7 @@ const profile='https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/',owner='
 const demos=[['silence',profile+'replay/',/storm/i],['claims','https://claimguard-hackathon.vercel.app/evaluation.html',/claim|evaluation/i],['urithi','https://urithi-ke.vercel.app/',/urithi/i],['radar','https://triagent-radar.vercel.app/',/radar/i],['PathWise','https://path-wise-amber.vercel.app/',/pathwise|student/i]]
 const problems=[]
 async function check(name,test){
- try{await test();console.log('CHECK OK',name)}catch(e){console.error('CHECK FAIL',name,e.message.slice(0,140));problems.push(name)}
+ try{const verified=await test();console.log(verified===false?'CHECK UNVERIFIED':'CHECK OK',name)}catch(e){console.error('CHECK FAIL',name,e.message.slice(0,140));problems.push(name)}
 }
 ;(async()=>{
 const browser=await chromium.launch({channel:'chrome'})
@@ -31,6 +31,9 @@ const urls=new Set()
 for(let f of ['README.md','RESUME.md','FIELD.md','field/metrics.md','showcase/journal.md','field/timeline.md']){
  if(!fs.existsSync(f)){problems.push(f);continue}
  const md=fs.readFileSync(f,'utf8')
+ for(const tag of ['details','picture']){
+   if(md.split('<'+tag+'>').length!==md.split('</'+tag+'>').length)problems.push(f+' '+tag)
+ }
  for(let m of md.matchAll(/\]\(([^)\s]+)\)|src(?:set)?="([^"]+)"/g)){
  let a=m[1]||m[2]
  if(a.startsWith('https://'))urls.add(a.split('#')[0])
@@ -43,7 +46,7 @@ for(let url of urls){
  await check(url,async()=>{
  let r=await fetch(url,{signal:AbortSignal.timeout(10000)})
  await r.body?.cancel()
- if([401,403,429,999].includes(r.status)){console.log('::warning::Cannot verify '+u.hostname+' HTTP '+r.status);return}
+ if([401,403,429,999].includes(r.status)){console.log('::warning::Cannot verify '+u.hostname+' HTTP '+r.status);return false}
  assert(r.ok,'HTTP '+r.status)
  })
 }
