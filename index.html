@@ -37,12 +37,126 @@ figure{min-width:0;position:relative}figure:before{content:'';position:absolute;
 figure figcaption{position:relative;padding-top:4px}.device:focus-within{transform:none!important}
 @keyframes mark{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes arrive{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){html[data-motion=on] .logo path{stroke-dasharray:1;animation:mark 1s cubic-bezier(.2,.75,.2,1) both}html[data-motion=on] .logo:hover svg{transform:rotate(-5deg)}html[data-motion=on] .intro>*{animation:arrive .6s cubic-bezier(.18,.8,.2,1) backwards}html[data-motion=on] .intro h1{animation-delay:.07s}html[data-motion=on] .intro p{animation-delay:.13s}html[data-motion=on] .intro .links{animation-delay:.2s}html[data-motion=on] .demo:not([hidden]){animation:arrive .38s ease-out}html[data-motion=on] .switch button,html[data-motion=on] .logo svg,html[data-motion=on] .tower{transition:color .2s,background .2s,transform .24s}html[data-motion=on] .device{transition:transform .16s ease-out}}
-@media(max-width:800px){figure:before{transform:none}.logo svg{width:45px}.device{margin-bottom:14px}#city{margin:12px auto}#landscape .legend{gap:6px}}</style></head><body>
+@media(max-width:800px){figure:before{transform:none}.logo svg{width:45px}.device{margin-bottom:14px}#city{margin:12px auto}#landscape .legend{gap:6px}} 
+.byline,.cardlinks,#filters{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+.byline{margin-top:20px;font-size:15px;color:var(--muted)}
+#archive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,84px) clamp(20px,4vw,72px)}
+#archive article{min-width:0;display:flex;flex-direction:column;align-items:flex-start;scroll-margin-top:24px}
+#archive article[hidden]{display:none}
+#archive video,.device video{position:relative;display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#171918;border-radius:5px}
+#archive small{margin:21px 0 8px}
+#archive h3{margin:0 0 6px;font-weight:550}
+#archive p{font-size:16px;margin:0 0 18px;color:var(--muted);max-width:48ch}
+.cardlinks{width:100%;font-size:15px;margin-top:auto;border-top:1px solid var(--edge);padding-top:12px}
+.cardlinks a{padding:6px 0}
+.cardlinks a:last-child{margin-left:auto;color:var(--accent)}
+#filters{margin:22px 0 32px;border-bottom:1px solid var(--edge);gap:4px 24px}
+#filters button{font-size:15px;min-height:44px;border-bottom:2px solid transparent}
+#filters button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#archiveCount{margin-left:auto;font:13px monospace;color:var(--muted)}
+#more h2,#depth h2{font-family:Georgia,serif;letter-spacing:-.045em;font-weight:400}
+#depth .index{margin-top:26px}
+#work section>*{min-width:0}
+@media(max-width:720px){#archive{grid-template-columns:1fr}#filters{gap:2px 16px}#archiveCount{padding:10px 0}#work section h2{font-size:clamp(33px,9vw,52px)}}
+</style></head><body>
 <nav><a class="logo" href="#" aria-label="Sandeep Madhavarapu home"><svg aria-hidden="true" viewBox="0 0 62 40"><path stroke="currentColor" pathLength="1" d="M27 6H11Q3 6 3 13T11 20H18Q26 20 26 27T18 34H3"/><path stroke="var(--accent)" pathLength="1" d="M23 34L33 6L41 27L51 6L59 34"/></svg></a><a href="#work">Work</a><a class="wide" href="#lab">Playground</a><a class="wide" href="#architecture">Architecture</a><a class="wide" href="#about">About</a><a href="#contact">Contact</a><div class="controls"><button id="theme" title="Switch color theme">Light</button><button id="motion">Pause</button><button id="cmd" aria-label="Open navigation menu" title="Quick navigation (Ctrl or Cmd + K)"><span class="desktop">⌘ K</span><span class="mobile">Menu</span></button></div></nav>
 <dialog id="menu" aria-label="Quick navigation"><button id="close" aria-label="Close menu">×</button><small>Quick navigation</small><input type="search" placeholder="Find a project or section" aria-label="Find a project or section"><div id="choices"></div></dialog>
-<header><div class="intro"><small class="status">Open to Summer 2027 internships</small><h1>Sandeep<br>Madhavarapu</h1><p class="lead">I build software that helps people make decisions with incomplete information.</p><p>Computer science at George Mason University<br>Software engineering &amp; applied ML · 2029</p><div class="links"><a class="primary" href="#work">Explore my work ↓</a><a href="passport/">Engineering passport ↗</a><a href="os/">Engineering OS ↗</a></div></div>
+<header><div class="intro"><small class="status">Open to Summer 2027 internships</small><h1>Sandeep<br>Madhavarapu</h1><p class="lead">I build software that helps people make decisions with incomplete information.</p><p>Computer science at George Mason University<br>Software engineering &amp; applied ML · 2029</p><div class="links"><a class="primary" href="#work">Explore my work ↓</a><a href="passport/">Engineering passport ↗</a><a href="os/">Engineering OS ↗</a></div><div class="byline"><a href="https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/blob/main/RESUME.md">Résumé ↗</a><a href="https://www.linkedin.com/in/sandeep-madhavarapu/">LinkedIn ↗</a></div></div>
 <div class="sculpt"><div class="readout"><small id="state">01 / SILENCE</small><small id="detail">59 storms</small></div><canvas tabindex="0" aria-label="Interactive geometric illustration. Drag or use arrow keys to rotate."></canvas><div class="hint">Drag or use arrow keys to rotate</div><div class="switch" id="scenes" aria-label="Project illustrations"><button aria-pressed="true">SILENCE</button><button>ClaimGuard</button><button>Urithi</button><button>Radar</button></div></div></header>
-<main id="work"><div class="chapter"><small>01 / Selected work</small><h2>Featured projects</h2><div class="index"><a href="atlas/">All 20 projects ↗</a><a href="atlas/#film">Watch my work ↗</a><a href="atlas/#0/3">PathWise ↗</a><a href="ask.html">Search the code &amp; evidence ↗</a><a href="#silence">SILENCE ↓</a><a href="#claims">ClaimGuard ↓</a><a href="#urithi">Urithi ↓</a><a href="#radar">TriAgent Radar ↓</a></div></div><section id="silence"><div><small>01 / Geospatial research</small><h2>SILENCE</h2><h3>Which floods go unreported?</h3><p>Across 59 NYC storms, 76 of 209 sensor detections of at least four inches had no street flooding report within 500 m during the storm or the next 24 hours.</p><div class="metrics"><span><b>36%</b>Without a report</span><span><b>29–51%</b>95% confidence interval</span><span><b>59</b>Storms</span></div><a href="#lab">Reveal missing reports ↓</a><details><summary>How it works</summary><ol><li>FloodNet + 311</li><li>Match by storm and location</li><li>Rank inspection sites</li></ol><p>In an exploratory ranking of streets with no reports, radar and sensor history put 58% of silent floods in the top ten per storm. Adding 311 context gained 1.6 percentage points, with a 95% interval from −1.4 to +5.7. The evidence was inconclusive.</p></details><div class="links"><a class="primary" href="replay/">Replay storms ↗</a><a href="research.html">Research brief ↗</a><a href="https://github.com/SandeepMadhavarapu/SILENCE">Source ↗</a></div></div><figure><div class="device"><img width="720" height="476" loading="lazy" data-base="assets/silence" src="assets/silence.webp" alt="SILENCE interface"></div><figcaption>NYC storm replay<button aria-pressed="false">Play preview</button></figcaption></figure></section><section id="claims"><div><small>02 / On-device AI</small><h2>ClaimGuard</h2><h3>Can a model check a claim without seeing patient identifiers?</h3><p>The device reads a hospital document and replaces identifiers with placeholders. A cloud model can select a placeholder while the original values stay local.</p><details><summary>How it works</summary><ol><li>Local OCR</li><li>Masked layout</li><li>Validate or defer</li></ol><p>On 50 held-out synthetic pages, Gemini Nano read 20 of 32 readable references correctly, deferred seven and misread five. It deferred all 18 cases that required review. Similar characters like O and 0 remain a challenge.</p></details><div class="links"><a class="primary" href="https://youtu.be/xeK5fRvlBDI">Watch the demo ↗</a><a href="https://claimguard-hackathon.vercel.app/evaluation.html">Results ↗</a><a href="https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon">Source ↗</a></div></div><figure><div class="device"><img width="720" height="476" loading="lazy" data-base="assets/claims" src="assets/claims.webp" alt="ClaimGuard interface"></div><figcaption>Evaluation results<button aria-pressed="false">Play preview</button></figcaption></figure></section><section id="urithi"><div><small>03 / Financial technology</small><h2>Urithi</h2><h3>What should a family bring to an M-PESA inheritance appointment?</h3><p>This independent prototype turns six answers into a document checklist and printable visit pack in English or Kiswahili.</p><details><summary>How it works</summary><ol><li>Six questions</li><li>Eligibility rules</li><li>Printable visit pack</li></ol><p>The rules use a balance range. Families can prepare letters in their browser without entering an exact balance or a PIN. The prototype has no connection to M-PESA and moves no money.</p></details><div class="links"><a class="primary" href="https://urithi-ke.vercel.app">Try the prototype ↗</a><a href="https://github.com/SandeepMadhavarapu/urithi">Source ↗</a></div></div><figure><div class="device"><img width="720" height="476" loading="lazy" data-base="assets/urithi" src="assets/urithi.webp" alt="Urithi interface"></div><figcaption>Family claim guide<button aria-pressed="false">Play preview</button></figcaption></figure></section><section id="radar"><div><small>04 / Full-stack development</small><h2>TriAgent Radar</h2><h3>Which opportunities need attention this week?</h3><p>A dashboard for international students that brings internship listings, hackathon deadlines and OPT/CPT updates together.</p><details><summary>How it works</summary><ol><li>Source feeds</li><li>Categorize opportunities</li><li>Student dashboard</li></ol><p>I separated opportunities by type and linked entries back to their sources so students can check details before they apply.</p></details><div class="links"><a class="primary" href="https://triagent-radar.vercel.app">Open the app ↗</a></div></div><figure><div class="device"><img width="720" height="476" loading="lazy" data-base="assets/radar" src="assets/radar.webp" alt="TriAgent Radar interface"></div><figcaption>Student dashboard<button aria-pressed="false">Play preview</button></figcaption></figure></section><div class="chapter" id="lab"><small>02 / Playground</small><h2>Try the logic</h2><div class="switch" id="labs"><button aria-pressed="true">SILENCE</button><button>ClaimGuard</button><button>Urithi</button><button>Radar</button></div>
+<main id="work"><div class="chapter"><small>01 / Selected work</small><h2>Featured projects</h2><div class="index"><a href="#silence">SILENCE</a><a href="#claims">ClaimGuard</a><a href="#urithi">Urithi</a><a href="#path">PathWise</a><a href="#heat">Angstrom Lab</a><a href="#aac">AAC Lab</a><a href="#more">14 more projects ↓</a><a href="atlas/#film">Watch 80s film ↗</a></div></div><section id="silence"><div><small>01 / Geospatial research</small><h2>SILENCE</h2><h3>Which floods go unreported?</h3><p>Across 59 NYC storms, 76 of 209 sensor detections of at least four inches had no street flooding report within 500 m during the storm or the next 24 hours.</p><div class="metrics"><span><b>36%</b>Without a report</span><span><b>29–51%</b>95% confidence interval</span><span><b>59</b>Storms</span></div><a href="#lab">Reveal missing reports ↓</a><details><summary>How it works</summary><ol><li>FloodNet + 311</li><li>Match by storm and location</li><li>Rank inspection sites</li></ol><p>In an exploratory ranking of streets with no reports, radar and sensor history put 58% of silent floods in the top ten per storm. Adding 311 context gained 1.6 percentage points, with a 95% interval from −1.4 to +5.7. The evidence was inconclusive.</p></details><div class="links"><a class="primary" href="replay/">Replay storms ↗</a><a href="research.html">Research brief ↗</a><a href="https://github.com/SandeepMadhavarapu/SILENCE">Source ↗</a></div></div><figure><div class="device"><img width="720" height="476" loading="lazy" data-base="assets/silence" src="assets/silence.webp" alt="SILENCE interface"></div><figcaption>NYC storm replay<button aria-pressed="false">Play preview</button></figcaption></figure></section><section id="claims"><div><small>02 / On-device AI</small><h2>ClaimGuard</h2><h3>Can a model check a claim without seeing patient identifiers?</h3><p>The device reads a hospital document and replaces identifiers with placeholders. A cloud model can select a placeholder while the original values stay local.</p><details><summary>How it works</summary><ol><li>Local OCR</li><li>Masked layout</li><li>Validate or defer</li></ol><p>On 50 held-out synthetic pages, Gemini Nano read 20 of 32 readable references correctly, deferred seven and misread five. It deferred all 18 cases that required review. Similar characters like O and 0 remain a challenge.</p></details><div class="links"><a class="primary" href="https://youtu.be/xeK5fRvlBDI">Watch the demo ↗</a><a href="https://claimguard-hackathon.vercel.app/evaluation.html">Results ↗</a><a href="https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon">Source ↗</a></div></div><figure><div class="device"><img width="720" height="476" loading="lazy" data-base="assets/claims" src="assets/claims.webp" alt="ClaimGuard interface"></div><figcaption>Evaluation results<button aria-pressed="false">Play preview</button></figcaption></figure></section><section id="urithi"><div><small>03 / Financial technology</small><h2>Urithi</h2><h3>What should a family bring to an M-PESA inheritance appointment?</h3><p>This independent prototype turns six answers into a document checklist and printable visit pack in English or Kiswahili.</p><details><summary>How it works</summary><ol><li>Six questions</li><li>Eligibility rules</li><li>Printable visit pack</li></ol><p>The rules use a balance range. Families can prepare letters in their browser without entering an exact balance or a PIN. The prototype has no connection to M-PESA and moves no money.</p></details><div class="links"><a class="primary" href="https://urithi-ke.vercel.app">Try the prototype ↗</a><a href="https://github.com/SandeepMadhavarapu/urithi">Source ↗</a></div></div><figure><div class="device"><img width="720" height="476" loading="lazy" data-base="assets/urithi" src="assets/urithi.webp" alt="Urithi interface"></div><figcaption>Family claim guide<button aria-pressed="false">Play preview</button></figcaption></figure></section><section id="path">
+<div><small>04 / Decision engines</small><h2>PathWise</h2><h3>What happens when a student leaves out a key fact?</h3><p>PathWise checks a student timeline against dated rules. If a decision depends on missing information, the app shows what it still needs.</p>
+<div class="metrics"><span><b>11</b>Rule engines</span><span><b>456</b>Assertions</span><span><b>6</b>Test suites</span></div>
+<details><summary>How it works</summary><p>A shared timeline feeds dated rule packs. Missing evidence preserves an unresolved decision. Coverage varies by jurisdiction. An educational prototype.</p><p>TypeScript · Next.js</p></details>
+<div class="links"><a class="primary" href="https://path-wise-amber.vercel.app/">Try PathWise ↗</a><a href="https://github.com/SandeepMadhavarapu/PathWise">Source ↗</a></div></div>
+<figure><div class="device"><video muted playsinline controls preload="none" poster="reel/path.webp" src="reel/path.mp4" aria-label="PathWise illustrated workflow"></video></div><figcaption>Timeline / dated rules / cited decisions · 8s illustration</figcaption></figure>
+</section>
+<section id="heat">
+<div><small>05 / Scientific computing</small><h2>Angstrom Lab</h2><h3>Can two probes measure how heat moves through a metal rod?</h3><p>I compared the timing and strength of two temperature signals. On one simulated aluminium sweep, the estimate came within 0.02% of the known value.</p>
+<div class="metrics"><span><b>2</b>Probes</span><span><b>6</b>Frequencies</span><span><b>0.02%</b>Simulation error</span></div>
+<details><summary>How it works</summary><p>A digital lock-in extracts amplitude and phase at six frequencies. A model accounts for reflections from a finite rod. Simulation result. Hardware accuracy requires a physical experiment.</p><p>Python · Signal processing · ESP32</p></details>
+<div class="links"><a class="primary" href="https://sandeepmadhavarapu.github.io/angstrom-lab/">Explore the lab ↗</a><a href="https://github.com/SandeepMadhavarapu/angstrom-lab">Source ↗</a></div></div>
+<figure><div class="device"><video muted playsinline controls preload="none" poster="reel/heat.webp" src="reel/heat.mp4" aria-label="Angstrom Lab illustrated workflow"></video></div><figcaption>Heater / two probes / diffusivity fit · 8s illustration</figcaption></figure>
+</section>
+<section id="aac">
+<div><small>06 / Signal processing</small><h2>AAC Lab</h2><h3>Where does an audio encoder spend its time?</h3><p>I measured two stages on the same batch of stereo audio. Trial quantization took far longer than the transform, making it the first place to look for speedups.</p>
+<div class="metrics"><span><b>80 s</b>Stereo input</span><span><b>143 ms</b>Transform</span><span><b>4.1 s</b>Trial quantization</span></div>
+<details><summary>How it works</summary><p>Batch the transform and trial gains while preserving the sequential bit reservoir. CPU timings only. This is an AAC-style experimental core, not a conforming codec.</p><p>PyTorch · DSP</p></details>
+<div class="links"><a class="primary" href="https://github.com/SandeepMadhavarapu/AAC#readme">Inspect benchmark ↗</a><a href="atlas/#0/5">Project notes ↗</a></div></div>
+<figure><div class="device"><video muted playsinline controls preload="none" poster="reel/aac.webp" src="reel/aac.mp4" aria-label="AAC Lab illustrated workflow"></video></div><figcaption>Audio / transform / trial gains · 8s illustration</figcaption></figure>
+</section><div id="more" class="chapter"><small>Project archive</small><h2>More work</h2>
+<div id="filters" role="group" aria-label="Filter more work"><button aria-pressed="true">All</button><button aria-pressed="false">Data &amp; ML</button><button aria-pressed="false">Systems</button><button aria-pressed="false">Web</button><button aria-pressed="false">Automation</button><span aria-live="polite" id="archiveCount">14 projects</span></div>
+<div id="archive"><article id="cup" data-kind="Data &amp; ML">
+<video controls muted playsinline preload="none" aria-label="WorldCup Oracle illustrated preview" src="reel/cup.mp4" poster="reel/cup.webp"></video>
+<small>07 / TypeScript · Elo · Poisson</small><h3><a href="atlas/#0/6">WorldCup Oracle ↗</a></h3>
+<p>How does uncertainty travel through a tournament?</p><div class="cardlinks"><a href="https://worldcup-oracle-ecru.vercel.app/calibration">Live demo ↗</a><a href="https://github.com/SandeepMadhavarapu/worldcup-oracle">Source ↗</a><a href="atlas/#0/6">Details</a></div>
+</article>
+<article id="helios" data-kind="Systems">
+<video controls muted playsinline preload="none" aria-label="HELIOS illustrated preview" src="reel/helios.mp4" poster="reel/helios.webp"></video>
+<small>08 / Python · Thermal modeling</small><h3><a href="atlas/#0/7">HELIOS ↗</a></h3>
+<p>Screen candidate designs for energy through the lunar night.</p><div class="cardlinks"><a href="https://github.com/SandeepMadhavarapu/NASA_BUILD">Source ↗</a><a href="atlas/#0/7">Details</a></div>
+</article>
+<article id="mediz" data-kind="Web">
+<video controls muted playsinline preload="none" aria-label="MediZ illustrated preview" src="reel/mediz.mp4" poster="reel/mediz.webp"></video>
+<small>09 / Mobile web · React</small><h3><a href="atlas/#0/8">MediZ ↗</a></h3>
+<p>Connect a clinician workspace to a readable patient guide.</p><div class="cardlinks"><a href="https://impiricus.vercel.app">Live demo ↗</a><a href="https://github.com/SandeepMadhavarapu/impiricus">Source ↗</a><a href="atlas/#0/8">Details</a></div>
+</article>
+<article id="radar" data-kind="Web">
+<video controls muted playsinline preload="none" aria-label="TriAgent Radar illustrated preview" src="reel/radar.mp4" poster="reel/radar.webp"></video>
+<small>10 / TypeScript · Next.js</small><h3><a href="atlas/#0/9">TriAgent Radar ↗</a></h3>
+<p>Follow internship, hackathon and student updates in one place.</p><div class="cardlinks"><a href="https://triagent-radar.vercel.app/">Live demo ↗</a><a href="https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/blob/main/RADAR.md">Engineering notes ↗</a><a href="atlas/#0/9">Details</a></div>
+</article>
+<article id="ihh" data-kind="Web">
+<video controls muted playsinline preload="none" aria-label="Immigrant Hall of Honor illustrated preview" src="reel/ihh.mp4" poster="reel/ihh.webp"></video>
+<small>11 / WordPress · Node.js</small><h3><a href="atlas/#0/10">Immigrant Hall of Honor ↗</a></h3>
+<p>Turn historical research into publishable profiles.</p><div class="cardlinks"><a href="https://github.com/SandeepMadhavarapu/ihh-proof-of-arrival">Source ↗</a><a href="atlas/#0/10">Details</a></div>
+</article>
+<article id="zuri" data-kind="Systems">
+<video controls muted playsinline preload="none" aria-label="Zuri Connect Africa illustrated preview" src="reel/zuri.mp4" poster="reel/zuri.webp"></video>
+<small>12 / React · Supabase</small><h3><a href="atlas/#0/11">Zuri Connect Africa ↗</a></h3>
+<p>Model a mobile-money transaction from request to receipt.</p><div class="cardlinks"><a href="https://github.com/SandeepMadhavarapu/zuri-connect-africa">Source ↗</a><a href="atlas/#0/11">Details</a></div>
+</article>
+<article id="meridian" data-kind="Web">
+<video controls muted playsinline preload="none" aria-label="Meridian illustrated preview" src="reel/meridian.mp4" poster="reel/meridian.webp"></video>
+<small>13 / Canvas · JavaScript</small><h3><a href="atlas/#0/12">Meridian ↗</a></h3>
+<p>Explore one house through scroll.</p><div class="cardlinks"><a href="https://github.com/SandeepMadhavarapu/demo-website">Source ↗</a><a href="atlas/#0/12">Details</a></div>
+</article>
+<article id="kinetic" data-kind="Web">
+<video controls muted playsinline preload="none" aria-label="Kinetic Imaging Lab illustrated preview" src="reel/kinetic.mp4" poster="reel/kinetic.webp"></video>
+<small>14 / HTML · CSS · JavaScript</small><h3><a href="atlas/#0/13">Kinetic Imaging Lab ↗</a></h3>
+<p>Design a research site that explains imaging work.</p><div class="cardlinks"><a href="https://github.com/SandeepMadhavarapu/kinetic-lab">Source ↗</a><a href="atlas/#0/13">Details</a></div>
+</article>
+<article id="maze" data-kind="Systems">
+<video controls muted playsinline preload="none" aria-label="MazeRunner illustrated preview" src="reel/maze.mp4" poster="reel/maze.webp"></video>
+<small>15 / Java · ANSI</small><h3><a href="atlas/#0/14">MazeRunner ↗</a></h3>
+<p>Find a path through a generated maze.</p><div class="cardlinks"><a href="https://github.com/SandeepMadhavarapu/MazeRunner">Source ↗</a><a href="atlas/#0/14">Details</a></div>
+</article>
+<article id="verify" data-kind="Automation">
+<video controls muted playsinline preload="none" aria-label="VerifyTech illustrated preview" src="reel/verify.mp4" poster="reel/verify.webp"></video>
+<small>16 / Python · Media automation</small><h3><a href="atlas/#0/15">VerifyTech ↗</a></h3>
+<p>Move a news idea through an animation pipeline.</p><div class="cardlinks"><a href="https://github.com/SandeepMadhavarapu/TechVideos">Source ↗</a><a href="atlas/#0/15">Details</a></div>
+</article>
+<article id="library" data-kind="Systems">
+<video controls muted playsinline preload="none" aria-label="Library Management illustrated preview" src="reel/library.mp4" poster="reel/library.webp"></video>
+<small>17 / Object-oriented programming</small><h3><a href="atlas/#0/16">Library Management ↗</a></h3>
+<p>Organize lending operations with objects.</p><div class="cardlinks"><a href="https://github.com/SandeepMadhavarapu/library-management-system-">Source ↗</a><a href="atlas/#0/16">Details</a></div>
+</article>
+<article id="python" data-kind="Automation">
+<video controls muted playsinline preload="none" aria-label="Python Projects illustrated preview" src="reel/python.mp4" poster="reel/python.webp"></video>
+<small>18 / Python</small><h3><a href="atlas/#0/17">Python Projects ↗</a></h3>
+<p>Practice algorithms with small utilities.</p><div class="cardlinks"><a href="https://github.com/SandeepMadhavarapu/Python-Projects">Source ↗</a><a href="atlas/#0/17">Details</a></div>
+</article>
+<article id="portfolio" data-kind="Web">
+<video controls muted playsinline preload="none" aria-label="Earlier portfolio illustrated preview" src="reel/portfolio.mp4" poster="reel/portfolio.webp"></video>
+<small>19 / HTML · CSS · JavaScript</small><h3><a href="atlas/#0/18">Earlier portfolio ↗</a></h3>
+<p>Explore an earlier interaction design.</p><div class="cardlinks"><a href="https://github.com/SandeepMadhavarapu/-Sandeep-madhavarapu-portfolio">Source ↗</a><a href="atlas/#0/18">Details</a></div>
+</article>
+<article id="study" data-kind="Data &amp; ML">
+<video controls muted playsinline preload="none" aria-label="LLM efficiency study illustrated preview" src="reel/study.mp4" poster="reel/study.webp"></video>
+<small>20 / Python · ML</small><h3><a href="atlas/#0/19">LLM efficiency study ↗</a></h3>
+<p>Study computational resource use in language models.</p><div class="cardlinks"><a href="https://github.com/SandeepMadhavarapu/llm_efficiency_attack">Source ↗</a><a href="atlas/#0/19">Details</a></div>
+</article></div></div>
+<div class="chapter" id="depth"><small>Engineering notes</small><h2>Behind the projects</h2>
+<div class="index"><a href="atlas/">Project constellation ↗</a><a href="atlas/#lab">Compare results ↗</a><a href="https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/blob/main/PROOF.md">Evidence vault ↗</a><a href="os/#history/0">Engineering history ↗</a><a href="ask.html">Search the code ↗</a></div></div><div class="chapter" id="lab"><small>02 / Playground</small><h2>Try the logic</h2><div class="switch" id="labs"><button aria-pressed="true">SILENCE</button><button>ClaimGuard</button><button>Urithi</button><button>Radar</button></div>
 <div class="demo"><div><h3>Which floods did 311 miss?</h3><p>Each mark represents one of 209 measured floods. The first layer shows the 133 with a nearby report. Reveal the other 76 measured by sensors.</p><button class="action" id="reveal" aria-pressed="false">Reveal sensor layer</button></div><div><div id="cells" aria-hidden="true"></div><small id="legend" aria-live="polite">133 with a report · 76 hidden</small></div></div>
 <div class="demo" hidden><div><h3>What leaves the device?</h3><p>This local example replaces synthetic identifiers with placeholders. It sends nothing to a server.</p><button id="mask" class="action" aria-pressed="false">Mask identifiers</button></div><div><pre id="doc" aria-live="polite"></pre><small>Missing reference → Human review</small></div></div>
 <div class="demo" hidden><div><h3>Prepare a visit pack</h3><p>Grace is preparing a claim for KSh 18,450. Switch languages to see a sample of the documents she might prepare. This fictional example moves no money.</p><button class="action" id="lang">Kiswahili</button></div><div><small>Urithi / Sample checklist</small><pre id="pack" aria-live="polite">01  Death certificate
@@ -51,7 +165,7 @@ figure figcaption{position:relative;padding-top:4px}.device:focus-within{transfo
 <div class="demo" hidden><div><h3>Filter a student feed</h3><p>Choose a category to narrow this illustrative feed. Check the live app for current listings.</p><select aria-label="Filter example opportunities" id="filter"><option>All categories</option><option>Internships</option><option>Hackathons</option><option>OPT / CPT</option></select></div><div id="feed" aria-live="polite"><p>Internships · Software engineering</p><p>Hackathons · Student AI challenge</p><p>OPT / CPT · Campus advising</p><a href="https://triagent-radar.vercel.app/">Open live Radar ↗</a></div></div></div>
 <div class="chapter" id="architecture"><small>03 / Architecture</small><h2>Inside ClaimGuard</h2><p>Select a step to inspect how the system handles sensitive data.</p><div id="steps"><button aria-pressed="true">01 · Local OCR</button><button>02 · Optional cloud</button><button>03 · Validation</button></div><p id="boundary" aria-live="polite"></p><a href="https://claimguard-hackathon.vercel.app/evaluation.html">Inspect the evaluation ↗</a></div>
 <div class="chapter" id="about"><small>04 / About me</small><h2>Nairobi → Fairfax</h2><p>I’m from Nairobi, Kenya, and study computer science at George Mason University in Virginia. My projects explore what happens when a report is missing, a scan is hard to read, or a family needs help navigating paperwork.</p><p>Python · TypeScript · React · Next.js · C · Java · PostgreSQL · Firebase · Docker · GitHub Actions</p></div></main>
-<div id="updates"><h2>Public activity</h2><div id="landscape" hidden><div class="legend"><strong id="number"></strong><small id="span"></small></div><svg id="city" role="img" aria-label="GitHub contributions by day. Use the slider to inspect each date."></svg><div class="legend"><output id="count" for="day"></output><input id="day" aria-label="Inspect a contribution date" type="range" min="0" step="1"></div><p>Each column represents a day. Height uses a square-root scale so quiet days remain visible. <a href="https://github.com/SandeepMadhavarapu">GitHub contribution calendar ↗</a></p></div><div id="stats" hidden><p>Sample of up to 100 recent public GitHub events</p><div id="totals"></div><div id="bars" aria-hidden="true"></div><small id="range"></small></div><p>Latest pushes to selected repositories</p><div id="activity"><a href="https://github.com/SandeepMadhavarapu?tab=repositories">Browse repositories on GitHub</a></div></div><footer id="contact"><small>05 / Contact</small><h2>Have an interesting problem?</h2><p>Open to Summer 2027 software engineering and applied ML internships.</p><div class="links"><a class="primary" href="mailto:madhavarapusandeep@gmail.com">Email me ↗</a><a href="https://github.com/SandeepMadhavarapu">GitHub ↗</a><a href="https://www.linkedin.com/in/sandeep-madhavarapu/">LinkedIn ↗</a></div></footer>
+<div id="updates"><h2>Public activity</h2><div id="landscape" hidden><div class="legend"><strong id="number"></strong><small id="span"></small></div><svg id="city" role="img" aria-label="GitHub contributions by day. Use the slider to inspect each date."></svg><div class="legend"><output id="count" for="day"></output><input id="day" aria-label="Inspect a contribution date" type="range" min="0" step="1"></div><p>Each column represents a day. Height uses a square-root scale so quiet days remain visible. <a href="https://github.com/SandeepMadhavarapu">GitHub contribution calendar ↗</a></p></div><div id="stats" hidden><p>Sample of up to 100 recent public GitHub events</p><div id="totals"></div><div id="bars" aria-hidden="true"></div><small id="range"></small></div><p>Latest pushes to selected repositories</p><div id="activity"><a href="https://github.com/SandeepMadhavarapu?tab=repositories">Browse repositories on GitHub</a></div></div><footer id="contact"><small>05 / Contact</small><h2>Let’s talk.</h2><p>Open to Summer 2027 software engineering and applied ML internships.</p><div class="links"><a class="primary" href="mailto:madhavarapusandeep@gmail.com">Email me ↗</a><a href="https://github.com/SandeepMadhavarapu">GitHub ↗</a><a href="https://www.linkedin.com/in/sandeep-madhavarapu/">LinkedIn ↗</a></div></footer>
 <script>const $=s=>document.querySelector(s),root=document.documentElement,c=$('canvas'),ctx=c.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),lite=navigator.connection?.saveData||navigator.hardwareConcurrency<=4||navigator.deviceMemory<=2;
 function read(k){try{return localStorage.getItem('sm-'+k)}catch{}}
 function save(k,v){try{localStorage.setItem('sm-'+k,v)}catch{}}
@@ -104,7 +218,7 @@ const initial=$('#pack').textContent;
 $('#lang').onclick=e=>{let sw=e.target.textContent==='Kiswahili';$('#pack').lang=sw?'sw':'en';$('#pack').textContent=sw?'01  Cheti cha kifo\n02  Barua ya ndugu wa karibu\n03  Nyaraka za kuchapisha':initial;e.target.textContent=sw?'English':'Kiswahili'};
 $('#filter').onchange=e=>document.querySelectorAll('#feed p').forEach((row,i)=>row.hidden=e.target.selectedIndex>0&&e.target.selectedIndex!==i+1);
 const menu=$('#menu'),search=$('#menu input');
-for(const [id,name] of Object.entries({work:'Selected work',silence:'SILENCE',claims:'ClaimGuard',urithi:'Urithi',radar:'TriAgent Radar',lab:'Playground',architecture:'Architecture',about:'About',updates:'GitHub activity',contact:'Contact'})){
+for(const [id,name] of Object.entries({work:'Selected work',silence:'SILENCE',claims:'ClaimGuard',urithi:'Urithi',path:'PathWise',heat:'Angstrom Lab',aac:'AAC Lab',more:'More work',depth:'Engineering notes',radar:'TriAgent Radar',lab:'Playground',architecture:'Architecture',about:'About',updates:'GitHub activity',contact:'Contact'})){
  const a=document.createElement('a');a.href='#'+id;a.textContent=name;a.onclick=()=>menu.close();$('#choices').append(a)
 }
 search.oninput=()=>{for(const a of $('#choices').children)a.hidden=!a.textContent.toLowerCase().includes(search.value.toLowerCase().trim())};
@@ -331,4 +445,41 @@ fetch('https://api.github.com/users/SandeepMadhavarapu/events/public?per_page=10
  document.querySelector('#range').textContent='Events in this sample · '+days[0]+' to '+days[27]+' UTC';
  document.querySelector('#stats').hidden=false
 }).catch(()=>{})
+</script>
+<script>
+(()=>{
+ const filters=document.querySelectorAll('#filters button'), cards=[...document.querySelectorAll('#archive article')]
+ function select(button){
+   for(const b of filters)b.setAttribute('aria-pressed',String(b===button))
+   for(const item of cards){
+     item.hidden=button.textContent!=='All'&&button.textContent!==item.dataset.kind
+     if(item.hidden)item.querySelector('video').pause()
+   }
+   document.getElementById('archiveCount').textContent=cards.filter(c=>!c.hidden).length+' projects'
+ }
+ for(const b of filters)b.onclick=()=>select(b)
+ function reveal(){
+   const target=cards.find(c=>'#'+c.id===location.hash)
+   if(target?.hidden){select(filters[0]);target.scrollIntoView()}
+ }
+ addEventListener('hashchange',reveal)
+ const videos=[...document.querySelectorAll('#work video')]
+ const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+   for(const e of entries)if(!e.isIntersecting)e.target.pause()
+ }):null
+ for(const v of videos){
+   observer?.observe(v)
+   v.addEventListener('play',()=>{for(const other of videos)if(other!==v)other.pause()})
+   const card=v.closest('article')
+   if(!card)continue
+   card.addEventListener('pointerenter',event=>{
+     if(event.pointerType==='mouse'&&document.documentElement.dataset.motion==='on'&&!navigator.connection?.saveData&&v.paused){
+       v.dataset.hover='true';v.play().catch(()=>{})
+     }
+   })
+   v.addEventListener('pointerdown',()=>delete v.dataset.hover)
+   card.addEventListener('pointerleave',()=>{if(v.dataset.hover){v.pause();delete v.dataset.hover}})
+ }
+ document.getElementById('motion').addEventListener('click',()=>{if(document.documentElement.dataset.motion==='off')videos.forEach(v=>v.pause())})
+})()
 </script></body></html>

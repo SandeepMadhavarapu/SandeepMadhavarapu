@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['atlas/**','passport/**','os/**','index.html','studio.cjs','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
+    paths: ['atlas/**','passport/**','os/**','index.html','studio.cjs','home-check.cjs','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
 permissions:
   contents: read
   pages: write
@@ -52,6 +52,7 @@ jobs:
           node passport/check.cjs
           rm public/passport/check.cjs
           node atlas/test.cjs
+          node home-check.cjs
           node studio.cjs
           node <<'JS'
           const {chromium}=require('playwright'),assert=require('node:assert');
