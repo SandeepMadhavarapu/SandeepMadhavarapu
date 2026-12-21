@@ -42,6 +42,10 @@ jobs:
           node passport/check.cjs
           curl -fsSL --retry 3 "${PASSPORT_BASE}passport/sandeep-engineering.pdf" -o /tmp/passport.pdf
           test "$(head -c 5 /tmp/passport.pdf)" = '%PDF-'
+      - name: Check the live scrolling showcase and archive
+        run: node home-check.cjs
+        env:
+          HOME_URL: https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/
       - run: node audit.cjs
       - name: Test the deployed project atlas and film
         run: node atlas/test.cjs

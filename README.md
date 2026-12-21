@@ -8,17 +8,17 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/0"><img alt="SILENCE illustrated chapter" src="reel/silence.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/SILENCE"><strong>SILENCE</strong></a><br>76 of 209 NYC floods lacked a nearby 311 report.</td>
-<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/1"><img alt="ClaimGuard illustrated chapter" src="reel/claims.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon"><strong>ClaimGuard</strong></a><br>109 correct suggestions across 170 synthetic targets.</td>
-<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/4"><img alt="Angstrom Lab illustrated chapter" src="reel/heat.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/angstrom-lab"><strong>Angstrom Lab</strong></a><br>Thermal diffusivity from two simulated signals.</td>
+<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#silence"><img alt="SILENCE illustrated chapter" src="reel/silence.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/SILENCE"><strong>SILENCE</strong></a><br>76 of 209 NYC floods lacked a nearby 311 report.</td>
+<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#claims"><img alt="ClaimGuard illustrated chapter" src="reel/claims.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon"><strong>ClaimGuard</strong></a><br>109 correct suggestions across 170 synthetic targets.</td>
+<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#urithi"><img alt="Urithi illustrated chapter" src="reel/urithi.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/urithi"><strong>Urithi</strong></a><br>Six answers prepare a bilingual visit checklist.</td>
 </tr><tr>
-<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/2"><img alt="Urithi illustrated chapter" src="reel/urithi.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/urithi"><strong>Urithi</strong></a><br>Six answers prepare a bilingual visit checklist.</td>
-<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/3"><img alt="PathWise illustrated chapter" src="reel/path.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/PathWise"><strong>PathWise</strong></a><br>11 engines link student decisions to evidence.</td>
-<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/5"><img alt="AAC Lab illustrated chapter" src="reel/aac.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/AAC"><strong>AAC Lab</strong></a><br>4.1 s trial quantization vs 143 ms transform on CPU.</td>
+<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#path"><img alt="PathWise illustrated chapter" src="reel/path.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/PathWise"><strong>PathWise</strong></a><br>11 engines link student decisions to evidence.</td>
+<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#heat"><img alt="Angstrom Lab illustrated chapter" src="reel/heat.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/angstrom-lab"><strong>Angstrom Lab</strong></a><br>Thermal diffusivity from two simulated signals.</td>
+<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#aac"><img alt="AAC Lab illustrated chapter" src="reel/aac.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/AAC"><strong>AAC Lab</strong></a><br>4.1 s trial quantization vs 143 ms transform on CPU.</td>
 </tr>
 </table>
 
-[**All 20 projects**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Engineering OS](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Evidence vault](PROOF.md)
+[**14 more projects →**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#more)　 [All 20 projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Engineering OS](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Evidence vault](PROOF.md)
 
 <details>
 <summary>Explore by role and try difficult cases</summary>
