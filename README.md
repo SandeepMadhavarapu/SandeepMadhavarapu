@@ -67,14 +67,16 @@ I built a bilingual prototype that turns six answers into a document checklist a
 
 ### Engineering dashboard
 
-Public default branches · 2026-12-21 UTC · One push workflow per revision where available. A dash means no stable release was listed.
+Public default branches · 2026-12-21 UTC · One push workflow per revision where available. Follow the evidence links for study results and test methods.
 
-| Project | Latest revision | Workflow | Release |
+| Project | Latest revision | Workflow | Evidence |
 | --- | --- | --- | --- |
-| [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE) | [86aedee](https://github.com/SandeepMadhavarapu/SILENCE/commit/86aedee1e01e3f725db20660dacd0808f47091ae) · 2026-12-21 | [No push check found](https://github.com/SandeepMadhavarapu/SILENCE/actions) | — |
-| [ClaimGuard-Hackathon](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) | [2e6a99e](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/commit/2e6a99e190c8bbfa75ae061a3cdc330cd4576a28) · 2026-12-21 | [Web tests · success](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/actions/runs/50702507647) | — |
-| [urithi](https://github.com/SandeepMadhavarapu/urithi) | [20c62b3](https://github.com/SandeepMadhavarapu/urithi/commit/20c62b3e9cca018f5e404df499032e8096f465dc) · 2026-12-21 | [Urithi CI · in_progress](https://github.com/SandeepMadhavarapu/urithi/actions/runs/50702513822) | — |
-| [PathWise](https://github.com/SandeepMadhavarapu/PathWise) | [d290922](https://github.com/SandeepMadhavarapu/PathWise/commit/d29092282385ea106e050b184a9a1db9b84de4c8) · 2026-12-21 | [No push check found](https://github.com/SandeepMadhavarapu/PathWise/actions) | — |
-| [worldcup-oracle](https://github.com/SandeepMadhavarapu/worldcup-oracle) | [0151919](https://github.com/SandeepMadhavarapu/worldcup-oracle/commit/01519190e4ce08ac360b39b8d82761a5dc26b289) · 2026-12-21 | [CI · in_progress](https://github.com/SandeepMadhavarapu/worldcup-oracle/actions/runs/50702515874) | — |
+| [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE) | [3e27446](https://github.com/SandeepMadhavarapu/SILENCE/commit/3e27446a7062fbdcd3fc8269ba90ee5a7711e8a9) · 2026-12-21 | [SILENCE tests · failure](https://github.com/SandeepMadhavarapu/SILENCE/actions/runs/50702743367) | [76 of 209 without reports](https://github.com/SandeepMadhavarapu/SILENCE/blob/3e27446a7062fbdcd3fc8269ba90ee5a7711e8a9/docs/robustness.md) |
+| [ClaimGuard-Hackathon](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) | [8eb31ea](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/commit/8eb31ead69d46882fe19e6b81059d4175dee7199) · 2026-12-21 | [Web tests · success](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/actions/runs/50702649053) | [Held-out OCR evaluation](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/tree/8eb31ead69d46882fe19e6b81059d4175dee7199/evaluation/heldout) |
+| [urithi](https://github.com/SandeepMadhavarapu/urithi) | [797db87](https://github.com/SandeepMadhavarapu/urithi/commit/797db8795c556a4acf4b46c9a2453a8ee73b83d3) · 2026-12-21 | [Urithi CI · in_progress](https://github.com/SandeepMadhavarapu/urithi/actions/runs/50702654020) | [Ledger and consent checks](https://github.com/SandeepMadhavarapu/urithi/blob/797db8795c556a4acf4b46c9a2453a8ee73b83d3/README.md#test-it) |
+| [PathWise](https://github.com/SandeepMadhavarapu/PathWise) | [3cbd05a](https://github.com/SandeepMadhavarapu/PathWise/commit/3cbd05ace274cfb0f4acfef492f7f6a2b16014f1) · 2026-12-21 | [PathWise tests · in_progress](https://github.com/SandeepMadhavarapu/PathWise/actions/runs/50702744751) | [Rule engine verification](https://github.com/SandeepMadhavarapu/PathWise/blob/3cbd05ace274cfb0f4acfef492f7f6a2b16014f1/README.md#verification) |
+| [worldcup-oracle](https://github.com/SandeepMadhavarapu/worldcup-oracle) | [1a5f4ba](https://github.com/SandeepMadhavarapu/worldcup-oracle/commit/1a5f4ba9c054f62b9535f2661ff4de2a91775edf) · 2026-12-21 | [CI · failure](https://github.com/SandeepMadhavarapu/worldcup-oracle/actions/runs/50702655741) | [Model assumptions](https://github.com/SandeepMadhavarapu/worldcup-oracle/blob/1a5f4ba9c054f62b9535f2661ff4de2a91775edf/docs/model-notes.md) |
+
+[![Portfolio deployment](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml/badge.svg)](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml)
 
 <!-- review:end -->
