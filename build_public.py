@@ -76,10 +76,15 @@ for name in names:
         h,date,title=entry.split('\t',2)
         docs.append([name,'Commit · '+date,title[:175],base+'/commit/'+h,'History'])
     runs=api(name,'/actions/runs?branch='+urllib.parse.quote(branch)+'&per_page=20').get('workflow_runs',[])
-    run=next((r for r in runs if r['head_sha']==sha and r['event']=='push' and 'codeql' not in r['name'].lower()),None)
-    check=f'[Latest workflows]({base}/actions)'
-    if run and run.get('conclusion') and run['conclusion'] in ('success','failure'):
-        check=f"[{run['conclusion']} at snapshot]({run['html_url']}) · "+check
+    latest={}
+    for run in runs:
+        if run['head_sha']==sha:
+            latest.setdefault((run['workflow_id'],run['event']),run)
+    check=f'[All runs]({base}/actions)'
+    if latest:
+        check=' · '.join("[{} · {} · {}]({})".format(re.sub(r'[^a-zA-Z0-9 ._-]','',v['name']),v['event'],v.get('conclusion') or v['status'],v['html_url']) for v in latest.values())+' · '+check
+    else:
+        check='No matching run in recent sample · '+check if runs else 'No runs returned · '+check
     rel=api(name,'/releases?per_page=6')
     release=next((r for r in rel if not r['prerelease'] and not r['draft']),None) if isinstance(rel,list) else None
     tag='['+release['tag_name'].replace('|','/')+']('+release['html_url']+')' if release else ('—' if isinstance(rel,list) else 'Unavailable')
@@ -92,7 +97,7 @@ for name in names:
 (site/'evidence.json').write_text(json.dumps(docs,ensure_ascii=False))
 readme=Path('README.md')
 start,end='<!-- review:start -->','<!-- review:end -->'
-section='\n'.join([start,'','### Engineering dashboard','',f'Public default branches · {stamp} UTC · Final checks are linked when available at capture time. Follow the evidence links for study results and test methods.','', '| Project | Latest revision | Workflow | Evidence |','| --- | --- | --- | --- |',*rows,'',*(['Latest stable releases · '+' · '.join(releases),''] if releases else []),'[![Portfolio deployment](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml/badge.svg)](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml)','',end])
+section='\n'.join([start,'','### Engineering dashboard','',f'Public default branches · {stamp} UTC · Latest run per workflow and trigger for each displayed revision, sampled from 20 recent branch runs. Empty results can reflect API limits. Follow the evidence links for study results and test methods.','', '| Project | Latest revision | Workflow | Evidence |','| --- | --- | --- | --- |',*rows,'',*(['Latest stable releases · '+' · '.join(releases),''] if releases else []),'[![Portfolio deployment](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml/badge.svg)](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml)','',end])
 text=readme.read_text()
 if start in text:
     assert end in text

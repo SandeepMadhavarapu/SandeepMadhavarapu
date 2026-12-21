@@ -17,8 +17,15 @@ async function main(){
      break
    }
  }
+ try{
+   const res=await fetch('https://api.github.com/repos/anudeep-bonagiri/hollow-twin/pulls?state=closed&per_page=100',{headers:{'User-Agent':'public-project-index'}})
+   if(res.ok){
+     const merged=(await res.json()).filter(p=>p.user?.login===owner&&p.merged_at&&Number.isInteger(p.number)).sort((a,b)=>b.merged_at.localeCompare(a.merged_at))
+     if(merged.length)rows.push([merged[0].merged_at,'Hollow Twin','Merged contribution',merged[0].number])
+   }
+ }catch(e){console.warn('External activity unavailable',e.message)}
  if(!rows.length)throw Error('No qualifying changes')
- const body=rows.sort((a,b)=>b[0].localeCompare(a[0])).slice(0,4).map(([date,repo,title,sha])=>'- '+date.slice(0,10)+' · ['+repo+'](https://github.com/'+owner+'/'+repo+'/commit/'+sha+') — '+title).join('\n')
+ const body=rows.sort((a,b)=>b[0].localeCompare(a[0])).slice(0,4).map(([date,repo,title,sha])=>repo==='Hollow Twin'?'- '+date.slice(0,10)+' · [Hollow Twin #'+sha+'](https://github.com/anudeep-bonagiri/hollow-twin/pull/'+sha+') — '+title:'- '+date.slice(0,10)+' · ['+repo+'](https://github.com/'+owner+'/'+repo+'/commit/'+sha+') — '+title).join('\n')
  const old=fs.readFileSync('README.md','utf8')
  const next=old.replace(/<!-- recent:start -->[\s\S]*?<!-- recent:end -->/,'<!-- recent:start -->\n'+body+'\n<!-- recent:end -->')
  fs.writeFileSync('README.md',next)
