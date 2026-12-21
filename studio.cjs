@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),{execFileSync}=require('node:child_process');
 (async()=>{
- const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
+ const browser=await chromium.launch({channel:'chrome'});
  try{
  const local='http://127.0.0.1:8765/';
  const sources=[
