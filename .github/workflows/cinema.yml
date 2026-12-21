@@ -1,0 +1,42 @@
+name: Build project cinema
+on:
+  workflow_dispatch:
+  push:
+    paths: ['cinema.cjs','projects.json','.github/workflows/cinema.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          npm install --no-save --ignore-scripts @napi-rs/canvas@0.1.80
+          node cinema.cjs
+          du -h reel/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: reel/
+  publish:
+    runs-on: ubuntu-latest
+    needs: render
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: reel
+          path: reel
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reel
+          git diff --cached --quiet || (git commit -m 'Publish ten 8-second chapters and the complete 80-second film' && git pull --rebase && git push)
