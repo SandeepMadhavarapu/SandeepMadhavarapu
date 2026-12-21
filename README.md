@@ -4,21 +4,106 @@
 
 [**Résumé**](RESUME.md)　 [Engineering passport](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/passport/)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [Watch my work · 80s](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#film)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
 
-### Selected work
+## Selected work
+
+[Skip to 14 more projects ↓](#more-work)
+
+### SILENCE · Mapping unreported floods
+
+Across 59 New York City storms, **76 of 209** sensor-detected floods had no matching 311 report within 500 meters during the storm or the following 24 hours.
+
+[![SILENCE walkthrough](field/silence.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#silence)
+
+[**Replay storms**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) · [Source](https://github.com/SandeepMadhavarapu/SILENCE) · [Project details](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#silence)
+
+---
+
+### ClaimGuard · On-device document review
+
+On 300 synthetic documents, ClaimGuard made **109 correct suggestions across 170 targets** and withheld all 130 cases that required a hold.
+
+[![ClaimGuard walkthrough](field/claims.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#claims)
+
+[**See evaluation**](https://claimguard-hackathon.vercel.app/evaluation.html) · [Source](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) · [Project details](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#claims)
+
+---
+
+### Urithi · M-PESA inheritance
+
+Six answers give families a bilingual checklist for an inheritance appointment. The simulation sends disputed claims to a person for review.
+
+[![Urithi walkthrough](field/urithi.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#urithi)
+
+[**Try the prototype**](https://urithi-ke.vercel.app/) · [Source](https://github.com/SandeepMadhavarapu/urithi) · [Project details](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#urithi)
+
+---
+
+### PathWise · Student decision rules
+
+I built **11 rule engines** that flag missing evidence before offering a decision. Six test suites cover 456 assertions.
+
+[![PathWise animated diagram](field/system3.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#path)
+
+[**Try PathWise**](https://path-wise-amber.vercel.app/) · [Source](https://github.com/SandeepMadhavarapu/PathWise) · [Project details](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#path)
+
+---
+
+### Angstrom Lab · Heat transfer
+
+I used two simulated temperature signals to estimate thermal diffusivity. One aluminium sweep came within **0.02%** of the known value.
+
+[![Angstrom Lab animated diagram](field/heat.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#heat)
+
+[**Explore the simulation**](https://sandeepmadhavarapu.github.io/angstrom-lab/) · [Source](https://github.com/SandeepMadhavarapu/angstrom-lab) · [Project details](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#heat)
+
+---
+
+### AAC Lab · Audio performance
+
+For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1 seconds** and the transform took **143 milliseconds**.
+
+[![AAC Lab animated diagram](field/aac.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#aac)
+
+[**View benchmark**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/5) · [Source](https://github.com/SandeepMadhavarapu/AAC) · [Project details](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#aac)
+
+## More work
+
+[Filter projects by category ↗](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#more)
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#silence"><img alt="SILENCE illustrated chapter" src="reel/silence.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/SILENCE"><strong>SILENCE</strong></a><br>76 of 209 NYC floods lacked a nearby 311 report.</td>
-<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#claims"><img alt="ClaimGuard illustrated chapter" src="reel/claims.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon"><strong>ClaimGuard</strong></a><br>109 correct suggestions across 170 synthetic targets.</td>
-<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#urithi"><img alt="Urithi illustrated chapter" src="reel/urithi.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/urithi"><strong>Urithi</strong></a><br>Six answers prepare a bilingual visit checklist.</td>
-</tr><tr>
-<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#path"><img alt="PathWise illustrated chapter" src="reel/path.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/PathWise"><strong>PathWise</strong></a><br>11 engines link student decisions to evidence.</td>
-<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#heat"><img alt="Angstrom Lab illustrated chapter" src="reel/heat.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/angstrom-lab"><strong>Angstrom Lab</strong></a><br>Thermal diffusivity from two simulated signals.</td>
-<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#aac"><img alt="AAC Lab illustrated chapter" src="reel/aac.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/AAC"><strong>AAC Lab</strong></a><br>4.1 s trial quantization vs 143 ms transform on CPU.</td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/6"><img width="100%" src="reel/cup.webp" alt="WorldCup Oracle preview"><br><strong>WorldCup Oracle</strong></a><br><sub>Tournament forecasts</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/7"><img width="100%" src="reel/helios.webp" alt="HELIOS preview"><br><strong>HELIOS</strong></a><br><sub>Lunar energy</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/8"><img width="100%" src="reel/mediz.webp" alt="MediZ preview"><br><strong>MediZ</strong></a><br><sub>Patient guides</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/9"><img width="100%" src="reel/radar.webp" alt="TriAgent Radar preview"><br><strong>TriAgent Radar</strong></a><br><sub>Student opportunities</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/10"><img width="100%" src="reel/ihh.webp" alt="Immigrant Hall of Honor preview"><br><strong>Immigrant Hall of Honor</strong></a><br><sub>Oral history</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/11"><img width="100%" src="reel/zuri.webp" alt="Zuri Connect Africa preview"><br><strong>Zuri Connect Africa</strong></a><br><sub>Mobile money</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/12"><img width="100%" src="reel/meridian.webp" alt="Meridian preview"><br><strong>Meridian</strong></a><br><sub>Architecture</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/13"><img width="100%" src="reel/kinetic.webp" alt="Kinetic Imaging Lab preview"><br><strong>Kinetic Imaging Lab</strong></a><br><sub>Imaging research</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/14"><img width="100%" src="reel/maze.webp" alt="MazeRunner preview"><br><strong>MazeRunner</strong></a><br><sub>Pathfinding</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/15"><img width="100%" src="reel/verify.webp" alt="VerifyTech preview"><br><strong>VerifyTech</strong></a><br><sub>News animation</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/16"><img width="100%" src="reel/library.webp" alt="Library Management preview"><br><strong>Library Management</strong></a><br><sub>Library loans</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/17"><img width="100%" src="reel/python.webp" alt="Python Projects preview"><br><strong>Python Projects</strong></a><br><sub>Algorithms</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/18"><img width="100%" src="reel/portfolio.webp" alt="Earlier portfolio preview"><br><strong>Earlier portfolio</strong></a><br><sub>Interaction design</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/19"><img width="100%" src="reel/study.webp" alt="LLM efficiency study preview"><br><strong>LLM efficiency study</strong></a><br><sub>ML evaluation</sub></td>
 </tr>
 </table>
 
-[**14 more projects →**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#more)　 [All 20 projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Engineering OS](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Evidence vault](PROOF.md)
+## Engineering notes
+
+[All 20 projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Engineering OS](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Evidence vault](PROOF.md)
 
 <details>
 <summary>Explore by role and try difficult cases</summary>
@@ -32,9 +117,7 @@
 </details>
 
 <details>
-<summary>Additional projects and product walkthroughs</summary>
-
-[TriAgent Radar](RADAR.md) · [WorldCup Oracle](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/6) · [HELIOS](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/7) · [MediZ](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/8) · [Immigrant Hall of Honor](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/10)
+<summary>Project history</summary>
 
 [Engineering journal](showcase/journal.md) · [Geography](FIELD.md#places) · [Timeline](field/timeline.md)
 
