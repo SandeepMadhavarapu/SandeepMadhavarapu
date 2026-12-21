@@ -65,7 +65,9 @@ for name in names:
         docs.append([name,'Commit · '+date,title[:175],base+'/commit/'+h,'History'])
     runs=api(name,'/actions/runs?branch='+urllib.parse.quote(branch)+'&per_page=20').get('workflow_runs',[])
     run=next((r for r in runs if r['head_sha']==sha and r['event']=='push' and 'codeql' not in r['name'].lower()),None)
-    check=('['+run['name'].replace('|','/')[:26]+' · '+(run['conclusion'] or run['status'])+']('+run['html_url']+')') if run else '[No push check found]('+base+'/actions)'
+    check=f'[Latest workflows]({base}/actions)'
+    if run and run.get('conclusion') and run['conclusion'] in ('success','failure'):
+        check=f"[{run['conclusion']} at snapshot]({run['html_url']}) · "+check
     rel=api(name,'/releases?per_page=6')
     release=next((r for r in rel if not r['prerelease'] and not r['draft']),None) if isinstance(rel,list) else None
     tag='['+release['tag_name'].replace('|','/')+']('+release['html_url']+')' if release else ('—' if isinstance(rel,list) else 'Unavailable')
@@ -78,7 +80,7 @@ for name in names:
 (site/'evidence.json').write_text(json.dumps(docs,ensure_ascii=False))
 readme=Path('README.md')
 start,end='<!-- review:start -->','<!-- review:end -->'
-section='\n'.join([start,'','### Engineering dashboard','',f'Public default branches · {stamp} UTC · One push workflow per revision where available. Follow the evidence links for study results and test methods.','', '| Project | Latest revision | Workflow | Evidence |','| --- | --- | --- | --- |',*rows,'',*(['Latest stable releases · '+' · '.join(releases),''] if releases else []),'[![Portfolio deployment](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml/badge.svg)](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml)','',end])
+section='\n'.join([start,'','### Engineering dashboard','',f'Public default branches · {stamp} UTC · Final checks are linked when available at capture time. Follow the evidence links for study results and test methods.','', '| Project | Latest revision | Workflow | Evidence |','| --- | --- | --- | --- |',*rows,'',*(['Latest stable releases · '+' · '.join(releases),''] if releases else []),'[![Portfolio deployment](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml/badge.svg)](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml)','',end])
 text=readme.read_text()
 if start in text:
     assert end in text

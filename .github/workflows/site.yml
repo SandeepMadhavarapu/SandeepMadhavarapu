@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['os/**','index.html','studio.cjs','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
+    paths: ['atlas/**', 'projects.json','os/**','index.html','studio.cjs','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
 permissions:
   contents: read
   pages: write
@@ -24,6 +24,8 @@ jobs:
       - run: |
           mkdir -p public/assets
           cp index.html public/
+          cp -r atlas reel public/
+          cp projects.json public/atlas/
           cp assets/*.gif assets/wave.svg public/assets/
           python3 -m venv /tmp/poster-env
           /tmp/poster-env/bin/pip install Pillow==11.3.0
@@ -42,6 +44,7 @@ jobs:
           npm install --ignore-scripts --no-save playwright@1.56.1 axe-core@4.10.3
           python3 -m http.server 8765 --bind 127.0.0.1 -d public &
           node os/check.cjs
+          node atlas/test.cjs
           node studio.cjs
           node <<'JS'
           const {chromium}=require('playwright'),assert=require('node:assert');
