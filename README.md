@@ -116,9 +116,9 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 
 <!-- recent:start -->
 - 2026-12-21 · [urithi](https://github.com/SandeepMadhavarapu/urithi/commit/c0d5ae10bc9c8cd69b0eec04fa049703a34df28b) — Account for replenished slots in local container test and reject unexpected statuses
-- 2026-12-21 · [ClaimGuard-Hackathon](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/commit/ea9b55b602db237cd0ffd7cc2965da8d9cdee4d4) — Connect live demo, source graph, reproducible tests and isolated examples
-- 2026-12-21 · [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE/commit/8f9808f6271ed7341cd9c79036a9789d23369382) — Connect live demo, source graph, reproducible tests and isolated examples
-- 2026-12-21 · [PathWise](https://github.com/SandeepMadhavarapu/PathWise/commit/750609ad289b9b6c1d80ba7d389d5305fa798cbb) — Connect live demo, source graph, reproducible tests and isolated examples
+- 2026-12-21 · [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE/commit/5256e16024706c6b3f714bffe16e5043389c6c9c) — Document clean setup, test scope and Codespaces entry
+- 2026-12-21 · [ClaimGuard-Hackathon](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/commit/1e38d7835dea085465d321ad8025e13bf08e46a8) — Prepare a reproducible workspace with the tested runtime and install step
+- 2026-12-21 · [PathWise](https://github.com/SandeepMadhavarapu/PathWise/commit/3cbd05ace274cfb0f4acfef492f7f6a2b16014f1) — Run documented tests on pushes and pull requests
 <!-- recent:end -->
 
 
