@@ -60,3 +60,19 @@ I built a bilingual prototype that turns six answers into a document checklist a
 </details>
 
 **Tools I use** · TypeScript · React · Python · SQL · Supabase · Firebase
+
+<!-- review:start -->
+
+### Engineering dashboard
+
+Public default branches · 2026-12-21 UTC · One push workflow per revision where available. A dash means no stable release was listed.
+
+| Project | Latest revision | Workflow | Release |
+| --- | --- | --- | --- |
+| [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE) | [86aedee](https://github.com/SandeepMadhavarapu/SILENCE/commit/86aedee1e01e3f725db20660dacd0808f47091ae) · 2026-12-21 | [No push check found](https://github.com/SandeepMadhavarapu/SILENCE/actions) | — |
+| [ClaimGuard-Hackathon](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) | [2e6a99e](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/commit/2e6a99e190c8bbfa75ae061a3cdc330cd4576a28) · 2026-12-21 | [Web tests · success](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/actions/runs/50702507647) | — |
+| [urithi](https://github.com/SandeepMadhavarapu/urithi) | [20c62b3](https://github.com/SandeepMadhavarapu/urithi/commit/20c62b3e9cca018f5e404df499032e8096f465dc) · 2026-12-21 | [Urithi CI · in_progress](https://github.com/SandeepMadhavarapu/urithi/actions/runs/50702513822) | — |
+| [PathWise](https://github.com/SandeepMadhavarapu/PathWise) | [d290922](https://github.com/SandeepMadhavarapu/PathWise/commit/d29092282385ea106e050b184a9a1db9b84de4c8) · 2026-12-21 | [No push check found](https://github.com/SandeepMadhavarapu/PathWise/actions) | — |
+| [worldcup-oracle](https://github.com/SandeepMadhavarapu/worldcup-oracle) | [0151919](https://github.com/SandeepMadhavarapu/worldcup-oracle/commit/01519190e4ce08ac360b39b8d82761a5dc26b289) · 2026-12-21 | [CI · in_progress](https://github.com/SandeepMadhavarapu/worldcup-oracle/actions/runs/50702515874) | — |
+
+<!-- review:end -->
