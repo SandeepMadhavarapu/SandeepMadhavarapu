@@ -26,6 +26,35 @@ jobs:
               p.setDefaultTimeout(8000);
               await p.goto('https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/',{waitUntil:'domcontentloaded'});
               await p.evaluate(()=>document.fonts.ready);
+              await p.waitForFunction(()=>document.querySelectorAll('#city .tower').length>0);
+              const day=p.locator('#day');
+              const last=await p.locator('#count').innerText();
+              await day.press('ArrowLeft');
+              assert.notEqual(await p.locator('#count').innerText(),last);
+              for(const device of await p.locator('figure').all()){
+                await device.scrollIntoViewIfNeeded();
+                await device.locator('img').evaluate(img=>img.decode());
+                const pixels=await device.locator('img').evaluate(img=>img.naturalWidth);
+                console.log('Poster width',pixels);
+                assert(pixels>=720);
+                const btn=device.locator('button');
+                await btn.click();
+                assert((await device.locator('img').getAttribute('src')).endsWith('.gif'));
+                await btn.click();
+              }
+              const renderer=await p.locator('canvas').getAttribute('data-engine');
+              console.log('Studio renderer',renderer);
+              const hashes=new Set();
+              for(const b of await p.locator('#scenes button').all()){
+                await b.click();
+                hashes.add(await p.evaluate(()=>document.querySelector('canvas').toDataURL().length));
+              }
+              assert(hashes.size===4);
+              const cpu=await browser.newPage({reducedMotion:'reduce'});
+              await cpu.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){return kind==='webgl2'?null:get.call(this,kind,...args)}});
+              await cpu.goto(p.url(),{waitUntil:'domcontentloaded'});
+              assert.equal(await cpu.locator('canvas').getAttribute('data-engine'),'contours');
+              await cpu.close();
               assert.equal(await p.locator('html').getAttribute('data-motion'),'off');
               for(const w of [320,360,390,430,768,820,1024,1280,1440]){
                 await p.setViewportSize({width:w,height:820});
