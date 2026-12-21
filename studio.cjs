@@ -3,6 +3,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),{execFileSync}=requ
  const browser=await chromium.launch({channel:'chrome'});
  try{
  const local='http://127.0.0.1:8765/';
+ const previews={};
  const sources=[
  ['urithi','https://urithi-ke.vercel.app/',/urithi/i],
  ['radar','https://triagent-radar.vercel.app/',/triagent/i],
@@ -16,9 +17,11 @@ const {chromium}=require('playwright'),fs=require('node:fs'),{execFileSync}=requ
  if(!response.ok()||!re.test(await p.title())||(await p.locator('body').innerText()).length<180)throw Error('Unexpected public page');
  await p.screenshot({path:'/tmp/'+id+'.png',animations:'disabled',timeout:10000});
  execFileSync('/tmp/poster-env/bin/python',['-c','from PIL import Image;import sys;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],quality=90)','/tmp/'+id+'.png','public/assets/'+id+'.webp']);
+ previews[id]=new Date().toISOString();
  console.log('Poster',id,'1920 px');
  }catch(e){console.log('Poster fallback',id,e.message)}finally{await p.close()}
  }
+ fs.writeFileSync('public/previews.json',JSON.stringify(previews));
  const p=await browser.newPage();
  try{
  const res=await p.request.get('https://github.com/users/SandeepMadhavarapu/contributions',{timeout:16000});
