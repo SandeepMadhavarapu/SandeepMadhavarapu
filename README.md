@@ -1,12 +1,15 @@
 ![Sandeep Madhavarapu · Software engineering and applied ML](field/identity.gif)
 
-**George Mason University · CS 2029**　 Seeking Summer 2027 software engineering and ML internships.
+**Computer Science at George Mason University · 2029**  
+Seeking Summer 2027 software engineering and applied ML internships.
 
-[**Résumé**](RESUME.md)　 [Engineering passport](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/passport/)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [Watch my work · 80s](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#film)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
+I build software that helps people make decisions with incomplete information. My work ranges from mapping NYC floods to reviewing documents on a phone.
+
+[**Résumé**](RESUME.md)　 [Engineering passport](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/passport/)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
 
 ## Selected work
 
-[Skip to 14 more projects ↓](#more-work)
+[Watch the 80-second film](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#film) · [Skip to 14 more projects ↓](#more-work)
 
 ### SILENCE · Mapping unreported floods
 
@@ -14,7 +17,9 @@ Across 59 New York City storms, **76 of 209** sensor-detected floods had no matc
 
 [![SILENCE walkthrough](field/silence.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#silence)
 
-[**Replay storms**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) · [Source](https://github.com/SandeepMadhavarapu/SILENCE) · [Project details](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#silence)
+[**Replay storms**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) · [Code](https://github.com/SandeepMadhavarapu/SILENCE/blob/b64eea23cf0c2256364b7d36cbad3ac697157903/lab/run.py#L11-L25) · [Results](https://github.com/SandeepMadhavarapu/SILENCE/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/SILENCE/blob/main/engineering/decisions/01.md)
+
+[Explore the flood maps](https://github.com/SandeepMadhavarapu/SILENCE/tree/main/engineering/maps)
 
 ---
 
@@ -24,7 +29,7 @@ On 300 synthetic documents, ClaimGuard made **109 correct suggestions across 170
 
 [![ClaimGuard walkthrough](field/claims.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#claims)
 
-[**See evaluation**](https://claimguard-hackathon.vercel.app/evaluation.html) · [Source](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) · [Project details](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#claims)
+[**See evaluation**](https://claimguard-hackathon.vercel.app/evaluation.html) · [Code](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/blob/ea9b55b602db237cd0ffd7cc2965da8d9cdee4d4/evidence-review/firebase-ai.mjs#L101-L124) · [Results](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/blob/main/engineering/decisions/01.md)
 
 ---
 
@@ -34,7 +39,7 @@ Six answers give families a bilingual checklist for an inheritance appointment. 
 
 [![Urithi walkthrough](field/urithi.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#urithi)
 
-[**Try the prototype**](https://urithi-ke.vercel.app/) · [Source](https://github.com/SandeepMadhavarapu/urithi) · [Project details](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#urithi)
+[**Try the prototype**](https://urithi-ke.vercel.app/) · [Code](https://github.com/SandeepMadhavarapu/urithi/blob/c0d5ae10bc9c8cd69b0eec04fa049703a34df28b/lib/rules/engine.ts#L215-L242) · [Results](https://github.com/SandeepMadhavarapu/urithi/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/urithi/blob/main/engineering/decisions/01.md)
 
 ---
 
@@ -44,7 +49,7 @@ I built **11 rule engines** that flag missing evidence before offering a decisio
 
 [![PathWise animated diagram](field/system3.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#path)
 
-[**Try PathWise**](https://path-wise-amber.vercel.app/) · [Source](https://github.com/SandeepMadhavarapu/PathWise) · [Project details](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#path)
+[**Try PathWise**](https://path-wise-amber.vercel.app/) · [Code](https://github.com/SandeepMadhavarapu/PathWise/blob/750609ad289b9b6c1d80ba7d389d5305fa798cbb/pathwise-app/lib/engines/jurisdiction.ts#L83-L98) · [Results](https://github.com/SandeepMadhavarapu/PathWise/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/PathWise/blob/main/engineering/decisions/01.md)
 
 ---
 
@@ -54,7 +59,9 @@ I used two simulated temperature signals to estimate thermal diffusivity. One al
 
 [![Angstrom Lab animated diagram](field/heat.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#heat)
 
-[**Explore the simulation**](https://sandeepmadhavarapu.github.io/angstrom-lab/) · [Source](https://github.com/SandeepMadhavarapu/angstrom-lab) · [Project details](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#heat)
+[**Explore the simulation**](https://sandeepmadhavarapu.github.io/angstrom-lab/) · [Code](https://github.com/SandeepMadhavarapu/angstrom-lab/blob/0340c42118eadf0e7caebf6f23f6b0fbfc451242/src/angstrom_lab/analysis/angstrom.py#L148-L174) · [Results](https://github.com/SandeepMadhavarapu/angstrom-lab/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/angstrom-lab/blob/main/engineering/decisions/01.md)
+
+[Rotate the 3D rig](https://github.com/SandeepMadhavarapu/angstrom-lab/blob/main/engineering/models/rig.stl) · [Exploded view](https://github.com/SandeepMadhavarapu/angstrom-lab/blob/main/engineering/models/exploded.stl)
 
 ---
 
@@ -64,7 +71,7 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 
 [![AAC Lab animated diagram](field/aac.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#aac)
 
-[**View benchmark**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/5) · [Source](https://github.com/SandeepMadhavarapu/AAC) · [Project details](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#aac)
+[**View benchmark**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/5) · [Code](https://github.com/SandeepMadhavarapu/AAC/blob/2b9591ab49e7700ede36acae03ee5387c8bacc99/bench.py#L15-L43) · [Results](https://github.com/SandeepMadhavarapu/AAC/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/AAC/blob/main/engineering/decisions/01.md)
 
 ## More work
 
@@ -102,6 +109,16 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 </table>
 
 ## Engineering notes
+
+[Choose an engineering challenge](CHALLENGES.md) · [What went wrong](FIELD.md#failure-museum)
+
+**Recent engineering changes**
+
+<!-- recent:start -->
+- [Thermal rig assembly and parts](https://github.com/SandeepMadhavarapu/angstrom-lab/commit/0340c42118eadf0e7caebf6f23f6b0fbfc451242)
+- [SILENCE storm maps](https://github.com/SandeepMadhavarapu/SILENCE/commit/0bef059e0b2160fd956081c1fbadb7c815f4883c)
+<!-- recent:end -->
+
 
 [All 20 projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Engineering OS](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Evidence vault](PROOF.md)
 

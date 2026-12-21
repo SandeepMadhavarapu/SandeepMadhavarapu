@@ -16,6 +16,78 @@
 
 ## Failure museum
 
+<details>
+<summary>SILENCE · Hold out whole storms</summary>
+
+Adding 311 context raised recall at ten from 58.2% to 59.8%. The interval for the difference included zero. A missing report cannot establish that nobody observed flooding.
+
+**Decision**  
+Keep the newest five storms out of the development sample. The smaller evaluation set makes uncertainty harder to ignore.
+
+[Inspect implementation](https://github.com/SandeepMadhavarapu/SILENCE/blob/b64eea23cf0c2256364b7d36cbad3ac697157903/lab/run.py#L11-L25) · [Check the measurements](https://github.com/SandeepMadhavarapu/SILENCE/blob/b64eea23cf0c2256364b7d36cbad3ac697157903/README.md#L12-L17)
+
+</details>
+
+<details>
+<summary>ClaimGuard-Hackathon · Constrain the model to document slots</summary>
+
+On the standard synthetic set, 109 of 170 targets were correct and 61 were held. A degraded copy produced a wrong suggestion. The zero-error result only applies to the standard set.
+
+**Decision**  
+Keep values local and constrain the model to a slot selection. A cloud fallback can still process the masked layout.
+
+[Inspect implementation](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/blob/ea9b55b602db237cd0ffd7cc2965da8d9cdee4d4/evidence-review/firebase-ai.mjs#L101-L124) · [Check the measurements](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/blob/ea9b55b602db237cd0ffd7cc2965da8d9cdee4d4/README.md#L247-L252)
+
+</details>
+
+<details>
+<summary>urithi · Make missing dates explicit</summary>
+
+A separate payout load test exposed HTTP 500 responses under racing duplicates. The corrected test recorded one confirmation per payout. The CSV leaves unreported response counts blank.
+
+**Decision**  
+Preserve uncertainty, show the verification warning and keep the rule version attached to the plan.
+
+[Inspect implementation](https://github.com/SandeepMadhavarapu/urithi/blob/c0d5ae10bc9c8cd69b0eec04fa049703a34df28b/lib/rules/engine.ts#L215-L242) · [Check the measurements](https://github.com/SandeepMadhavarapu/urithi/blob/c0d5ae10bc9c8cd69b0eec04fa049703a34df28b/README.md#L126-L131)
+
+</details>
+
+<details>
+<summary>PathWise · Keep jurisdiction evidence explicit</summary>
+
+Malformed records previously reached array operations and threw. The guard avoids that crash. Passing assertions cannot establish coverage of every jurisdiction.
+
+**Decision**  
+Discard unreadable entries before selection. With no usable history, return undefined and preserve the evidence gap.
+
+[Inspect implementation](https://github.com/SandeepMadhavarapu/PathWise/blob/750609ad289b9b6c1d80ba7d389d5305fa798cbb/pathwise-app/lib/engines/jurisdiction.ts#L83-L98) · [Check the measurements](https://github.com/SandeepMadhavarapu/PathWise/blob/750609ad289b9b6c1d80ba7d389d5305fa798cbb/README.md#L183-L188)
+
+</details>
+
+<details>
+<summary>angstrom-lab · Model the far end of the rod</summary>
+
+The short-rod fit had 0.006% bias across 200 simulations. Its nominal 95% interval covered 91% of trials. Hardware validation remains separate.
+
+**Decision**  
+Use both phase and amplitude. The more complex fit needs the rod dimensions and an explicit model check.
+
+[Inspect implementation](https://github.com/SandeepMadhavarapu/angstrom-lab/blob/0340c42118eadf0e7caebf6f23f6b0fbfc451242/src/angstrom_lab/analysis/angstrom.py#L148-L174) · [Check the measurements](https://github.com/SandeepMadhavarapu/angstrom-lab/blob/0340c42118eadf0e7caebf6f23f6b0fbfc451242/README.md#L51-L56)
+
+</details>
+
+<details>
+<summary>AAC · Measure the stages before parallelizing</summary>
+
+Batching gains costs memory. A parallel packer was slower on this CPU, so device and workload belong beside every performance claim.
+
+**Decision**  
+Compare stages on the same 80 seconds of stereo audio. Testing 31 gains took 4.1 seconds versus 143 milliseconds for the transform.
+
+[Inspect implementation](https://github.com/SandeepMadhavarapu/AAC/blob/2b9591ab49e7700ede36acae03ee5387c8bacc99/bench.py#L15-L43) · [Check the measurements](https://github.com/SandeepMadhavarapu/AAC/blob/2b9591ab49e7700ede36acae03ee5387c8bacc99/README.md#L58-L63)
+
+</details>
+
 ### A promising result that did not hold up
 
 The 311 model had the highest primary score. Its uncertainty interval still allowed a small loss. I kept the simpler radar model as a comparison and reported the outcome across storm and depth thresholds. The evidence leaves the value of 311 context unresolved.
