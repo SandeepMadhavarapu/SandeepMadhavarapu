@@ -1,13 +1,12 @@
 # Engineering journal
 
-Weekly highlights from public default branches. Each entry links to the change. Documentation, merges and automated updates are excluded.
+Weekly highlights from public default branches. Each entry links to the change. Highlights are selected from commit titles, skipping merges and common maintenance changes.
 
 ## 2026-12-15 – 2026-12-21
 
-- **urithi** · [Add accessible Urithi project artwork](https://github.com/SandeepMadhavarapu/urithi/commit/23eba506a41e31a15ac36f0ceb1c29b816d62a69)
 - **SILENCE** · [Build the synthetic storm replay before testing the reveal boundary](https://github.com/SandeepMadhavarapu/SILENCE/commit/2e3c9a71211617747a719693286d53a1df18a526)
-- **PathWise** · [Add accessible PathWise project artwork](https://github.com/SandeepMadhavarapu/PathWise/commit/9bf683eb9f1d6235f49337d28f9acecbf1cde9c1)
-- **ClaimGuard-Hackathon** · [Add accessible ClaimGuard project artwork](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/commit/273ed695ab48a09af12d54a5c3cea36008758940)
+- **urithi** · [Add a system overview, engineering trade-offs and demo navigation](https://github.com/SandeepMadhavarapu/urithi/commit/ac862070d74b12e68e6257e65fd8ff8fd5e9152b)
+- **ClaimGuard-Hackathon** · [Add a system overview, engineering trade-offs and demo navigation](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/commit/fd0db3f122ad79572d35b26db88f973879e6c005)
 
 ## 2026-12-08 – 2026-12-14
 
