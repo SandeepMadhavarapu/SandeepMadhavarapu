@@ -32,12 +32,13 @@ for repo in repos:
         part=json.loads(get(f'https://api.github.com/repos/{owner}/{repo}/commits?since={since}&per_page=100&page={page}',True))
         rows+=part
         if len(part)<100:break
+    else:raise ValueError("Incomplete history")
     counts.append(len(rows))
     for row in rows:
         msg=row['commit']['message'].splitlines()[0].strip()
-        if len(row['parents'])>1 or (row.get('author') or {}).get('type')=='Bot' or re.search(r'(?i)artwork|graphics|visual identity|readme|banner|^docs|^chore|^merge|dependabot|profile|documentation|^update .+\.[a-z]+$|branding|engineering guide',msg):continue
+        if len(row['parents'])>1 or (row.get('author') or {}).get('type')=='Bot' or re.search(r'(?i)system overview|demo navigation|artwork|graphics|visual identity|readme|banner|^docs|^chore|^merge|dependabot|profile|documentation|^update .+\.[a-z]+$|branding|engineering guide',msg):continue
         if not re.search(r'(?i)^(add|fix|build|feat|test|improve|implement|support|ship|handle|prevent|verify|validate|refactor|reduce|enable|introduce|harden|repair|restore|guard|correct|remove|limit|protect|replay)',msg):continue
-        msg=re.sub(r'[^\w .,:()/+–—-]','',msg)[:115]
+        msg=re.sub(r'[^\w .,:()/+–—-]','',msg).split(', rebuilt from')[0]
         history.append((row['commit']['committer']['date'][:10],repo,msg,row['sha']))
 for i in range(4):
     end=today-dt.timedelta(days=7*i)
@@ -49,7 +50,8 @@ for i in range(4):
             section.append(f'- **{repo}** · [{msg}](https://github.com/{owner}/{repo}/commit/{sha})')
             seen.add(repo)
     if section:journal += [f'## {start} – {end}','']+section+['']
-if history:(out/'journal.md').write_text('\n'.join(journal))
+if not history:journal.append('No matching changes in the last four weeks.')
+(out/'journal.md').write_text('\n'.join(journal))
 print('Activity',counts,'journal',len(journal))
 days=json.loads(get(base+'calendar.json'))[-182:]
 for mode,bg,ink,accent in [('dark','#0B1421','#F0F6FF','#71E3CC'),('light','#EFF5FA','#112641','#006960')]:
