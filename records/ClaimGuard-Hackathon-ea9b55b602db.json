@@ -1,0 +1,81 @@
+{
+  "name": "ClaimGuard-Hackathon",
+  "revision": "ea9b55b602db237cd0ffd7cc2965da8d9cdee4d4",
+  "day": "2026-12-21",
+  "source": "README.md",
+  "languages": {
+    "py": 51409,
+    "mjs": 258915,
+    "js": 1934,
+    "swift": 139992
+  },
+  "branches": 740,
+  "tests": 12,
+  "imports": 43,
+  "files": 3238,
+  "digest": "e24e282cc5164b0243588fb3e2405bc883d861c06ea6bdca8d05aa931941d50f",
+  "models": [
+    {
+      "path": "evaluation/heldout/results-B-chrome-nano-f5ebfe8.json",
+      "summary": {
+        "planned": 50,
+        "correctOutcomes": 38,
+        "counts": {
+          "Wrong suggestion": 5,
+          "Correct abstention": 18,
+          "Correct extraction": 20,
+          "Missed reference": 7
+        },
+        "lostAt": {
+          "OCR": 11,
+          "Guard": 1
+        },
+        "routes": {
+          "ON_DEVICE": 50
+        },
+        "wrongProposalsBlocked": 15,
+        "guardSweep": {
+          "scans": 50,
+          "picksTried": 168,
+          "wrongShown": 5
+        },
+        "latencyMs": {
+          "samples": 50,
+          "p50": 780,
+          "p95": 851
+        }
+      }
+    },
+    {
+      "path": "evaluation/heldout/results-B-chrome-gemma4-f5ebfe8.json",
+      "summary": {
+        "planned": 50,
+        "correctOutcomes": 29,
+        "counts": {
+          "Missed reference": 17,
+          "Correct abstention": 18,
+          "Correct extraction": 11,
+          "Wrong suggestion": 4
+        },
+        "lostAt": {
+          "OCR": 11,
+          "Model": 10
+        },
+        "routes": {
+          "ON_DEVICE": 50
+        },
+        "wrongProposalsBlocked": 7,
+        "guardSweep": {
+          "scans": 50,
+          "picksTried": 168,
+          "wrongShown": 5
+        },
+        "latencyMs": {
+          "samples": 50,
+          "p50": 2764,
+          "p95": 3138
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "urithi",
+  "revision": "3cb14f2fd114c6782b87f12dda173a679fd82232",
+  "day": "2026-12-21",
+  "source": "README.md",
+  "languages": {
+    "ts": 669753,
+    "tsx": 339394,
+    "js": 73520,
+    "mjs": 163798,
+    "py": 2335
+  },
+  "branches": 1135,
+  "tests": 29,
+  "imports": 322,
+  "files": 397,
+  "digest": "f7be9d1508d4876463530634645af256eae85c4877461a81e9d71fe8e71fdc60"
+}
