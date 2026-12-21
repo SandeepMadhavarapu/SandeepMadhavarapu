@@ -34,7 +34,14 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - run: npm install --ignore-scripts --no-save playwright@1.56.1
+      - run: npm install --ignore-scripts --no-save playwright@1.56.1 axe-core@4.10.3
+      - name: Verify deployed passport and accessible colors
+        env:
+          PASSPORT_BASE: https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/
+        run: |
+          node passport/check.cjs
+          curl -fsSL --retry 3 "${PASSPORT_BASE}passport/sandeep-engineering.pdf" -o /tmp/passport.pdf
+          test "$(head -c 5 /tmp/passport.pdf)" = '%PDF-'
       - run: node audit.cjs
       - name: Test the deployed project atlas and film
         run: node atlas/test.cjs
