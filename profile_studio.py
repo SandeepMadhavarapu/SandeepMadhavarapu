@@ -12,7 +12,7 @@ def get(url,api=False):
     headers={'Authorization':'Bearer '+os.environ['GH_TOKEN']} if api else {}
     with urlopen(Request(url,headers=headers),timeout=25) as r:return r.read()
 def svg(name,h,body):
-    xml=f'<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{h}" viewBox="0 0 1120 {h}"><style>text{{font-family:Arial,sans-serif}}.pulse{{stroke-dasharray:6 100;animation:flow 5s linear infinite}}@keyframes flow{{to{{stroke-dashoffset:-106}}}}@media(prefers-reduced-motion:reduce){{.pulse{{animation:none}}}}</style><rect width="1120" height="{h}" rx="22" fill="{bg}"/>{body}</svg>'
+    xml=f'<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{h}" viewBox="0 0 1120 {h}"><style>.lit{{animation:glint 7s ease-in-out infinite}}@keyframes glint{{50%{{fill-opacity:.48}}}}text{{font-family:Arial,sans-serif}}.pulse{{stroke-dasharray:6 100;animation:flow 5s linear infinite}}@keyframes flow{{to{{stroke-dashoffset:-106}}}}@media(prefers-reduced-motion:reduce){{.lit,.pulse{{animation:none}}}}</style><rect width="1120" height="{h}" rx="22" fill="{bg}"/>{body}</svg>'
     ET.fromstring(xml)
     (out/(name+'-'+mode+'.svg')).write_text(xml)
 def label(x,y,t,size=24,color=None):
@@ -22,7 +22,7 @@ def flow(d,c,dur):
 names=['SILENCE','ClaimGuard','Urithi','PathWise']
 repos=['SILENCE','ClaimGuard-Hackathon','urithi','PathWise']
 areas=['ML research','Healthcare AI','Fintech','Full-stack systems']
-journal=['# Engineering journal','','Weekly highlights from public default branches. Each entry links to the change. Documentation, merges and automated updates are excluded.','']
+journal=['# Engineering journal','','Weekly highlights from public default branches. Each entry links to the change. Highlights are selected from commit titles, skipping merges and common maintenance changes.','']
 counts=[]
 history=[]
 for repo in repos:
@@ -35,7 +35,7 @@ for repo in repos:
     counts.append(len(rows))
     for row in rows:
         msg=row['commit']['message'].splitlines()[0].strip()
-        if len(row['parents'])>1 or (row.get('author') or {}).get('type')=='Bot' or re.search(r'(?i)readme|banner|^docs|^chore|^merge|dependabot|profile|documentation|^update .+\.[a-z]+$|branding|engineering guide',msg):continue
+        if len(row['parents'])>1 or (row.get('author') or {}).get('type')=='Bot' or re.search(r'(?i)artwork|graphics|visual identity|readme|banner|^docs|^chore|^merge|dependabot|profile|documentation|^update .+\.[a-z]+$|branding|engineering guide',msg):continue
         if not re.search(r'(?i)^(add|fix|build|feat|test|improve|implement|support|ship|handle|prevent|verify|validate|refactor|reduce|enable|introduce|harden|repair|restore|guard|correct|remove|limit|protect|replay)',msg):continue
         msg=re.sub(r'[^\w .,:()/+–—-]','',msg)[:115]
         history.append((row['commit']['committer']['date'][:10],repo,msg,row['sha']))
@@ -58,6 +58,8 @@ for mode,bg,ink,accent in [('dark','#0B1421','#F0F6FF','#71E3CC'),('light','#EFF
         y=116+i*4
         lines+=flow(f'M710 {y} C850 {-165+i*10} 925 {380-i*12} 1160 {35+i*5}',accent,5+i*.22)
     mark='M40 32 H25 Q14 32 14 42 T25 52 H30 Q41 52 41 62 T30 72 H14 M52 72 V32 L70 55 L88 32 V72'
+    for i in range(28):
+        lines+=f'<circle class="lit" style="animation-delay:-{i*.33}s" cx="{720+(i*73)%390}" cy="{23+(i*59)%180}" r="{1+i%3}" fill="{accent}"/>'
     svg('signature',228,flow(mark,accent,4)+lines+label(40,145,'Sandeep Madhavarapu',55)+label(42,192,'Software engineering   /   Applied machine learning',25,accent))
     body=label(36,45,'Public repository activity',30)+label(36,81,f'Commits over 28 days through {today} UTC',21,accent)
     for j,(name,n,area) in enumerate(zip(names,counts,areas)):
@@ -69,7 +71,7 @@ for mode,bg,ink,accent in [('dark','#0B1421','#F0F6FF','#71E3CC'),('light','#EFF
         for i,(date,level,n) in enumerate(days):
             a,b=divmod(i,7)
             x=244+32*(a-b);y=206+6*a+13*b;h=4+min(140,22*math.log2(n+1))
-            body+=f'<g transform="translate({x} {y})"><path d="M-29 0v{-h}l29 9v{h}z" fill="#3278a5"/><path d="M29 0v{-h}l-29 9v{h}z" fill="#184969"/><path d="M-29 {-h}l29 -9 29 9 -29 9z" fill="{accent if n else "#7894aa"}"/></g>'
+            body+=f'<g transform="translate({x} {y})"><path d="M-29 0v{-h}l29 9v{h}z" fill="#3278a5"/><path d="M29 0v{-h}l-29 9v{h}z" fill="#184969"/><path class="{"lit" if n else "base"}" style="animation-delay:-{a/5}s" d="M-29 {-h}l29 -9 29 9 -29 9z" fill="{accent if n else "#7894aa"}"/></g>'
         svg('skyline',475,body+flow('M40 450 H1080',accent,10))
     for id in ['silence','claims','urithi','radar']:
         if mode=='light':continue
