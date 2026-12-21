@@ -9,7 +9,7 @@
 const $=s=>document.querySelector(s),input=$('input'),filter=$('select'),out=$('#out'),statusLine=$('#status');
 const samples=['How does SILENCE prevent leakage?','Why does ClaimGuard mask identifiers?','How does Urithi handle consent?','How does PathWise handle missing evidence?','How does Oracle simulate scores?','Show Python functions','Recent commits'];
 const stop=new Set('a an the i did do does how what who why which for of on about my your and in his is that this to from with has are he me use used it show sandeep work projects project tell can where have at was uses handle prevent'.split(' '));
-const aliases={leakage:'quarantined',leak:'quarantined',mask:'masked',redaction:'masked',privacy:'identifiers',masks:'masked',scores:'poisson',simulate:'poisson',failures:'limitations',failure:'limitations',backend:'server',python:'py',typescript:'ts',missing:'unable',functions:'def',function:'def'};
+const aliases={leakage:'quarantined',leak:'quarantined',mask:'masks',redaction:'masked',privacy:'identifiers',masks:'masked',scores:'poisson',simulate:'poisson',failures:'limitations',failure:'limitations',backend:'server',python:'py',typescript:'ts',missing:'unable',functions:'def',function:'def'};
 const words=s=>s.toLowerCase().replaceAll('_',' ').match(/[a-z0-9]+/g)?.filter(w=>w.length>1&&!stop.has(w))||[];
 let docs=[],names=[],df=Object.create(null),freq={},sizes={},vocab=new Set();
 function show(text,el,parent){const n=document.createElement(el);n.textContent=text;parent.append(n);return n}
@@ -26,15 +26,18 @@ function search(){
  const matches=[];
  for(const d of docs){
   const [n,file,txt,url,type]=d.row;
+  if(txt.includes('-->')||txt.startsWith('```'))continue;
   if(explicit&&explicit!==n||history&&type!=='History'||!history&&type==='History'||code&&!history&&type!=='Code')continue;
   let hit=0,score=0;
   for(const w of keys){let count=d.tf.get(w)||0;if(count){hit++;score+=Math.log(1+docs.length/df[w])*count*2.2/(count+0.6+0.6*d.len/32)}}
   if(!hit&&(!history&&(!explicit||terms.length>0)||history&&keys.length))continue;
   if(!history&&terms.length&&!keys.length)continue;
+  if(history&&terms.length&&!keys.length)continue;
   if(!explicit&&terms.length>1&&keys.length===1&&terms.length>3)continue;
   if(!code&&type==='Evidence')score+=3;
   if(!explicit&&n===leader&&keys.length)score+=1.4;
-  if(file==='ENGINEERING.md')score+=1;
+  if(file==='ENGINEERING.md'&&hit&&type==='Evidence')score+=6;
+  if(history)score+=Date.parse(file.slice(-10))/86400000;
   if(/leakage/.test(q)&&txt.includes('quarantined'))score+=15;
   matches.push({score,d})
  }
