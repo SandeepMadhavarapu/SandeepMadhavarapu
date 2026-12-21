@@ -20,7 +20,7 @@ Across 59 storms, **76 of 209 floods at least four inches deep** had no street f
 <details>
 <summary>How I matched reports to sensors and tested the result</summary>
 
-![FloodNet and 311 to storm matching to reporting gaps](https://github.com/SandeepMadhavarapu/SILENCE/raw/HEAD/docs/project-banner.svg)
+![FloodNet and 311 to storm matching to reporting gaps](https://raw.githubusercontent.com/SandeepMadhavarapu/SILENCE/HEAD/docs/project-banner.svg)
 
 Adding 311 context improved recall by 1.6 percentage points in the first inspection ranking test, but the confidence interval included zero. [Read the robustness checks](https://github.com/SandeepMadhavarapu/SILENCE/blob/HEAD/docs/robustness.md).
 
@@ -39,7 +39,7 @@ I built a web and iOS tool that checks hospital claims for missing preauthorizat
 
 [![ClaimGuard preview](showcase/claims.webp)](https://claimguard-hackathon.vercel.app/evaluation.html)
 
-![How ClaimGuard works](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/raw/HEAD/docs/project-banner.svg)
+![How ClaimGuard works](https://raw.githubusercontent.com/SandeepMadhavarapu/ClaimGuard-Hackathon/HEAD/docs/project-banner.svg)
 
 On a 300-document evaluation, the system suggested 109 of 170 target values correctly. It made no incorrect suggestions and withheld all 130 cases that required a hold. Those results apply to this set. [Watch the walkthrough](https://youtu.be/xeK5fRvlBDI).
 
@@ -56,7 +56,7 @@ My bilingual prototype turns six answers into a document checklist and letters f
 
 [![Urithi preview](showcase/urithi.webp)](https://urithi-ke.vercel.app/)
 
-![How Urithi works](https://github.com/SandeepMadhavarapu/urithi/raw/HEAD/docs/project-banner.svg)
+![How Urithi works](https://raw.githubusercontent.com/SandeepMadhavarapu/urithi/HEAD/docs/project-banner.svg)
 
 The prototype separates family consent from payment decisions and flags disputed cases for human review. [Explore the ledger and consent checks](https://github.com/SandeepMadhavarapu/urithi#test-it).
 
