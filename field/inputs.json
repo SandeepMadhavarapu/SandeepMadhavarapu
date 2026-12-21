@@ -4,13 +4,14 @@
     "top": "Python",
     "start": "2026-12-20",
     "days": 2,
-    "count": 18,
+    "count": 20,
     "langs": {
       "Python": 122365,
       "JavaScript": 17819,
       "HTML": 5404,
       "PowerShell": 4613,
-      "Dockerfile": 770
+      "Dockerfile": 770,
+      "Shell": 363
     }
   },
   {
@@ -18,14 +19,14 @@
     "top": "JavaScript",
     "start": "2026-11-26",
     "days": 7,
-    "count": 83,
+    "count": 85,
     "langs": {
       "JavaScript": 260849,
       "Swift": 140046,
       "Python": 51409,
       "HTML": 47213,
       "CSS": 16479,
-      "Shell": 1166
+      "Shell": 1314
     }
   },
   {
@@ -33,14 +34,14 @@
     "top": "JavaScript",
     "start": "2026-12-12",
     "days": 8,
-    "count": 64,
+    "count": 66,
     "langs": {
       "JavaScript": 3804306,
       "HTML": 2585850,
       "TypeScript": 2295976,
       "CSS": 60843,
       "PLpgSQL": 50017,
-      "Shell": 3618,
+      "Shell": 3696,
       "Python": 2335,
       "PowerShell": 1891,
       "Dockerfile": 1216,
@@ -52,11 +53,12 @@
     "top": "TypeScript",
     "start": "2026-07-24",
     "days": 2,
-    "count": 13,
+    "count": 19,
     "langs": {
       "TypeScript": 914691,
       "CSS": 183824,
-      "JavaScript": 67209
+      "JavaScript": 67209,
+      "Shell": 112
     }
   }
 ]
