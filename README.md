@@ -1,109 +1,55 @@
-![SM · Sandeep Madhavarapu · Software engineering and applied ML](field/identity.gif)
+![Sandeep Madhavarapu · Software engineering and applied ML](field/identity.gif)
 
-**Seeking Summer 2027 SWE and ML internships** · Computer Science at George Mason University · 2029
+**George Mason University · CS 2029**　 Seeking Summer 2027 software engineering and ML internships.
 
-[**Résumé**](RESUME.md)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)　 [Ask about my work](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/ask.html)　 [Engineering journal](showcase/journal.md)
+[**Résumé**](RESUME.md)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [Watch my work · 80s](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#film)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
 
-[**Engineering OS**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/) · [Break my project](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#play/0) · [Research lab](FIELD.md#research-lab) · [Failure museum](FIELD.md#failure-museum) · [System diagrams](FIELD.md#engineering-x-rays)
+### Selected work
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/0"><img alt="SILENCE illustrated chapter" src="reel/silence.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/SILENCE"><strong>SILENCE</strong></a><br>76 of 209 NYC floods lacked a nearby 311 report.</td>
+<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/1"><img alt="ClaimGuard illustrated chapter" src="reel/claims.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon"><strong>ClaimGuard</strong></a><br>109 correct suggestions across 170 synthetic targets.</td>
+<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/4"><img alt="Angstrom Lab illustrated chapter" src="reel/heat.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/angstrom-lab"><strong>Angstrom Lab</strong></a><br>Thermal diffusivity from two simulated signals.</td>
+</tr><tr>
+<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/2"><img alt="Urithi illustrated chapter" src="reel/urithi.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/urithi"><strong>Urithi</strong></a><br>Six answers prepare a bilingual visit checklist.</td>
+<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/3"><img alt="PathWise illustrated chapter" src="reel/path.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/PathWise"><strong>PathWise</strong></a><br>11 engines link student decisions to evidence.</td>
+<td width="33%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/5"><img alt="AAC Lab illustrated chapter" src="reel/aac.webp"></a><br><a href="https://github.com/SandeepMadhavarapu/AAC"><strong>AAC Lab</strong></a><br>4.1 s trial quantization vs 143 ms transform on CPU.</td>
+</tr>
+</table>
+
+[**All 20 projects**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Engineering OS](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Evidence vault](PROOF.md)
 
 <details>
-<summary>30-second recruiter overview</summary>
+<summary>Explore by role and try difficult cases</summary>
 
-I build web and mobile tools and study gaps in public data.
+[Software](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#1) · [Machine learning](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#2) · [Scientific computing](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#3) · [Systems](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#4) · [Frontend](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#5)
 
-- **ML research** · [SILENCE](FIELD.md#research-lab) found 76 qualifying floods without nearby 311 reports.
-- **AI engineering** · [ClaimGuard](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) checks hospital documents locally and defers uncertain cases.
-- **Full-stack development** · [TriAgent Radar](https://triagent-radar.vercel.app/) tracks internships, hackathons and student policy updates.
+[Try synthetic edge cases](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#play/0) · [Inspect source dependencies](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/0) · [Replay commit history](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#history/0) · [Ask about the code](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/ask.html)
 
-[Contact me on LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
+[Research lab](FIELD.md#research-lab) · [Failure museum](FIELD.md#failure-museum) · [System diagrams](FIELD.md#engineering-x-rays) · [Project clips](FIELD.md#project-screenings) · [Contribute](CONTRIBUTE.md)
 
 </details>
 
-### [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE) · Where does NYC flood without a 311 report?
-
-Across 59 storms, **76 of 209 floods at least four inches deep** had no street flooding report within 500 meters during the storm or the following 24 hours.
-
-[![Explore the SILENCE storm replay](showcase/silence.webp)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/)
-
-[Explore 27 storms](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) · [Research brief](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/research.html) · [PDF](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/silence.pdf)
-
 <details>
-<summary>How I matched reports to sensors and tested the result</summary>
+<summary>Additional projects and product walkthroughs</summary>
 
-![FloodNet and 311 to storm matching to reporting gaps](https://raw.githubusercontent.com/SandeepMadhavarapu/SILENCE/HEAD/docs/project-banner.svg)
+[TriAgent Radar](RADAR.md) · [WorldCup Oracle](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/6) · [HELIOS](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/7) · [MediZ](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/8) · [Immigrant Hall of Honor](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/10)
 
-Adding 311 context improved recall by 1.6 percentage points in the first inspection ranking test, but the confidence interval included zero. [Read the robustness checks](https://github.com/SandeepMadhavarapu/SILENCE/blob/HEAD/docs/robustness.md).
-
-![Storm replay demo](assets/silence.gif)
+[Engineering journal](showcase/journal.md) · [Geography](FIELD.md#places) · [Timeline](field/timeline.md)
 
 </details>
 
-### Selected projects
-
-#### [ClaimGuard](https://claimguard-hackathon.vercel.app/evaluation.html) · [Source](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon)
-
-I built a web and iOS tool that checks hospital claims for missing preauthorization references. Patient identifiers stay on the device.
-
 <details>
-<summary>What happens when the model is uncertain?</summary>
+<summary>Engineering artwork and activity</summary>
 
-[![ClaimGuard preview](showcase/claims.webp)](https://claimguard-hackathon.vercel.app/evaluation.html)
-
-![How ClaimGuard works](https://raw.githubusercontent.com/SandeepMadhavarapu/ClaimGuard-Hackathon/HEAD/docs/project-banner.svg)
-
-On a 300-document evaluation, the system suggested 109 of 170 target values correctly. It made no incorrect suggestions and withheld all 130 cases that required a hold. Those results apply to this set. [Watch the walkthrough](https://youtu.be/xeK5fRvlBDI).
-
-![ClaimGuard demo](assets/claims.gif)
-
-</details>
-
-#### [Urithi](https://urithi-ke.vercel.app/) · [Source](https://github.com/SandeepMadhavarapu/urithi)
-
-My bilingual prototype turns six answers into a document checklist and letters for families claiming a relative’s M-PESA balance.
-
-<details>
-<summary>How do consent and disputed claims work?</summary>
-
-[![Urithi preview](showcase/urithi.webp)](https://urithi-ke.vercel.app/)
-
-![How Urithi works](https://raw.githubusercontent.com/SandeepMadhavarapu/urithi/HEAD/docs/project-banner.svg)
-
-The prototype separates family consent from payment decisions and flags disputed cases for human review. [Explore the ledger and consent checks](https://github.com/SandeepMadhavarapu/urithi#test-it).
-
-![Urithi demo](assets/urithi.gif)
-
-</details>
-
-#### [TriAgent Radar](https://triagent-radar.vercel.app/)
-
-I built a dashboard for international students to track internships, hackathon deadlines and OPT/CPT updates in one place.
-
-<details>
-<summary>See how the dashboard works</summary>
-
-[![TriAgent Radar preview](showcase/radar.webp)](https://triagent-radar.vercel.app/)
-
-The dashboard groups opportunities and policy updates by topic so students can check the original source.
-
-![TriAgent Radar demo](assets/radar.gif)
-
-</details>
-
-**Tools I use** · TypeScript · React · Python · SQL · Supabase · Firebase
-
-#### [PathWise](https://github.com/SandeepMadhavarapu/PathWise)
-
-Eleven rule engines evaluate a single student timeline. When evidence is missing, the result can stay unresolved.
-
-[Watch the project clips](FIELD.md#project-screenings) · [See the project timeline](field/timeline.md) · [Nairobi to Fairfax](FIELD.md#places)
-
-[Explore source dependencies](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/0) · [Replay commits](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#history/0) · [3D portrait](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#sculpture/0) · [Contribute](CONTRIBUTE.md)
-
-### Engineering activity
+[Explore the 3D portrait](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#sculpture/0)
 
 [![Engineering fingerprint based on language mix and activity](field/signal.gif)](FIELD.md#digital-fingerprint)
 
 [How to read the fingerprint](FIELD.md#digital-fingerprint) · [Test and benchmark reports](field/metrics.md) · [Profile health](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/audit.yml)
+
+</details>
 
 <details>
 <summary>View daily commit counts by project</summary>
