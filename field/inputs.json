@@ -1,14 +1,14 @@
 [
   {
     "n": "SILENCE",
-    "top": "HTML",
+    "top": "Python",
     "start": "2026-12-20",
     "days": 2,
-    "count": 13,
+    "count": 18,
     "langs": {
-      "HTML": 1497708,
       "Python": 122365,
       "JavaScript": 17819,
+      "HTML": 5404,
       "PowerShell": 4613,
       "Dockerfile": 770
     }
@@ -18,7 +18,7 @@
     "top": "JavaScript",
     "start": "2026-11-26",
     "days": 7,
-    "count": 78,
+    "count": 83,
     "langs": {
       "JavaScript": 260849,
       "Swift": 140046,
@@ -33,7 +33,7 @@
     "top": "JavaScript",
     "start": "2026-12-12",
     "days": 8,
-    "count": 59,
+    "count": 64,
     "langs": {
       "JavaScript": 3804306,
       "HTML": 2585850,
@@ -52,7 +52,7 @@
     "top": "TypeScript",
     "start": "2026-07-24",
     "days": 2,
-    "count": 8,
+    "count": 13,
     "langs": {
       "TypeScript": 914691,
       "CSS": 183824,
