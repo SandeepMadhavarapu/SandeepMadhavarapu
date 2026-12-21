@@ -115,8 +115,10 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 **Recent engineering changes**
 
 <!-- recent:start -->
-- [Thermal rig assembly and parts](https://github.com/SandeepMadhavarapu/angstrom-lab/commit/0340c42118eadf0e7caebf6f23f6b0fbfc451242)
-- [SILENCE storm maps](https://github.com/SandeepMadhavarapu/SILENCE/commit/0bef059e0b2160fd956081c1fbadb7c815f4883c)
+- 2026-12-21 · [urithi](https://github.com/SandeepMadhavarapu/urithi/commit/c0d5ae10bc9c8cd69b0eec04fa049703a34df28b) — Account for replenished slots in local container test and reject unexpected statuses
+- 2026-12-21 · [ClaimGuard-Hackathon](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/commit/ea9b55b602db237cd0ffd7cc2965da8d9cdee4d4) — Connect live demo, source graph, reproducible tests and isolated examples
+- 2026-12-21 · [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE/commit/8f9808f6271ed7341cd9c79036a9789d23369382) — Connect live demo, source graph, reproducible tests and isolated examples
+- 2026-12-21 · [PathWise](https://github.com/SandeepMadhavarapu/PathWise/commit/750609ad289b9b6c1d80ba7d389d5305fa798cbb) — Connect live demo, source graph, reproducible tests and isolated examples
 <!-- recent:end -->
 
 
