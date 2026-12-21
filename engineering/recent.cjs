@@ -9,9 +9,10 @@ async function main(){
    if(!response.ok)throw Error(repo+' '+response.status)
    for(const item of await response.json()){
      const msg=item.commit.message.split('\n')[0]
-     if(item.author?.type==='Bot'||/bot\]|refresh|walkthrough|dashboard|generated|update readme|connect the engineering|verify the project from|^docs|^chore/i.test(msg))continue
+     if(item.author?.type==='Bot'||/connect live demo|bot\]|refresh|walkthrough|dashboard|generated|update readme|connect the engineering|verify the project from|^docs|^chore/i.test(msg))continue
      if(!/fix|test|add |model|implement|improve|refactor|release|measure|support|correct|build|calibrat/i.test(msg))continue
      const clean=msg.replace(/[^A-Za-z0-9 .,()+/–-]/g,' ').replace(/ +/g,' ').slice(0,94)
+     if(rows.some(row=>row[2]===clean))continue
      rows.push([item.commit.committer.date,repo,clean,item.sha])
      break
    }

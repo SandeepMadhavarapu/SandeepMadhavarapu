@@ -5,7 +5,7 @@ on:
     - cron: '31 13 * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/audit.yml','metrics.cjs','audit.cjs','FIELD.md','README.md']
+    paths: ['.github/workflows/audit.yml','engineering/recent.cjs','metrics.cjs','audit.cjs','FIELD.md','README.md']
 concurrency: profile-health
 permissions:
   contents: read
