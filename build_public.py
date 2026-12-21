@@ -7,7 +7,14 @@ owner = "SandeepMadhavarapu"
 names = ["SILENCE","ClaimGuard-Hackathon","urithi","PathWise","worldcup-oracle"]
 site = Path('public')
 stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d')
-docs, rows = [], []
+docs, rows, releases = [], [], []
+evidence = {
+    'SILENCE': ('76 of 209 without reports', 'docs/robustness.md'),
+    'ClaimGuard-Hackathon': ('Held-out OCR evaluation', 'evaluation/heldout'),
+    'urithi': ('Ledger and consent checks', 'README.md#test-it'),
+    'PathWise': ('Rule engine verification', 'README.md#verification'),
+    'worldcup-oracle': ('Model assumptions', 'docs/model-notes.md')
+}
 def api(name, path):
     url = 'https://api.github.com/repos/'+owner+'/'+name+path
     try:
@@ -62,12 +69,16 @@ for name in names:
     rel=api(name,'/releases?per_page=6')
     release=next((r for r in rel if not r['prerelease'] and not r['draft']),None) if isinstance(rel,list) else None
     tag='['+release['tag_name'].replace('|','/')+']('+release['html_url']+')' if release else ('—' if isinstance(rel,list) else 'Unavailable')
-    rows.append(f'| [{name}]({base}) | [{sha[:7]}]({base}/commit/{sha}) · {git("log","-1","--format=%cs")} | {check} | {tag} |')
+    if release:
+        releases.append(name+' '+tag)
+    label,source=evidence[name]
+    proof=f'[{label}]({base}/tree/{sha}/{source})' if name=='ClaimGuard-Hackathon' else f'[{label}]({base}/blob/{sha}/{source})'
+    rows.append(f'| [{name}]({base}) | [{sha[:7]}]({base}/commit/{sha}) · {git("log","-1","--format=%cs")} | {check} | {proof} |')
     print(name,len(selected),'source files found',len(docs),'indexed entries so far')
 (site/'evidence.json').write_text(json.dumps(docs,ensure_ascii=False))
 readme=Path('README.md')
 start,end='<!-- review:start -->','<!-- review:end -->'
-section='\n'.join([start,'','### Engineering dashboard','',f'Public default branches · {stamp} UTC · One push workflow per revision where available. A dash means no stable release was listed.','', '| Project | Latest revision | Workflow | Release |','| --- | --- | --- | --- |',*rows,'',end])
+section='\n'.join([start,'','### Engineering dashboard','',f'Public default branches · {stamp} UTC · One push workflow per revision where available. Follow the evidence links for study results and test methods.','', '| Project | Latest revision | Workflow | Evidence |','| --- | --- | --- | --- |',*rows,'',*(['Latest stable releases · '+' · '.join(releases),''] if releases else []),'[![Portfolio deployment](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml/badge.svg)](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/site.yml)','',end])
 text=readme.read_text()
 if start in text:
     assert end in text
