@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['index.html','studio.cjs','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
+    paths: ['os/**','index.html','studio.cjs','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
 permissions:
   contents: read
   pages: write
@@ -38,8 +38,10 @@ jobs:
         run: |
           cp ask.html public/
           python3 build_public.py
-          npm install --ignore-scripts --no-save playwright@1.56.1
+          python3 os/collect.py
+          npm install --ignore-scripts --no-save playwright@1.56.1 axe-core@4.10.3
           python3 -m http.server 8765 --bind 127.0.0.1 -d public &
+          node os/check.cjs
           node studio.cjs
           node <<'JS'
           const {chromium}=require('playwright'),assert=require('node:assert');
@@ -69,10 +71,13 @@ jobs:
           })()
           JS
           cp README.md /tmp/dashboard.md
+          cp -r records /tmp/os-records
       - uses: actions/upload-artifact@v4
         with:
           name: dashboard
-          path: /tmp/dashboard.md
+          path: |
+            /tmp/dashboard.md
+            /tmp/os-records/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
@@ -108,5 +113,7 @@ jobs:
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md
+          mkdir -p records
+          cp /tmp/rendered/os-records/*.json records/
+          git add README.md records
           git diff --cached --quiet || (git commit -m 'Refresh public engineering dashboard' && git push)
