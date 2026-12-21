@@ -29,7 +29,7 @@ def git(*args):
 for name in names:
     base = 'https://github.com/'+owner+'/'+name
     folder = Path('/tmp')/('source-'+name)
-    subprocess.run(['git','clone','--quiet','--depth=16','--no-tags',base+'.git',str(folder)],check=True)
+    subprocess.run(['git','clone','--quiet','--depth=80','--no-tags',base+'.git',str(folder)],check=True)
     sha = git('rev-parse','HEAD')
     branch = git('branch','--show-current')
     files = git('ls-files').splitlines()

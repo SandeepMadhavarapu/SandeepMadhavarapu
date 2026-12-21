@@ -4,7 +4,7 @@
 
 [**Résumé**](RESUME.md)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)　 [Ask about my work](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/ask.html)　 [Engineering journal](showcase/journal.md)
 
-[Research lab](FIELD.md#research-lab) · [Failure museum](FIELD.md#failure-museum) · [System diagrams](FIELD.md#engineering-x-rays)
+[**Engineering OS**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/) · [Break my project](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#play/0) · [Research lab](FIELD.md#research-lab) · [Failure museum](FIELD.md#failure-museum) · [System diagrams](FIELD.md#engineering-x-rays)
 
 <details>
 <summary>30-second recruiter overview</summary>
@@ -96,6 +96,8 @@ The dashboard groups opportunities and policy updates by topic so students can c
 Eleven rule engines evaluate a single student timeline. When evidence is missing, the result can stay unresolved.
 
 [Watch the project clips](FIELD.md#project-screenings) · [See the project timeline](field/timeline.md) · [Nairobi to Fairfax](FIELD.md#places)
+
+[Explore source dependencies](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/0) · [Replay commits](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#history/0) · [3D portrait](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#sculpture/0) · [Contribute](CONTRIBUTE.md)
 
 ### Engineering activity
 

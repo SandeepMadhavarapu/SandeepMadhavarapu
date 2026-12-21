@@ -26,6 +26,7 @@ for(let k=0;k<6;k++){
  if(k===3){let old=await txt('#out');if(j<2)await page.locator('#x0').fill(j?'AB0753':'501');else await click('#x0');assert.notEqual(old,await txt('#out'))}
  if(k===4){await click('#playback');await click('#playback');assert((await txt('#entry')).length>12)}
  }
+ if(k===2){assert.match(await txt('#evaluation'),/20 \/ 32/);await page.locator('#model').selectOption('1');assert.match(await txt('#evaluation'),/11 \/ 32/)}
  if(k===2)for(let j=0;j<4;j++){await page.locator('#sample').selectOption(String(j));assert.equal(await page.locator('.bar').count(),4)}
 }
 await click('#motion');await click('#theme')
@@ -39,7 +40,11 @@ if(!process.env.OS_URL){
  console.log('OS report',JSON.stringify(report))
  if(bytes>1500000||timing>3000)throw Error('Size or DOM timing exceeds budget')
  assert.deepEqual(issues,[])
- fs.writeFileSync('records/performance.json',JSON.stringify(report,null,2))
+ if(fs.existsSync('records/performance.json')){
+ const prev=JSON.parse(fs.readFileSync('records/performance.json'))
+ if(bytes>prev.bytes*1.35||timing>Math.max(900,prev.domReadyMs*2))console.log('::warning::Bundle or DOM readiness regressed since the previous deployment')
+ }
+ for(let f of ['performance','performance-'+report.utc.slice(0,10)])fs.writeFileSync('records/'+f+'.json',JSON.stringify(report,null,2))
 }
 }finally{await browser.close()}
 })()

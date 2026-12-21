@@ -53,8 +53,12 @@ for i,n in enumerate(['SILENCE','ClaimGuard-Hackathon','urithi','PathWise']):
         snap['bench']=[[v.strip() for v in row.strip('|').split('|')] for row in source.splitlines() if re.match(r'\| (15|5) mm/h',row)]
         assert len(snap['bench'])==4
     if i==1:
-        for f in sorted(files):
-            if f.endswith('.json') and ('nano' in f.lower() or ('heldout' in f and 'result' in f)):print('OS evaluation',f[:180])
+        snap['models']=[]
+        for model in ('nano','gemma4'):
+            path='evaluation/heldout/results-B-chrome-'+model+'-f5ebfe8.json'
+            summary=json.loads(read(path))['privateLayout']['summary']
+            assert summary['planned']==50
+            snap['models'].append(dict(path=path,summary=summary))
     target=archive/(n+'-'+sha[:12]+'.json')
     if not target.exists():target.write_text(json.dumps(snap,indent=2))
     past=[json.loads(p.read_text()) for p in archive.glob(n+'-*.json')]
