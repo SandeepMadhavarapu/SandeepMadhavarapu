@@ -9,11 +9,11 @@ const errors=[]
 p.on('pageerror',e=>errors.push(e.message))
 await p.goto(base)
 await p.waitForSelector('#list button')
-assert.equal(await p.locator('#list button').count(),20)
+assert.equal(await p.locator('#list button').count(),17)
 for(let w of [320,390,768,1366]){
  await p.setViewportSize({width:w,height:840})
- for(let j=0;j<20;j++){
- await p.goto(base+'#0/'+j)
+ for(let j=0;j<17;j++){
+ await p.goto(base+'#0/'+[0,1,2,3,4,5,6,7,8,9,10,11,12,13,15,18,19][j])
  await p.waitForSelector('#list [data-p="'+j+'"][aria-pressed=true]')
  if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))console.log('Overflow',await p.evaluate(()=>Array.from(document.querySelectorAll('*')).filter(x=>x.getBoundingClientRect().right>innerWidth).map(x=>[x.tagName,x.className,x.id,x.getBoundingClientRect().right]).slice(0,6)))
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+w+' '+j)
@@ -31,6 +31,6 @@ await p.goto(base+'#film')
 await p.waitForSelector('#screen video')
 await p.locator('#screen video').evaluate(async v=>{v.muted=true;await v.play();v.pause();if(Math.abs(v.duration-80)>1)throw Error('duration')})
 assert.deepEqual(errors,[])
-console.log('Atlas verified 20 project pages, 5 roles, 20 clips, comparisons and film')
+console.log('Atlas verified 17 project pages, 5 roles, 17 clips, comparisons and film')
 }finally{await browser.close()}
 })()

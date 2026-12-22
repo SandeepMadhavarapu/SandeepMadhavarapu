@@ -43,4 +43,4 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git diff --quiet "${{ github.sha }}" HEAD -- cinema.cjs projects.json showcase/ || exit 1
           git add reel
-          git diff --cached --quiet || (git commit -m 'Publish twenty 8-second chapters and the complete 80-second film' && git push)
+          git diff --cached --quiet || (git commit -m 'Publish selected project chapters and the complete 80-second film' && git push)

@@ -9,8 +9,9 @@ function txt(s,x,y,z,c=ink,b=500,max=860){ctx.font=b+' '+z+'px "DejaVu Sans"';ct
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 const captions=['76 of 209 floods had no nearby report.','Synthetic set B  /  20 correct, 5 wrong, 7 missed among 32 targets.','A disputed case goes to review. No funds move.','Missing evidence keeps a decision open.','A six-frequency experiment on a simulated rod.','CPU batch  /  143 ms transform vs 4.1 s trial quantization.','Illustrative bracket. No forecast or live score.','48 candidate configurations in the worker test.','Two views connect a clinician and a reader.','Open a listing to verify the original deadline.']
 captions.push(...cards.slice(10).map(row=>row[5]))
-const ids=['silence','claims','urithi','path','heat','aac','cup','helios','mediz','radar',...["ihh","zuri","meridian","kinetic","maze","verify","library","python","portfolio","study"]]
+const ids=['silence','claims','urithi','path','heat','aac','cup','helios','mediz','radar',...["ihh","zuri","meridian","kinetic","verify","portfolio","study"]]
 async function main(){
+ if(cards.length!==ids.length)throw Error('Check project clip alignment')
  for(let k=0;k<ids.length;k++){
  const [repo,name,area,question,,,,,,evidence,steps]=cards[k],col=colors[k%colors.length],id=ids[k]
  let poster

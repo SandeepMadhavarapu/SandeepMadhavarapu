@@ -32,7 +32,12 @@ jobs:
           cp -r lab public/
           cp projects.json public/lab/
           node public/lab/scenario.js 6
-          cp -r atlas reel passport public/
+          cp -r atlas passport public/
+          mkdir -p public/reel
+          for file in reel/*; do
+            case "$file" in reel/maze.*|reel/library.*|reel/python.*) continue ;; esac
+            cp -r "$file" public/reel/
+          done
           cp projects.json public/atlas/
           cp assets/*.gif assets/wave.svg public/assets/
           python3 -m venv /tmp/poster-env

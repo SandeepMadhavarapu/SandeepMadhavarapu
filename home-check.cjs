@@ -9,13 +9,13 @@ const {chromium}=require('playwright')
  await page.goto(process.env.HOME_URL||'http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'})
  page.setDefaultTimeout(10000)
  assert.deepEqual(await page.locator('#work section h2').allTextContents(),['SILENCE','ClaimGuard','Urithi','PathWise','Angstrom Lab','AAC Lab'])
- assert.equal(await page.locator('#archive article').count(),14)
+ assert.equal(await page.locator('#archive article').count(),11)
  for(const width of [320,360,390,430,720,768,820,1024,1280,1440]){
    await page.setViewportSize({width,height:850})
    const layout=await page.evaluate(()=>[document.documentElement.scrollWidth<=innerWidth,getComputedStyle(document.querySelector('#archive')).gridTemplateColumns.split(' ').length])
    assert.deepEqual(layout,[true,width>720?2:1],'layout at '+width+' '+layout)
  }
- for(const [i,n] of [14,2,4,6,2,14].entries()){
+ for(const [i,n] of [11,2,2,6,1,11].entries()){
    await page.locator('#filters button').nth(i%5).click()
    assert.equal(await page.locator('#archive article:visible').count(),n)
  }
@@ -26,6 +26,6 @@ const {chromium}=require('playwright')
  }
  await page.locator('#theme').click()
  assert.deepEqual(errors,[])
- console.log('Verified six features, 14 cards, five filters, 17 videos, ten widths')
+ console.log('Verified six features, 11 cards, five filters, project videos, ten widths')
  }finally{await browser.close()}
 })()

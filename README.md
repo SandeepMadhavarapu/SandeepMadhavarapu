@@ -16,7 +16,7 @@ Before the first check-in, the watch polled every 2.5 seconds and got a 404. I u
 
 ## Selected work
 
-[Watch the 80-second film](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#film) · [Skip to 14 more projects ↓](#more-work)
+[Watch the 80-second film](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#film) · [Skip to 11 more projects ↓](#more-work)
 
 ### SILENCE · Mapping unreported floods
 
@@ -102,16 +102,12 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 <td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/13"><img width="100%" src="reel/kinetic.webp" alt="Kinetic Imaging Lab preview"><br><strong>Kinetic Imaging Lab</strong></a><br><sub>Imaging research</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/14"><img width="100%" src="reel/maze.webp" alt="MazeRunner preview"><br><strong>MazeRunner</strong></a><br><sub>Pathfinding</sub></td>
 <td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/15"><img width="100%" src="reel/verify.webp" alt="VerifyTech preview"><br><strong>VerifyTech</strong></a><br><sub>News animation</sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/16"><img width="100%" src="reel/library.webp" alt="Library Management preview"><br><strong>Library Management</strong></a><br><sub>Library loans</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/17"><img width="100%" src="reel/python.webp" alt="Python Projects preview"><br><strong>Python Projects</strong></a><br><sub>Algorithms</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/18"><img width="100%" src="reel/portfolio.webp" alt="Earlier portfolio preview"><br><strong>Earlier portfolio</strong></a><br><sub>Interaction design</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/19"><img width="100%" src="reel/study.webp" alt="LLM efficiency study preview"><br><strong>LLM efficiency study</strong></a><br><sub>ML evaluation</sub></td>
+<td></td>
 </tr>
 </table>
 
@@ -129,7 +125,7 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 <!-- recent:end -->
 
 
-[All 20 projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Engineering OS](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Evidence vault](PROOF.md)
+[All 17 projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Engineering OS](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Evidence vault](PROOF.md)
 
 <details>
 <summary>Explore by role and try difficult cases</summary>

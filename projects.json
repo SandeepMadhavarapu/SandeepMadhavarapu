@@ -196,20 +196,6 @@
     "Open index.html and follow a sample publication."
   ],
   [
-    "MazeRunner",
-    "MazeRunner",
-    "Systems · Algorithms",
-    "Find a path through a generated maze.",
-    "Iterative DFS carves a perfect maze. A-star searches for a route.",
-    "A terminal visualization runs in pure Java.",
-    "A perfect maze has one solution. Search costs depend on the maze.",
-    "Java · ANSI",
-    "",
-    "README.md",
-    "Depth-first generation / A-star / path",
-    "Run javac *.java and java Main from the source directory."
-  ],
-  [
     "TechVideos",
     "VerifyTech",
     "Creative · SWE",
@@ -222,34 +208,6 @@
     "README.md",
     "Story / fact check / human review",
     "Read the local workflow and review a story offline."
-  ],
-  [
-    "library-management-system-",
-    "Library Management",
-    "SWE · Foundations",
-    "Organize lending operations with objects.",
-    "Separate catalog data and borrower behavior into focused responsibilities.",
-    "The README includes example usage.",
-    "Learning project.",
-    "Object-oriented programming",
-    "",
-    "README.md",
-    "Catalog / borrower / loan",
-    "Follow the example usage in the README."
-  ],
-  [
-    "Python-Projects",
-    "Python Projects",
-    "SWE · Foundations",
-    "Practice algorithms with small utilities.",
-    "A collection of independent exercises keeps each example easy to inspect.",
-    "Includes project descriptions and usage.",
-    "Learning collection.",
-    "Python",
-    "",
-    "README.md",
-    "Input / algorithm / result",
-    "Choose a utility from the README and reproduce its example."
   ],
   [
     "-Sandeep-madhavarapu-portfolio",
