@@ -1,6 +1,6 @@
 # Engineering reports
 
-Sources checked 2026-12-24 UTC. Numbers come from published reports. The Actions links show separate build and test runs.
+Sources checked 2026-12-25 UTC. Numbers come from published reports. The Actions links show separate build and test runs.
 
 | Project | Reported result | Source |
 |---|---|---|
