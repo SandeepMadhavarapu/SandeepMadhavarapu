@@ -162,7 +162,7 @@ figure figcaption{position:relative;padding-top:4px}.device:focus-within{transfo
 function read(k){try{return localStorage.getItem('sm-'+k)}catch{}}
 function save(k,v){try{localStorage.setItem('sm-'+k,v)}catch{}}
 function theme(v){root.dataset.theme=v;$('#theme').textContent=v==='light'?'Dark':'Light'}
-theme(read('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'));
+theme(read('theme')||'dark');
 let moving=false,visible=true,last=0,t=.32,x=0,y=0,vx=0,vy=0,tx=0,ty=0,raf=0,slow=0;
 const {cos,sin,PI,hypot}=Math;
 function point(a){return [(2+cos(3*a))*cos(2*a),(2+cos(3*a))*sin(2*a),sin(3*a)]}
