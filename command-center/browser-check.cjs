@@ -46,6 +46,19 @@ const assert=require('node:assert/strict');
       }
     }
     assert.deepEqual(errors,[]);
+    const home=await browser.newPage({reducedMotion:'reduce'});
+    await home.addInitScript(()=>Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>2}));
+    for(const width of [320,390,768,1024,1440]){
+      await home.setViewportSize({width,height:900});
+      await home.goto(new URL('../',process.env.WORKSPACE_URL||'http://127.0.0.1:8765/command-center/').href,{waitUntil:'domcontentloaded'});
+      await home.locator('#scenes button').nth(1).click();
+      assert.match(await home.locator('#state').textContent(),/ClaimGuard/);
+      await home.locator('#cmd').click();
+      assert.ok(await home.locator('#menu').isVisible());
+      await home.locator('#close').click();
+      assert.ok(await home.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Homepage overflow at '+width);
+    }
+    await home.close();
     console.log('Workspace browser checks passed');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

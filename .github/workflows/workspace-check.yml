@@ -1,9 +1,9 @@
 name: Engineering workspace checks
 on:
   pull_request:
-    paths: ['command-center/**', 'projects.json', 'index.html', '.github/workflows/workspace-check.yml']
+    paths: ['command-center/**', 'projects.json', 'index.html', 'home-polish.css', '.github/workflows/workspace-check.yml']
   push:
-    paths: ['command-center/**', 'projects.json', 'index.html', '.github/workflows/workspace-check.yml']
+    paths: ['command-center/**', 'projects.json', 'index.html', 'home-polish.css', '.github/workflows/workspace-check.yml']
 permissions:
   contents: read
 jobs:
