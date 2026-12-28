@@ -2,10 +2,11 @@
 const fs=require('node:fs')
 const owner='SandeepMadhavarapu'
 const repos=["SILENCE","ClaimGuard-Hackathon","urithi","PathWise","angstrom-lab","AAC"]
+const headers={'User-Agent':'public-project-index',...(process.env.GH_TOKEN?{Authorization:'Bearer '+process.env.GH_TOKEN}:{})}
 async function main(){
  const rows=[]
  for(const repo of repos){
-   const response=await fetch('https://api.github.com/repos/'+owner+'/'+repo+'/commits?per_page=40',{headers:{'User-Agent':'public-project-index'}})
+   const response=await fetch('https://api.github.com/repos/'+owner+'/'+repo+'/commits?per_page=40',{headers})
    if(!response.ok)throw Error(repo+' '+response.status)
    for(const item of await response.json()){
      const msg=item.commit.message.split('\n')[0]
@@ -18,7 +19,7 @@ async function main(){
    }
  }
  try{
-   const res=await fetch('https://api.github.com/repos/anudeep-bonagiri/hollow-twin/pulls?state=closed&per_page=100',{headers:{'User-Agent':'public-project-index'}})
+   const res=await fetch('https://api.github.com/repos/anudeep-bonagiri/hollow-twin/pulls?state=closed&per_page=100',{headers})
    if(res.ok){
      const merged=(await res.json()).filter(p=>p.user?.login===owner&&p.merged_at&&Number.isInteger(p.number)).sort((a,b)=>b.merged_at.localeCompare(a.merged_at))
      if(merged.length)rows.push([merged[0].merged_at,'Hollow Twin','Merged contribution',merged[0].number])

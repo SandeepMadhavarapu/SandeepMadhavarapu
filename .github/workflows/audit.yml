@@ -17,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: node engineering/recent.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: node metrics.cjs
         env:
           GH_TOKEN: ${{ github.token }}
