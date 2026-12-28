@@ -10,6 +10,7 @@ const {chromium}=require('playwright')
  page.setDefaultTimeout(10000)
  assert.deepEqual(await page.locator('#work section h2').allTextContents(),['SILENCE','ClaimGuard','Urithi','PathWise','Angstrom Lab','AAC Lab'])
  assert.equal(await page.locator('#archive article').count(),11)
+ assert.equal(await page.locator('#archive article:visible').count(),4)
  for(const width of [320,360,390,430,720,768,820,1024,1280,1440]){
    await page.setViewportSize({width,height:850})
    const layout=await page.evaluate(()=>[document.documentElement.scrollWidth<=innerWidth,getComputedStyle(document.querySelector('#archive')).gridTemplateColumns.split(' ').length])
@@ -21,9 +22,12 @@ const {chromium}=require('playwright')
  }
  for(const video of await page.locator('#work video').all()){
    await video.scrollIntoViewIfNeeded()
-   const seconds=await video.evaluate(async v=>{await v.play();v.pause();return v.duration})
-   assert(Math.abs(seconds-8)<0.3)
+   const seconds=await video.evaluate(v=>new Promise((ok,no)=>{v.onloadedmetadata=()=>ok(v.duration);v.onerror=()=>no(Error('Missing '+v.src));v.preload='metadata';v.load()}))
+   assert(seconds>4&&seconds<9,'clip length '+seconds)
  }
+ await page.reload({waitUntil:'domcontentloaded'})
+ await page.locator('#all').click()
+ assert.equal(await page.locator('#archive article:visible').count(),11)
  await page.locator('#theme').click()
  assert.deepEqual(errors,[])
  console.log('Verified six features, 11 cards, five filters, project videos, ten widths')

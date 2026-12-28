@@ -1,18 +1,13 @@
 ![Sandeep Madhavarapu · Software engineering and applied ML](field/identity.gif)
 
-**Computer Science at George Mason University · 2029**  
-Seeking Summer 2027 software engineering and applied ML internships.
+**Computer Science at George Mason University · Class of 2029**  
+Looking for a Summer 2027 internship in software engineering or applied ML.
 
-I build software that helps people make decisions with incomplete information. My work ranges from mapping NYC floods to reviewing documents on a phone.
+**1st place, ChallengeX Fall 2026** · **3.82 GPA, Dean’s List** · **76 of 209** NYC floods found with no nearby report
 
-[**Résumé**](show/Sandeep-Madhavarapu-Resume.pdf)　 [Engineering passport](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/passport/)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
+I build software that helps people make decisions with incomplete information, from mapping NYC floods to checking hospital claims on a phone.
 
-**Hollow Twin · Four merged contributions**  
-[Backend API](https://github.com/anudeep-bonagiri/hollow-twin/pull/1) · [Clock and sensor validation](https://github.com/anudeep-bonagiri/hollow-twin/pull/6) · [ESP32 firmware](https://github.com/anudeep-bonagiri/hollow-twin/pull/8) · [Watch polling fix](https://github.com/anudeep-bonagiri/hollow-twin/pull/9)
-
-Before the first check-in, the watch polled every 2.5 seconds and got a 404. I updated the API to return an empty list (`200 []`) for a valid group with no readings. Missing input still returns `400`. I added three regression tests.
-
-[**Break my project**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/lab/) · Try six simulated failure scenarios or [explore thermal waves](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/lab/#angstrom-lab).
+[**Résumé**](show/Sandeep-Madhavarapu-Resume.pdf)　 [**Portfolio**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [40-second film](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/motion/short-film.mp4)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
 
 ## Seven letters, seven projects
 
@@ -31,13 +26,13 @@ Before the first check-in, the watch polled every 2.5 seconds and got a 404. I u
 
 ## Selected work
 
-[Watch the 80-second film](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#film) · [Skip to 11 more projects ↓](#more-work)
+Six projects, shown running. [Skip to the other 11 ↓](#more-work)
 
 ### SILENCE · Mapping unreported floods
 
 Across 59 New York City storms, **76 of 209** sensor-detected floods had no matching 311 report within 500 meters during the storm or the following 24 hours.
 
-[![SILENCE walkthrough](field/silence.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#silence)
+[![SILENCE walkthrough](motion/silence.webp)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#silence)
 
 [**Replay storms**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) · [Code](https://github.com/SandeepMadhavarapu/SILENCE/blob/b64eea23cf0c2256364b7d36cbad3ac697157903/lab/run.py#L11-L25) · [Results](https://github.com/SandeepMadhavarapu/SILENCE/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/SILENCE/blob/main/engineering/decisions/01.md)
 
@@ -49,7 +44,7 @@ Across 59 New York City storms, **76 of 209** sensor-detected floods had no matc
 
 On 300 synthetic documents, ClaimGuard made **109 correct suggestions across 170 targets** and withheld all 130 cases that required a hold.
 
-[![ClaimGuard walkthrough](field/claims.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#claims)
+[![ClaimGuard walkthrough](motion/claims.webp)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#claims)
 
 [**See evaluation**](https://claimguard-hackathon.vercel.app/evaluation.html) · [Code](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/blob/ea9b55b602db237cd0ffd7cc2965da8d9cdee4d4/evidence-review/firebase-ai.mjs#L101-L124) · [Results](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/blob/main/engineering/decisions/01.md)
 
@@ -59,7 +54,7 @@ On 300 synthetic documents, ClaimGuard made **109 correct suggestions across 170
 
 Six answers give families a bilingual checklist for an inheritance appointment. The simulation sends disputed claims to a person for review.
 
-[![Urithi walkthrough](field/urithi.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#urithi)
+[![Urithi walkthrough](motion/urithi.webp)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#urithi)
 
 [**Try the prototype**](https://urithi-ke.vercel.app/) · [Code](https://github.com/SandeepMadhavarapu/urithi/blob/c0d5ae10bc9c8cd69b0eec04fa049703a34df28b/lib/rules/engine.ts#L215-L242) · [Results](https://github.com/SandeepMadhavarapu/urithi/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/urithi/blob/main/engineering/decisions/01.md)
 
@@ -69,7 +64,7 @@ Six answers give families a bilingual checklist for an inheritance appointment. 
 
 I built **11 rule engines** that flag missing evidence before offering a decision. Six test suites cover 456 assertions.
 
-[![PathWise animated diagram](field/system3.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#path)
+[![PathWise walkthrough](motion/path.webp)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#path)
 
 [**Try PathWise**](https://path-wise-amber.vercel.app/) · [Code](https://github.com/SandeepMadhavarapu/PathWise/blob/750609ad289b9b6c1d80ba7d389d5305fa798cbb/pathwise-app/lib/engines/jurisdiction.ts#L83-L98) · [Results](https://github.com/SandeepMadhavarapu/PathWise/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/PathWise/blob/main/engineering/decisions/01.md)
 
@@ -79,7 +74,7 @@ I built **11 rule engines** that flag missing evidence before offering a decisio
 
 I used two simulated temperature signals to estimate thermal diffusivity. One aluminium sweep came within **0.02%** of the known value.
 
-[![Angstrom Lab animated diagram](field/heat.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#heat)
+[![Angstrom Lab 3D rig heating a rod](motion/heat.webp)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#heat)
 
 [**Explore the simulation**](https://sandeepmadhavarapu.github.io/angstrom-lab/) · [Code](https://github.com/SandeepMadhavarapu/angstrom-lab/blob/0340c42118eadf0e7caebf6f23f6b0fbfc451242/src/angstrom_lab/analysis/angstrom.py#L148-L174) · [Results](https://github.com/SandeepMadhavarapu/angstrom-lab/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/angstrom-lab/blob/main/engineering/decisions/01.md)
 
@@ -91,44 +86,58 @@ I used two simulated temperature signals to estimate thermal diffusivity. One al
 
 For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1 seconds** and the transform took **143 milliseconds**.
 
-[![AAC Lab animated diagram](field/aac.gif)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#aac)
+[![AAC Lab turning sound into frequencies, then compressing them](motion/aac.webp)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#aac)
 
 [**View benchmark**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/5) · [Code](https://github.com/SandeepMadhavarapu/AAC/blob/2b9591ab49e7700ede36acae03ee5387c8bacc99/bench.py#L15-L43) · [Results](https://github.com/SandeepMadhavarapu/AAC/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/AAC/blob/main/engineering/decisions/01.md)
 
 ## More work
 
-[Filter projects by category ↗](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#more)
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/12"><img width="100%" src="motion/meridian.webp" alt="Meridian in motion"><br><strong>Meridian</strong></a><br><sub>Walk through a house by scrolling</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/7"><img width="100%" src="motion/helios.webp" alt="HELIOS in motion"><br><strong>HELIOS</strong></a><br><sub>A power station for the lunar night</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/6"><img width="100%" src="motion/cup.webp" alt="WorldCup Oracle in motion"><br><strong>WorldCup Oracle</strong></a><br><sub>Tournament odds from repeated simulations</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/19"><img width="100%" src="motion/study.webp" alt="LLM efficiency study in motion"><br><strong>LLM efficiency study</strong></a><br><sub>Can small edits make a model talk longer?</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>See all: 7 more projects</b></summary>
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/6"><img width="100%" src="reel/cup.webp" alt="WorldCup Oracle preview"><br><strong>WorldCup Oracle</strong></a><br><sub>Tournament forecasts</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/7"><img width="100%" src="reel/helios.webp" alt="HELIOS preview"><br><strong>HELIOS</strong></a><br><sub>Lunar energy</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/8"><img width="100%" src="motion/mediz.webp" alt="MediZ in motion"><br><strong>MediZ</strong></a><br><sub>Medicine guides in plain language</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/11"><img width="100%" src="motion/zuri.webp" alt="Zuri Connect Africa in motion"><br><strong>Zuri Connect Africa</strong></a><br><sub>Mobile money with a ledger behind it</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/8"><img width="100%" src="reel/mediz.webp" alt="MediZ preview"><br><strong>MediZ</strong></a><br><sub>Patient guides</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/9"><img width="100%" src="reel/radar.webp" alt="TriAgent Radar preview"><br><strong>TriAgent Radar</strong></a><br><sub>Student opportunities</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/10"><img width="100%" src="motion/ihh.webp" alt="Immigrant Hall of Honor in motion"><br><strong>Immigrant Hall of Honor</strong></a><br><sub>Real records, explained line by line</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/9"><img width="100%" src="motion/radar.webp" alt="TriAgent Radar in motion"><br><strong>TriAgent Radar</strong></a><br><sub>Internships, hackathons and visa news</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/10"><img width="100%" src="reel/ihh.webp" alt="Immigrant Hall of Honor preview"><br><strong>Immigrant Hall of Honor</strong></a><br><sub>Oral history</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/11"><img width="100%" src="reel/zuri.webp" alt="Zuri Connect Africa preview"><br><strong>Zuri Connect Africa</strong></a><br><sub>Mobile money</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/15"><img width="100%" src="motion/verify.webp" alt="VerifyTech in motion"><br><strong>VerifyTech</strong></a><br><sub>A pipeline that animates tech news</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/13"><img width="100%" src="motion/kinetic.webp" alt="Kinetic Imaging Lab in motion"><br><strong>Kinetic Imaging Lab</strong></a><br><sub>Website for a fictional imaging lab</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/12"><img width="100%" src="reel/meridian.webp" alt="Meridian preview"><br><strong>Meridian</strong></a><br><sub>Architecture</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/13"><img width="100%" src="reel/kinetic.webp" alt="Kinetic Imaging Lab preview"><br><strong>Kinetic Imaging Lab</strong></a><br><sub>Imaging research</sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/15"><img width="100%" src="reel/verify.webp" alt="VerifyTech preview"><br><strong>VerifyTech</strong></a><br><sub>News animation</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/18"><img width="100%" src="reel/portfolio.webp" alt="Earlier portfolio preview"><br><strong>Earlier portfolio</strong></a><br><sub>Interaction design</sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/19"><img width="100%" src="reel/study.webp" alt="LLM efficiency study preview"><br><strong>LLM efficiency study</strong></a><br><sub>ML evaluation</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/18"><img width="100%" src="motion/portfolio.webp" alt="Earlier portfolio in motion"><br><strong>Earlier portfolio</strong></a><br><sub>A compass you steer</sub></td>
 <td></td>
 </tr>
 </table>
 
+</details>
+
 ## Engineering notes
 
-[Choose an engineering challenge](CHALLENGES.md) · [What went wrong](FIELD.md#failure-museum)
+### Hollow Twin · Underground city, team of three
+
+I wrote the backend and sensor code for a simulated city below ground. Four of my pull requests were merged.
+
+[Backend API](https://github.com/anudeep-bonagiri/hollow-twin/pull/1) · [Sensor checks](https://github.com/anudeep-bonagiri/hollow-twin/pull/6) · [Device firmware](https://github.com/anudeep-bonagiri/hollow-twin/pull/8) · [Watch fix](https://github.com/anudeep-bonagiri/hollow-twin/pull/9)
+
+### Test my work
+
+[**Break my project**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/lab/) · [Choose an engineering challenge](CHALLENGES.md) · [What went wrong](FIELD.md#failure-museum) · [How I tested it](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/passport/)
 
 **Recent engineering changes**
 
@@ -140,7 +149,7 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 <!-- recent:end -->
 
 
-[All 17 projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Engineering OS](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Evidence vault](PROOF.md)
+[All 17 projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Explore the code](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Proof for every number](PROOF.md)
 
 <details>
 <summary>Explore by role and try difficult cases</summary>
@@ -149,7 +158,7 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 
 [Try synthetic edge cases](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#play/0) · [Inspect source dependencies](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/0) · [Replay commit history](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#history/0) · [Ask about the code](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/ask.html)
 
-[Research lab](FIELD.md#research-lab) · [Failure museum](FIELD.md#failure-museum) · [System diagrams](FIELD.md#engineering-x-rays) · [Project clips](FIELD.md#project-screenings) · [Contribute](CONTRIBUTE.md)
+[Research lab](FIELD.md#research-lab) · [What went wrong](FIELD.md#failure-museum) · [System diagrams](FIELD.md#engineering-x-rays) · [Project clips](FIELD.md#project-screenings) · [Contribute](CONTRIBUTE.md)
 
 </details>
 
@@ -165,9 +174,9 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 
 [Explore the 3D portrait](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#sculpture/0)
 
-[![Engineering fingerprint based on language mix and activity](field/signal.gif)](FIELD.md#digital-fingerprint)
+[![Artwork based on language mix and activity](field/signal.gif)](FIELD.md#digital-fingerprint)
 
-[How to read the fingerprint](FIELD.md#digital-fingerprint) · [Test and benchmark reports](field/metrics.md) · [Profile health](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/audit.yml)
+[How to read this](FIELD.md#digital-fingerprint) · [Test and benchmark reports](field/metrics.md) · [Profile health](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/audit.yml)
 
 </details>
 
