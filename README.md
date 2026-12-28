@@ -1,4 +1,10 @@
-![Sandeep Madhavarapu · Software engineering and applied ML](field/identity.gif)
+<a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="field/name-dark.webp">
+  <img width="100%" alt="The name SANDEEP, with a film of a different project playing inside each letter" src="field/name.webp"></picture></a>
+
+# Seven letters. Seven things I built.
+
+[**Fly through the name**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/) Every letter is a window onto a project, and scrolling takes you through it.
 
 **Computer Science at George Mason University · 2029**  
 Seeking Summer 2027 software engineering and applied ML internships.
@@ -17,6 +23,26 @@ Before the first check-in, the watch polled every 2.5 seconds and got a 404. I u
 ## Selected work
 
 [Watch the 80-second film](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#film) · [Skip to 11 more projects ↓](#more-work)
+
+### Kusi · See the month before it happens
+
+A money app for Kenya that reads M-PESA messages and draws every day until payday. The deep test run checks **885,000 generated cases**, and none failed. Here its south wind blows the film away, grain by grain, into the next project.
+
+[![Kusi's forecast blowing away in grains to show Vela's boats](field/kusi.webp)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#kusi)
+
+[**Watch the film**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#kusi) · The code is private. Ask me for a walkthrough.
+
+---
+
+### Vela · Every charge is a boat you can see coming
+
+Vela finds forgotten subscriptions, writes the cancellation in seven languages, then checks that the charges stop. It found **over 97% of recurring payments** across 3,000 synthetic customers.
+
+[![Vela's boats as the tide rises over them](field/vela.webp)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#vela)
+
+[**Watch the film**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#vela) · The code is private. Ask me for a walkthrough.
+
+---
 
 ### SILENCE · Mapping unreported floods
 

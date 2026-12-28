@@ -43,10 +43,10 @@ const profileReadme=fs.readFileSync('README.md','utf8')
 const selected=profileReadme.split('## Selected work\n')[1]?.split('## More work\n')[0]
 const archive=profileReadme.split('## More work\n')[1]?.split('## Engineering notes\n')[0]
 assert(selected && !selected.includes('<table>'),'Keep featured projects stacked on mobile')
-assert.equal((selected.match(/^### /gm)||[]).length,6)
-assert.equal((selected.match(/\(field\/[^)]+\.gif\)/g)||[]).length,6)
+assert.equal((selected.match(/^### /gm)||[]).length,8)
+assert.equal((selected.match(/\(field\/[^)]+\.(?:gif|webp)\)/g)||[]).length,8)
 assert.equal((archive?.match(/<td width="50%"/g)||[]).length,11)
-console.log('README verified six stacked features and eleven compact cards')
+console.log('README verified eight stacked features and eleven compact cards')
 const urls=new Set()
 for(let f of ['README.md','RESUME.md','FIELD.md','field/metrics.md','showcase/journal.md','field/timeline.md']){
  if(!fs.existsSync(f)){problems.push(f);continue}

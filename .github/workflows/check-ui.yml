@@ -26,7 +26,7 @@ jobs:
               await p.addInitScript(()=>{Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>8});Object.defineProperty(navigator,'deviceMemory',{get:()=>8})});
               p.on('pageerror',e=>errors.push(e.message));
               p.setDefaultTimeout(8000);
-              await p.goto('https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/',{waitUntil:'domcontentloaded'});
+              await p.goto('https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/work.html',{waitUntil:'domcontentloaded'});
               await p.evaluate(()=>document.fonts.ready);
               await p.waitForFunction(()=>document.querySelectorAll('#city .tower').length>0);
               const day=p.locator('#day');
