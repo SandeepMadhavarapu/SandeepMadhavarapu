@@ -25,7 +25,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{position:fixed;z-index:10;inset:0 0 auto;display:flex;align-items:center;gap:4px clamp(12px,2vw,30px);padding:10px var(--pad);transition:color .3s}
 .top a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:16px}.top a:hover{text-decoration:underline}
 .top .me{margin-right:auto;font-weight:700}
-.top{transition:color .3s,opacity .3s}.flying .top:not(:focus-within){opacity:0;pointer-events:none}.dark .top{color:var(--on)}.past .top{background:var(--paper);color:var(--ink)}
+.top{transition:color .3s,opacity .3s}.flying .top:not(:focus-within),.flying .rail:not(:focus-within){opacity:0;pointer-events:none}.dark .top{color:var(--on)}.past .top{background:var(--paper);color:var(--ink)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:none}

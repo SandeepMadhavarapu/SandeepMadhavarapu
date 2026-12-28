@@ -36,10 +36,10 @@ void main(){ vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(v*2
 
 const FRAG = COMMON + `
 uniform sampler2D A,B,mask,atlas;
-uniform float fa,fb,fly,la,lb; uniform vec2 grid; uniform vec4 box[7]; uniform int letter;
+uniform float fa,fb,fly; uniform vec2 grid; uniform vec4 box[7]; uniform int letter;
 out vec4 o;
-vec3 a(vec2 uv){ if(la>.5) return texture(A,clamp(uv,.001,.999)).rgb; return texture(A,cover(clamp(uv,.001,.999),fa)).rgb; }
-vec3 b(vec2 uv){ if(lb>.5) return texture(B,clamp(uv,.001,.999)).rgb; return texture(B,cover(clamp(uv,.001,.999),fb)).rgb; }
+vec3 a(vec2 uv){ return texture(A,cover(clamp(uv,.001,.999),fa)).rgb; }
+vec3 b(vec2 uv){ return texture(B,cover(clamp(uv,.001,.999),fb)).rgb; }
 
 vec3 windows(vec2 uv){                       // the name, with a film in each letter
   vec2 px=uv*res; float cov=texture(mask,uv).a; vec3 c=vec3(1);
@@ -192,11 +192,8 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
   // SILENCE has no film. It is drawn live from the study: 209 measured floods, 59 storms.
   class Floods {
     constructor() { this.tex = texture(); this.c = document.createElement('canvas'); this.c.width = 1280; this.c.height = 720; this.g = this.c.getContext('2d'); this.t = 0; this.label = '' }
-    async poster() {
-      const d = this.data = await fetch(base + 'floods.json').then(r => r.json())
-      this.storms = d.storms.map((date, i) => ({ date, all: d.floods.filter(f => f[4] === i) }))
-      this.frame(false)
-    }
+    async load() { this.data = await fetch(base + 'floods.json').then(r => r.json()); this.storms = this.data.storms }
+    async poster() { this.frame(false) }
     // On a tall screen only a narrow strip of the picture shows, so the map is drawn smaller and higher.
     frame(tall) {
       const d = this.data, z = this.z = tall ? .5 : 1, cy = tall ? 215 : 372
@@ -211,9 +208,14 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
       this.draw(0); upload(this.tex, this.c)
     }
     play(on) { this.want = on }
+    // Which storm the map has reached, and the line under it
+    clock(now) {
+      const S = this.storms, step = world ? .3 : .62, cur = (now + 9) % (S.length * step + 5) / step, i = Math.min(S.length - 1, Math.floor(cur)), seen = this.data.floods.filter(f => f[4] <= i)
+      this.label = `${S[i]}. Measured so far: ${seen.length}. Never reported: ${seen.filter(f => f[2]).length}.`; return cur
+    }
     update(now) { if (!this.want || !this.pts || now - (this.prev || 0) < .03) return; this.prev = now; this.draw(now); upload(this.tex, this.c) }
     draw(now) {
-      const g = this.g, S = this.storms, step = .62, hold = 5, len = S.length * step + hold, t = (now + 9) % len, cur = t / step
+      const g = this.g, cur = this.clock(now)
       g.drawImage(this.land, 0, 0)
       for (const p of this.pts) {
         const age = cur - p.storm; if (age < 0) continue
@@ -224,18 +226,17 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
         if (age < 2.6) { g.globalAlpha = (1 - age / 2.6) * .9; g.lineWidth = 2; g.strokeStyle = p.silent ? '#ffd84d' : '#d8f3f2'; g.beginPath(); g.arc(x, y, r + age * 26 * this.z, 0, TAU); g.stroke() }
         g.globalAlpha = 1
       }
-      const i = Math.min(S.length - 1, Math.floor(cur)), seen = this.pts.filter(p => p.storm <= i)
-      this.label = `${S[i].date}. Measured so far: ${seen.length}. Never reported: ${seen.filter(p => p.silent).length}.`
     }
   }
 
-  // Kusi and Vela are one live world. If a device can't draw it, their films play as before.
+  // All seven projects are one live flight. If a device can't draw it, the films play as before.
+  const map = new Floods(); await map.load()
   let world = null
   const card = gl.getExtension('WEBGL_debug_renderer_info'), soft = card && /swiftshader|llvmpipe|basic render/i.test(gl.getParameter(card.UNMASKED_RENDERER_WEBGL))
-  try { if (!still && !soft) world = createWorld(gl, { light: Math.min(innerWidth, innerHeight) < 700 }) } catch (e) { console.info('Playing the films instead.', e.message) }
-  const sources = FILMS.map(f => f.live ? new Floods() : new Source(f.id))
-  const letters = new Source(world && innerWidth >= 900 && !navigator.connection?.saveData ? 'letters-hd' : 'letters')
-  await Promise.all([letters.poster(), ...sources.map((s, i) => world && i < 2 ? 0 : s.poster())])
+  try { if (!still && !soft) world = createWorld(gl, { light: Math.min(innerWidth, innerHeight) < 700, floods: map.data }) } catch (e) { console.info('Playing the films instead.', e.message) }
+  const big = innerWidth >= 900 && !navigator.connection?.saveData, sources = FILMS.map(f => f.live ? map : new Source(f.id))
+  const letters = new Source(world && big ? 'letters-hd' : 'letters'), story = world && new Source(big ? 'urithi-hd' : 'urithi') // the film behind the rainy window
+  await Promise.all([letters.poster(), ...(world ? [story] : sources).map(s => s.poster())])
 
   // The letters. Outlines at three widths of one variable font, blended here, so a letter can grow wider.
   const mask = document.createElement('canvas'), m = mask.getContext('2d'), maskTex = texture()
@@ -296,43 +297,44 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
       const d = aim[i] - wide[i]; wide[i] += d * (still ? 1 : .11); if (Math.abs(d) > .002) moving = true
     }
     letters.play(name && s.p < .7)
-    sources.forEach((q, i) => q.play(world && i < 2 ? false : name ? i === s.letter && s.p > .02 : i === s.a || (s.mode !== 9 && i === s.b)))
+    sources.forEach((q, i) => q.play(world ? false : name ? i === s.letter && s.p > .02 : i === s.a || (s.mode !== 9 && i === s.b)))
     if (s.hold) wide.splice(0, 7, ...s.hold)
     if (name) letters.update()
-    sources[s.a].update(now); if (s.b !== s.a) sources[s.b]?.update(now)
-    let live = null
     if (world) {
       placed = layout(); world.tick(s.g ?? 0, Math.min(60, (now - before) * 1000)); before = now
+      story.play(name ? s.letter === 3 && s.p > .02 : s.g > 3.2 && s.g < 8.3 || s.b === 3); story.update(); world.feed(story.tex, map.clock(now))
       const doors = placed.map((q, i) => world.door(placed, i, DOOR[WORD[i]]))
-      if (name) { world.name({ placed, wide, letter: s.letter, p: s.letter ? s.p : s.g ?? s.p, now, doors, atlas: letters.tex, film: sources[s.letter].tex, focus: FILMS[s.letter].focus }); return moving }
-      if (s.a < 2 || s.b < 2) { live = world.view(s.g, now, doors[0], s.a > 1 || s.b > 1); if (s.a < 2 && s.b < 2) return moving }
-      gl.bindVertexArray(empty)
-    } else if (name) drawMask(s.letter, s.p)
+      if (name) world.name({ placed, wide, letter: s.letter, p: s.letter ? s.p : s.g ?? s.p, now, doors, atlas: letters.tex, g: s.at })
+      else world.view(s.g, now, doors[0], s.far)
+      return moving
+    }
+    sources[s.a].update(now); if (s.b !== s.a) sources[s.b]?.update(now)
+    if (name) drawMask(s.letter, s.p)
     gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.useProgram(main.g)
-    const pick = i => live && i < 2 ? live : sources[i].tex; bind(0, pick(s.a), main, 'A'); bind(1, pick(s.b), main, 'B'); gl.uniform1f(main.u('la'), live && s.a < 2 ? 1 : 0); gl.uniform1f(main.u('lb'), live && s.b < 2 ? 1 : 0); bind(2, maskTex, main, 'mask'); bind(3, letters.tex, main, 'atlas')
+    bind(0, sources[s.a].tex, main, 'A'); bind(1, sources[s.b].tex, main, 'B'); bind(2, maskTex, main, 'mask'); bind(3, letters.tex, main, 'atlas')
     const cell = Math.max(4 * dpr, Math.sqrt(W * H / 62000)), gx = Math.round(W / cell), gy = Math.round(H / cell)
     const shared = q => { gl.uniform2f(q.u('res'), W, H); gl.uniform1f(q.u('p'), s.p); gl.uniform1f(q.u('time'), now % 1000); gl.uniform1i(q.u('mode'), s.mode); gl.uniform2f(q.u('grid'), gx, gy); gl.uniform1f(q.u('fa'), FILMS[s.a].focus) }
     shared(main); gl.uniform1f(main.u('fb'), FILMS[s.b].focus); gl.uniform1f(main.u('fly'), s.p)
     gl.uniform1i(main.u('letter'), s.letter ?? 0); gl.uniform4fv(main.u('box[0]'), boxes)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
     if (s.mode === 1) {
-      gl.useProgram(grain.g); shared(grain); bind(0, pick(s.a), grain, 'A')
+      gl.useProgram(grain.g); shared(grain); bind(0, sources[s.a].tex, grain, 'A')
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.drawArrays(gl.POINTS, 0, gx * gy)
     }
     return moving
   }
   return {
     render,
-    resize(w, h, ratio) { dpr = ratio; W = canvas.width = Math.round(w * ratio); H = canvas.height = Math.round(h * ratio); sources[4].frame(H > W * 1.05); if (world) { world.size(W, H, ratio); if (!warm) { warm = true; placed = layout(); world.warm({ placed, wide, now: 0, doors: placed.map((q, i) => world.door(placed, i, DOOR[WORD[i]])), atlas: letters.tex, film: sources[2].tex, focus: .5 }) } } },
+    resize(w, h, ratio) { dpr = ratio; W = canvas.width = Math.round(w * ratio); H = canvas.height = Math.round(h * ratio); if (!world) map.frame(H > W * 1.05); if (world) { world.size(W, H, ratio); if (!warm) { warm = true; placed = layout(); world.warm({ placed, wide, now: 0, doors: placed.map((q, i) => world.door(placed, i, DOOR[WORD[i]])), atlas: letters.tex }) } } },
     get world() { return world },
-    films() { world = null; sources.slice(0, 2).forEach(s => s.poster()) },
+    films() { world = null; story.play(false); gl.bindVertexArray(empty); gl.bindFramebuffer(gl.FRAMEBUFFER, null); sources.forEach(s => s.poster()); if (H > W * 1.05) map.frame(true) },
     point(x, y) { world?.point(x, y) },
     hover(i) { hover = i },
     floor(y) { floor = y }, // the words under the name start here
     spread(list) { list.forEach((v, i) => { wide[i] = v }) },
     letterAt(x, y) { x *= dpr; y *= dpr; return placed.findIndex(q => x >= q.x && x <= q.x + q.w * q.sx && y <= q.y && y >= q.y - CAP * q.sy) },
     letterBox(i) { const q = placed[i]; return q && { x: q.x / dpr, w: q.w * q.sx / dpr, y: (q.y - CAP * q.sy) / dpr, h: CAP * q.sy / dpr } },
-    pause() { letters.play(false); sources.forEach(q => q.play(false)) },
+    pause() { letters.play(false); story?.play(false); sources.forEach(q => q.play(false)) },
     floodLabel: () => sources[4].label,
     sources, letters, gl, mask,
   }

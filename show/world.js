@@ -1,6 +1,8 @@
-// One unbroken flight: through the S, along Kusi's month of sand, out onto Vela's sea.
+// One unbroken flight: through the S, along Kusi's month of sand, out onto Vela's sea,
+// then on through the five places in places.js.
 // Everything here is drawn live, so it stays sharp on any screen. Plain WebGL2, no libraries.
 import { GLYPHS } from './glyphs.js'
+import { createPlaces } from './places.js'
 
 const TAU = Math.PI * 2, RAD = Math.PI / 180, WORD = 'SANDEEP', CAP = 1350
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
@@ -164,15 +166,12 @@ const PANE_V = `#version 300 es
 layout(location=0) in vec2 at; uniform mat4 vp; uniform vec4 box; uniform float z; uniform vec4 cell; out vec2 uv; void main(){ uv=cell.xy+at*cell.zw; gl_Position=vp*vec4(mix(box.xy,box.zw,at),z,1); }`
 const PANE_F = `#version 300 es
 precision mediump float; uniform sampler2D t; uniform float a; in vec2 uv; out vec4 o; void main(){ o=vec4(texture(t,uv).rgb,1)*a; }`
-const FILM_F = `#version 300 es
-precision highp float; uniform sampler2D t; uniform vec2 res; uniform float focus,a,zoom; out vec4 o;
-void main(){ vec2 uv=(gl_FragCoord.xy/res-.5)/zoom+.5; float s=res.x/res.y,v=16./9.; if(s>v) uv.y=(uv.y-.5)*v/s+.5; else { float w=s/v; uv.x=uv.x*w+clamp(focus-w*.5,0.,1.-w); } o=vec4(texture(t,uv).rgb,1)*a; }`
 
 const LIGHT = [[.95, .30, .07], [.13, .19, .58], [.42, .27, .15], [.85, .62, .28], [.05, .40, .46], [.30, .25, .27], [.36, .22, .36]]
 const STAND = 10, WALL = 2.6 // how far away you start, and how thick the wall gets as you dive
 let DEEP = WALL
 
-export function createWorld(gl, { light = false } = {}) {
+export function createWorld(gl, { light = false, floods } = {}) {
   const program = (v, f) => {
     const g = gl.createProgram()
     for (const [type, src] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) {
@@ -183,7 +182,7 @@ export function createWorld(gl, { light = false } = {}) {
     gl.linkProgram(g); if (!gl.getProgramParameter(g, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(g))
     const at = new Map(); return { g, u: n => { if (!at.has(n)) at.set(n, gl.getUniformLocation(g, n)); return at.get(n) } }
   }
-  const P = { sky: program(FULL, SKY), sand: program(SAND_V, SAND_F), grain: program(GRAIN_V, GRAIN_F), sea: program(SEA_V, SEA_F), boat: program(BOAT_V, BOAT_F), tag: program(TAG_V, TAG_F), down: program(FULL, DOWN), blur: program(FULL, BLUR), look: program(FULL, LOOK), cut: program(CUT_V, CUT_F), pane: program(PANE_V, PANE_F), film: program(FULL, FILM_F) }
+  const P = { sky: program(FULL, SKY), sand: program(SAND_V, SAND_F), grain: program(GRAIN_V, GRAIN_F), sea: program(SEA_V, SEA_F), boat: program(BOAT_V, BOAT_F), tag: program(TAG_V, TAG_F), down: program(FULL, DOWN), blur: program(FULL, BLUR), look: program(FULL, LOOK), cut: program(CUT_V, CUT_F), pane: program(PANE_V, PANE_F) }
   const buffer = (data, type = gl.ARRAY_BUFFER, use = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(type, b); gl.bufferData(type, data, use); return b }
   const array = parts => { // [buffer, [[location,size,offset],...], stride, divisor]
     const a = gl.createVertexArray(); gl.bindVertexArray(a)
@@ -241,15 +240,16 @@ export function createWorld(gl, { light = false } = {}) {
   const words = gl.createTexture(), tags = BILLS.map(([day, drop, a, b]) => ({ a, b, x: dayX(day + .16), y: crest(dayX(day + .16)), z: 0, up: 2.7, size: 1 }))
   tags.push({ a: 'Payday', b: '15 Jan  KSh 11,788 left', x: dayX(14.2), y: crest(dayX(14.2)), z: 0, up: 2.2, size: 1.1 })
   for (const [i, a, b] of [[0, 'Shopping', '€89.90 is coming'], [2, 'Creative', '€35.99'], [4, 'Office', '€10.00']]) { const [x, z, , , s] = fleet[i]; tags.push({ a, b, x, y: 9.5 * s, z, up: .45, size: 1.15, sea: true }) }
+  const places = createPlaces(gl, { program, buffer, array, unit, none, rand, light }, floods), early = tags.length; tags.push(...places.tags)
   function write() {
-    const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 1024; c.height = 1024; g.textBaseline = 'alphabetic'
-    tags.forEach((t, i) => { const x = i % 2 * 512, y = (i >> 1) * 170; g.fillStyle = '#fff'; g.font = '700 62px Schibsted,Arial,sans-serif'; g.fillText(t.a, x + 14, y + 66); g.fillStyle = t.sea ? '#cfdcff' : '#ffc79a'; g.font = '600 43px Schibsted,Arial,sans-serif'; g.fillText(t.b, x + 14, y + 124) })
-    g.fillStyle = '#fff'; g.fillRect(1000, 1000, 24, 24)
+    const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 1024; c.height = 2048; g.textBaseline = 'alphabetic'
+    tags.forEach((t, i) => { const x = i % 2 * 512, y = (i >> 1) * 170; g.fillStyle = '#fff'; g.font = `700 ${t.set ? 50 : 62}px Schibsted,Arial,sans-serif`; g.fillText(t.a, x + 14, y + 66); g.fillStyle = t.set ? (t.warn ? '#ffc061' : '#a9f5cf') : t.sea ? '#cfdcff' : '#ffc79a'; g.font = '600 43px Schibsted,Arial,sans-serif'; g.fillText(t.b, x + 14, y + 124) })
+    g.fillStyle = '#fff'; g.fillRect(1000, 2024, 24, 24)
     gl.bindTexture(gl.TEXTURE_2D, words); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
   }
-  write(); document.fonts?.load('700 40px Schibsted').then(write).catch(() => {})
+  write(); document.fonts?.load('700 40px Schibsted').then(() => { write(); places.write() }).catch(() => {})
 
   // Targets
   let W = 0, H = 0, dpr = 1, quality = 1, rt = null
@@ -306,12 +306,16 @@ export function createWorld(gl, { light = false } = {}) {
       [0, hx, hy, wall + STAND, 0, 0], [.46, dx, dy, wall + 1.6, 0, 0], [.62, dx, dy, wall - WALL - .4, 0, 0],
       [1, k.x, k.y, k.z, D(tall ? 0 : 3), D(tall ? -17 : -9)], [1.3, k.x + 3, k.y - .3, k.z - 2.5, D(tall ? 6 : 9), D(tall ? -16 : -8.5)],
       [1.62, 9, 8.6, 13, D(46), D(-9)], [1.95, 27, 4.6, 5.2, D(80), D(-3)], [2.25, 56, 3.1, 2.6, D(88), D(-.5)],
-      [2.62, 88, 2.6, 1.2, D(90), D(2.5)], [3, tall ? 100 : 106, 2.7, -1.5, D(tall ? 96 : 83), D(tall ? -9 : 3)], [3.3, tall ? 103 : 109, 2.75, -2.2, D(tall ? 97.5 : 84), D(tall ? -9 : 3.4)], [3.7, tall ? 107 : 113, 2.8, -3, D(tall ? 98 : 86), D(tall ? -8 : 4)],
+      [2.62, 88, 2.6, 1.2, D(90), D(2.5)], [3, tall ? 100 : 106, 2.7, -1.5, D(tall ? 96 : 83), D(tall ? -9 : 3)], [3.3, tall ? 103 : 109, 2.75, -2.2, D(tall ? 97.5 : 84), D(tall ? -9 : 3.4)], [3.72, 132, 3.9, -3.5, D(82), D(6)], [4.1, 147.4, 4.8, -4.7, D(77), D(3)], [4.3, 149, 4.8, -5.05, D(77), 0], // into a white sail
     ]
   }
+  // Where one place becomes the next, always while one thing fills the screen
+  const DOORS = [[4.02, 4.28], [7.86, 8.16], [9.95, 10.22], [12.0, 12.27]], BACK = [0, 11, 1.6, 1.4, 6, 2, 1.5]
+  let roads = places.paths(false)
+  const place = g => { let n = 0; while (n < 4 && g > DOORS[n][1]) n++; return n }
   let look = [0, 0], aim = [0, 0], lastG = 0, speed = 0
-  function camera(g, door, now, sway = 1) {
-    const k = keys(door), at = q => [1, 2, 3, 4, 5].map(c => curve(k, c, q)), [x, y, z, yaw, pitch] = at(g), turn = (curve(k, 4, g + .04) - curve(k, 4, g - .04)) / .08
+  function camera(g, door, now, n = 0) {
+    const near = Math.min(...DOORS.map(d => Math.abs(g - (d[0] + d[1]) / 2))), sway = (n ? places.scenes[n].sway : 1) * smooth(.1, .6, near), k = n ? roads[n] : keys(door), at = q => [1, 2, 3, 4, 5].map(c => curve(k, c, q)), [x, y, z, yaw, pitch] = at(g), turn = (curve(k, 4, g + .04) - curve(k, 4, g - .04)) / .08
     const outside = 1 - smooth(.25, .5, g), life = 1 - outside * .6
     return { x: x + (look[0] * mix(.25, 1.15, outside) + Math.sin(now * .31) * .10 * life) * sway, y: y + (-look[1] * mix(.18, .7, outside) + Math.sin(now * .43 + 1) * .08 * life) * sway, z, yaw: yaw + look[0] * mix(.035, -.11, outside) * sway, pitch: pitch - look[1] * mix(.025, -.068, outside) * sway, roll: clamp(turn * -.05, -.12, .12) }
   }
@@ -321,8 +325,23 @@ export function createWorld(gl, { light = false } = {}) {
   function pass(p, to, set) { gl.bindFramebuffer(gl.FRAMEBUFFER, to.f); gl.viewport(0, 0, to.w, to.h); gl.useProgram(p.g); set(); gl.drawArrays(gl.TRIANGLES, 0, 3) }
 
   // Draw the world from a camera into rt.flat, with its glow in a1 and b1
-  function draw(cam, g, now) {
-    const { world, flat, mirror, a1, a2, b1, b2 } = rt, l = lens(cam, .12, 700), night = smooth(12, 74, cam.x), wet = cam.x > -10, boats = cam.x > 18
+  function draw(cam, g, now, n = 0) {
+    glow = n ? places.scenes[n].glow || 1 : 1
+    if (n) {
+      const { world } = rt, sc = places.scenes[n], l = lens(cam, sc.near, sc.far)
+      gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL); gl.disable(gl.CULL_FACE)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, world.f); gl.viewport(0, 0, world.w, world.h); gl.clear(gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT)
+      places.draw(n, l, g, now, world.w, world.h, story, storm)
+      gl.enable(gl.BLEND); gl.depthMask(false); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); use(P.tag, l, now, 0); put(0, words, P.tag, 'words'); gl.bindVertexArray(unit)
+      const a = Math.cos(cam.yaw), b = Math.sin(cam.yaw); gl.uniform3f(P.tag.u('side'), a, 0, b)
+      tags.forEach((t, i) => {
+        const o = t.set === n ? smooth(t.from, t.from + .14, g) * (1 - smooth(t.to - .2, t.to, g)) : 0; if (o < .01) return
+        const box = (x, y, w, h, c) => { gl.uniform3f(P.tag.u('pos'), x, y, t.z); gl.uniform2f(P.tag.u('size'), w, h); gl.uniform4f(P.tag.u('cell'), ...c); gl.uniform1f(P.tag.u('a'), o); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) }
+        const [x, y] = tall ? t.tall : [t.x, t.y]; box(x, y, t.w, t.w * 170 / 512, [i % 2 * .5, (i >> 1) * 170 / 2048, .5, 170 / 2048])
+      })
+      return finish()
+    }
+    const { world, mirror } = rt, l = lens(cam, .12, 700), night = smooth(12, 74, cam.x), wet = cam.x > -10, boats = cam.x > 18
     gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL); gl.disable(gl.CULL_FACE)
     const fleetDraw = (flip, w, h) => { use(P.boat, l, now, night); gl.uniform2f(P.boat.u('res'), w, h); gl.uniform1f(P.boat.u('flip'), flip); gl.bindVertexArray(boatVao); gl.drawElementsInstanced(gl.TRIANGLES, faces.length, gl.UNSIGNED_INT, 0, fleet.length) }
     gl.bindFramebuffer(gl.FRAMEBUFFER, mirror.f); gl.viewport(0, 0, mirror.w, mirror.h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); if (boats) fleetDraw(1, mirror.w, mirror.h)
@@ -337,13 +356,18 @@ export function createWorld(gl, { light = false } = {}) {
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE)
     use(P.grain, l, now, night); size(P.grain); gl.uniform1f(P.grain.u('blow'), smooth(1.3, 2.75, g) * 1.1); gl.uniform1f(P.grain.u('dpr'), dpr * quality); gl.bindVertexArray(grainVao); gl.drawArrays(gl.POINTS, 0, count)
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); use(P.tag, l, now, night); put(0, words, P.tag, 'words'); gl.bindVertexArray(unit); gl.uniform3f(P.tag.u('side'), Math.cos(cam.yaw), 0, Math.sin(cam.yaw))
-    tags.forEach((t, i) => {
+    tags.slice(0, early).forEach((t, i) => {
       const d = Math.hypot(t.x - cam.x, t.z - cam.z), a = (t.sea ? smooth(2.45, 2.85, g) * smooth(75, 40, d) : smooth(.7 + i * .05, .85 + i * .05, g)) * smooth(6, 13, d); if (a < .01) return
-      const s = t.size * clamp(d / 24, .62, 1.25) * (tall ? 1.15 : 1), box = (x, y, w, h, c, o) => { gl.uniform3f(P.tag.u('pos'), x, y, t.z); gl.uniform2f(P.tag.u('size'), w, h); gl.uniform4f(P.tag.u('cell'), ...c); gl.uniform1f(P.tag.u('a'), o); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) }
-      const dot = [1006 / 1024, 1006 / 1024, .004, .004], thin = .0016 * d
+      const s = t.size * clamp(d / 24, .62, 1.25) * (tall ? 1.15 : 1), box = (x, y, w, h, c, o) => { gl.uniform3f(P.tag.u('pos'), x, y, t.z - (t.sea && tall ? 2.4 : 0)); gl.uniform2f(P.tag.u('size'), w, h); gl.uniform4f(P.tag.u('cell'), ...c); gl.uniform1f(P.tag.u('a'), o); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) }
+      const dot = [1006 / 1024, 2030 / 2048, .004, .002], thin = .0016 * d
       if (!t.sea) { box(t.x, t.y + .1, thin, t.up + 1.4 * s, dot, a * .8); box(t.x - thin * 2, t.y - thin * 2, thin * 5, thin * 5, dot, a) }
-      box(t.x + (t.sea ? .5 : .12), t.y + t.up, 5.4 * s, 1.79 * s, [i % 2 * .5, (i >> 1) * 170 / 1024, .5, 170 / 1024], a)
+      box(t.x + (t.sea ? .5 : .12), t.y + t.up, 5.4 * s, 1.79 * s, [i % 2 * .5, (i >> 1) * 170 / 2048, .5, 170 / 2048], a)
     })
+    finish()
+  }
+  // Smooth the edges and gather the glow
+  function finish() {
+    const { world, flat, a1, a2, b1, b2 } = rt
     gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(true)
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, world.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, flat.f); gl.blitFramebuffer(0, 0, world.w, world.h, 0, 0, flat.w, flat.h, gl.COLOR_BUFFER_BIT, gl.NEAREST)
     gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_STENCIL_ATTACHMENT]); gl.bindVertexArray(none)
@@ -353,7 +377,7 @@ export function createWorld(gl, { light = false } = {}) {
   }
   function grade(alpha, now) {
     gl.useProgram(P.look.g); put(0, rt.flat.t, P.look, 't'); put(1, rt.a1.t, P.look, 'g1'); put(2, rt.b1.t, P.look, 'g2'); gl.uniform2f(P.look.u('res'), W, H)
-    gl.uniform1f(P.look.u('speed'), speed); gl.uniform1f(P.look.u('time'), now % 60); gl.uniform1f(P.look.u('glow'), 1); gl.uniform1f(P.look.u('alpha'), alpha); gl.bindVertexArray(none); gl.drawArrays(gl.TRIANGLES, 0, 3)
+    gl.uniform1f(P.look.u('speed'), speed); gl.uniform1f(P.look.u('time'), now % 60); gl.uniform1f(P.look.u('glow'), glow); gl.uniform1f(P.look.u('alpha'), alpha); gl.bindVertexArray(none); gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
 
   // ---- The name
@@ -388,33 +412,41 @@ export function createWorld(gl, { light = false } = {}) {
     gl.bindBuffer(gl.ARRAY_BUFFER, cutBuffer); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.DYNAMIC_DRAW); return parts
   }
 
+  let story = null, storm = 0, glow = 1
+  // What you see at one moment of the flight, straight to the screen
+  function scene(g, now, door, alpha, n) { draw(camera(g, door, now, n), g, now, n); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); if (alpha < 1) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA) } else gl.disable(gl.BLEND); grade(alpha, now); gl.disable(gl.BLEND) }
   const api = {
+    // The film playing behind the rainy window, and which storm the flood map has reached
+    feed(film, cur) { story = film; storm = cur },
     get quality() { return quality }, set quality(q) { if (q !== quality) { quality = q; if (W) build() } },
-    size(w, h, ratio) { W = w; H = h; dpr = ratio; tall = h > w * 1.05; half = (tall ? 33 : 25) * RAD; build() },
+    size(w, h, ratio) { W = w; H = h; dpr = ratio; tall = h > w * 1.05; half = (tall ? 33 : 25) * RAD; roads = places.paths(tall); build() },
     point(x, y) { aim = [x, y] },
     tick(g, dt) { const e = 1 - Math.pow(.93, dt / 16.7); look = look.map((v, i) => v + (aim[i] - v) * e); const s = Math.abs(g - lastG) / Math.max(dt, 1) * 1000; lastG = g; speed += (clamp(s * 1.15 - .12, 0, 1.6) - speed) * (1 - Math.pow(.88, dt / 16.7)) },
     door: (placed, i, spot) => at(placed[i], spot[0] * placed[i].w, spot[1] * CAP),
     // Draw everything once while the page loads, so nothing has to be prepared mid-flight.
-    warm(set) { for (const [letter, p] of [[0, .2], [1, .2], [2, .2]]) api.name({ ...set, letter, p }); api.view(2.7, 0, set.doors[0]); gl.finish() },
-    // The world on its own. Into a texture when another project is about to wash over it.
-    view(g, now, door, keep) {
-      draw(camera(g, door, now), g, now)
-      gl.bindFramebuffer(gl.FRAMEBUFFER, keep ? rt.out.f : null); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); grade(1, now); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return rt.out.t
+    warm(set) { for (const [letter, p] of [[0, .2], [1, .2], [2, .2]]) api.name({ ...set, letter, p }); for (const g of [2.7, 4.8, 7, 9, 11, 13]) api.view(g, 0, set.doors[0]); gl.finish() },
+    // The flight at g. A jump to somewhere far away dissolves from one moving view to another.
+    view(g, now, door, far) {
+      if (far) { const t = smooth(.25, .75, far.t); if (t < 1) scene(far.from, now, door, 1, place(far.from)); if (t > 0) scene(far.to, now, door, t, place(far.to)); return }
+      const i = DOORS.findIndex(d => g > d[0] && g < d[1]); if (i < 0) return scene(g, now, door, 1, place(g))
+      scene(g, now, door, 1, i); scene(g, now, door, smooth(...DOORS[i], g), i + 1)
     },
-    // The name, cut out of a thick white wall, with a world or a film behind each letter.
-    name({ placed, wide, letter, p, now, doors, atlas, film, focus }) {
-      DEEP = mix(.42, WALL, smooth(.02, .4, p)); const own = letter < 2, first = doors[0], cam = camera(p, first, now), o = home, c = { ...cam, x: cam.x - o[0], y: cam.y - o[1], z: cam.z - o[2] }
+    // The name, cut out of a thick white wall, with a world behind the letter you fly into.
+    name({ placed, wide, letter, p, now, doors, atlas, g = letter * 2 + 1.15 }) {
+      DEEP = mix(.42, WALL, smooth(.02, .4, p)); const first = doors[0], cam = camera(p, first, now), o = home, c = { ...cam, x: cam.x - o[0], y: cam.y - o[1], z: cam.z - o[2] }
       if (letter) { // every other letter is entered the same way, sideways from where the S is
         const j = smooth(0, 1, clamp(p / .46)), s = doors[letter]; c.x += (s[0] - first[0]) * j; c.y += (s[1] - first[1]) * j; if (p > .62) { c.x = s[0]; c.y = s[1]; c.yaw = c.pitch = c.roll = 0; c.z = Math.min(c.z, -WALL - .5) }
       }
-      const inside = c.z < .13, gone = c.z < -DEEP - .15; let back = rt.flat.t
+      const inside = c.z < .13, gone = c.z < -DEEP - .15; 
       const tip = tall ? -17 * RAD * (1 - smooth(0, .5, p)) : 0
-      if (letter === 1) { // the A opens straight onto the sea
-        const r = camera(3.15, first, now), t = smooth(0, 1, p); draw({ ...r, x: r.x - (1 - t) * 11, y: r.y + (1 - t) * 1.2, roll: 0 }, 3.15, now)
-      } else if (letter === 0 || p < .5) draw({ ...cam, x: c.x + o[0], y: c.y + o[1], z: c.z + o[2], pitch: c.pitch + tip }, letter ? 0 : p, now)
+      const kusi = () => draw({ ...cam, x: c.x + o[0], y: c.y + o[1], z: c.z + o[2], pitch: c.pitch + tip }, letter ? 0 : p, now)
+      const theirs = () => { const n = place(g), r = camera(g, first, now, n), t = (1 - smooth(0, 1, p)) * BACK[letter], q = Math.cos(r.pitch); draw({ ...r, x: r.x - Math.sin(r.yaw) * q * t, y: r.y - Math.sin(r.pitch) * t, z: r.z + Math.cos(r.yaw) * q * t, roll: 0 }, g, now, n) }
+      // Kusi's world is only worth drawing while some of the S is on screen
+      const e = at(placed[0], placed[0].w, 0), S = !letter || !inside && e[0] - c.x > -c.z * Math.tan(half) * W / H * 1.06 && e[1] - c.y < c.z * Math.tan(half) * 1.06 + 9
+      if (S) kusi(); else theirs()
       const { wall } = rt, to = gone ? null : wall.f, l = lens(c, .1, 60)
       gl.bindFramebuffer(gl.FRAMEBUFFER, to); gl.viewport(0, 0, W, H); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST)
-      const full = alpha => { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (own) grade(alpha, now); else { gl.useProgram(P.film.g); put(0, film, P.film, 't'); gl.uniform2f(P.film.u('res'), W, H); gl.uniform1f(P.film.u('focus'), focus); gl.uniform1f(P.film.u('a'), alpha); gl.uniform1f(P.film.u('zoom'), 1 + .35 * (1 - smooth(.2, 1, p))); gl.bindVertexArray(none); gl.drawArrays(gl.TRIANGLES, 0, 3) } gl.disable(gl.BLEND) }
+      const full = alpha => { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); grade(alpha, now); gl.disable(gl.BLEND) }
       if (gone) { full(1); return }
       gl.clearColor(1, 1, 1, 1); gl.clearStencil(inside ? 1 << letter : 0); gl.stencilMask(255); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT); gl.enable(gl.STENCIL_TEST)
       const parts = carve(placed, wide); gl.useProgram(P.cut.g); gl.uniformMatrix4fv(P.cut.u('vp'), false, l.vp); gl.uniform1f(P.cut.u('deep'), DEEP); gl.uniform1f(P.cut.u('rough'), smooth(.12, .4, p)); gl.bindVertexArray(cutVao)
@@ -422,9 +454,10 @@ export function createWorld(gl, { light = false } = {}) {
       if (!inside) { gl.colorMask(false, false, false, false); gl.stencilFunc(gl.ALWAYS, 0, 255); gl.stencilOp(gl.INVERT, gl.INVERT, gl.INVERT); parts.forEach((q, i) => { gl.stencilMask(1 << i); gl.drawArrays(gl.TRIANGLES, q[0], q[1]) }); gl.colorMask(true, true, true, true) }
       gl.stencilMask(0); gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP)
       const only = i => gl.stencilFunc(gl.EQUAL, 1 << i, 1 << i)
+      if (!inside && S) { only(0); full(1); if (letter && p > .04) { theirs(); gl.bindFramebuffer(gl.FRAMEBUFFER, wall.f); gl.viewport(0, 0, W, H); gl.disable(gl.DEPTH_TEST); gl.enable(gl.STENCIL_TEST) } }
       placed.forEach((q, i) => {
         if (!seen(i)) return; only(i)
-        if (i === 0 && letter !== 1) { const keep = letter; if (!keep) full(1); else { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); grade(1, now); gl.disable(gl.BLEND) } return }
+        if (!i) { if (inside) full(1); return }
         const a = at(q, 0, 0), b = at(q, q.w, CAP), cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2; let hw = (b[0] - a[0]) / 2 * 1.42, hh = (b[1] - a[1]) / 2 * 1.42; if (hw / hh > 8 / 9) hh = hw * 9 / 8; else hw = hh * 8 / 9
         gl.useProgram(P.pane.g); gl.uniformMatrix4fv(P.pane.u('vp'), false, l.vp); gl.uniform4f(P.pane.u('box'), cx - hw, cy - hh, cx + hw, cy + hh); gl.uniform1f(P.pane.u('z'), -DEEP); gl.uniform4f(P.pane.u('cell'), (i % 4) / 4 + .001, (i >> 2) / 2 + .002, .248, .496); gl.uniform1f(P.pane.u('a'), 1); put(0, atlas, P.pane, 't'); gl.bindVertexArray(unit); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
         if (i === letter && p > .04) full(smooth(.04, .34, p))
