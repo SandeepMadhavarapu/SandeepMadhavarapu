@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['lab/**','command-center/**','projects.json','atlas/**','passport/**','os/**','index.html','reel.html','field/*.webp','show/**','reel-check.cjs','chess/index.html','chess/*.mjs','studio.cjs','home-check.cjs','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
+    paths: ['lab/**','command-center/**','projects.json','atlas/**','passport/**','os/**','index.html','home-polish.css','reel.html','field/*.webp','show/**','reel-check.cjs','chess/index.html','chess/*.mjs','studio.cjs','home-check.cjs','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
 permissions:
   contents: read
   pages: write
@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - run: |
           mkdir -p public/assets
-          cp index.html reel.html public/
+          cp index.html home-polish.css reel.html public/
           mkdir -p public/field && cp field/*.webp public/field/
           cp -r show chess public/
           cp -r lab public/

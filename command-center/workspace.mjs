@@ -7,12 +7,24 @@ const option=(label,value)=>{const o=el('option',label);o.value=value;return o};
 const views=['command','universe','recruiter','xray','history','benchmark'];
 function route(){
   const name=views.includes(location.hash.slice(1))?location.hash.slice(1):'command';
+  document.body.dataset.view=name;
   for(const v of views)$(v).hidden=v!==name;
   document.querySelectorAll('[data-view]').forEach(a=>{
     if(a.dataset.view===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
 }
 window.addEventListener('hashchange',route);route();
+window.addEventListener('popstate',route);
+document.addEventListener('click',event=>{
+  const a=event.target.closest('a[href^="#"]'), name=a?.getAttribute('href')?.slice(1);
+  if(!views.includes(name)||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  if(location.hash!=='#'+name)window.history.pushState(null,'','#'+name);
+  route();requestAnimationFrame(position);
+  if(matchMedia('(max-width: 760px)').matches){
+    $(name).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+  }
+});
 
 fixtures.forEach((f,i)=>$('fixture').append(option(f.name,i)));
 function clearRun(){
@@ -23,14 +35,18 @@ function clearRun(){
 }
 $('fixture').onchange=clearRun;
 $('reset').onclick=()=>{$('fixture').value='0';clearRun()};
-function execute(){
+function execute(animate=true){
   const i=Number($('fixture').value), start=performance.now(), result=runFixture(i);
+  const instrument=document.querySelector('.instrument');
+  instrument.classList.remove('is-running');
+  if(animate!==false)requestAnimationFrame(()=>instrument.classList.add('is-running'));
   $('trace').replaceChildren(...['Loaded synthetic fixture','Executed checkClaim()',result.checks.length+' checks evaluated',
     'Completed in '+(performance.now()-start).toFixed(2)+' ms'].map(s=>el('li',s)));
   $('verdict').textContent=result.verdict.toUpperCase();$('verdict').dataset.status=result.verdict;
   $('summary').textContent=result.summary;
-  $('checks').replaceChildren(...result.checks.map(c=>{
+  $('checks').replaceChildren(...result.checks.map((c,i)=>{
     const row=el('div',undefined,'check'), body=el('div',c.title);
+    row.style.setProperty('--i',String(i));
     const inspect=link('Inspect code →','#xray');
     inspect.className='inspect';
     inspect.onclick=()=>{
@@ -40,6 +56,9 @@ function execute(){
     body.append(el('small',c.detail),inspect);row.append(el('b',c.status,c.status),body);return row;
   }));
 }
+document.querySelector('.pipeline-flow').addEventListener('animationend',()=>{
+  document.querySelector('.instrument').classList.remove('is-running');
+});
 $('run').onclick=execute;clearRun();
 
 const checks=[
@@ -165,4 +184,5 @@ async function load(){
   for(const name of Object.keys(tracks)){const b=el('button',name);b.onclick=()=>role(name);$('roles').append(b)}
   role('Software engineering');
 }
+execute(false);
 load().catch(()=>fail('Some workspace evidence could not be loaded. Refresh to retry.'));

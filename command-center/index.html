@@ -10,23 +10,48 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to workspace</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="m4 7 5 5-5 5m8 0h8"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="3.5" ry="8"/><path d="M4 12h16"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2-5.3L3 10m0-6v6h6m3-3v5l3 2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5m5 5V5m5 11V8"/></symbol>
+  </svg>
   <header class="top">
-    <a class="brand" href="../"><span class="mark">SM</span><span>Sandeep Madhavarapu<small>Engineering workspace</small></span></a>
-    <a class="home" href="../">Portfolio home ↗</a>
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M21 7H11a4 4 0 0 0 0 8h8a4 4 0 0 1 0 8H8M15 25l5-18 5 18"/></svg></span><span>Sandeep Madhavarapu<small>Software engineering &amp; applied ML</small></span></a>
+    <a class="home" href="../" aria-label="Portfolio home"><span aria-hidden="true">↖</span> <span class="home-text">Portfolio home</span></a>
   </header>
   <main id="main">
     <section class="intro">
-      <p class="eyebrow"><span class="dot"></span> Engineering workspace</p>
-      <h1>Explore the work.</h1>
-      <p>Run a real validation engine, inspect its source and trace the decisions behind the projects.</p>
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="dot"></span> Portfolio / Engineering workspace</p>
+        <h1>Engineering workspace</h1>
+        <p>Explore the decisions, code and evidence behind the work.</p>
+      </div>
+      <figure class="instrument" aria-label="Diagram of the claim validation pipeline">
+        <svg viewBox="0 0 290 116" role="img" aria-labelledby="pipeline-title">
+          <title id="pipeline-title">Synthetic claim passes through validation to a verdict</title>
+          <g class="grid-lines"><path d="M0 24H290M0 52H290M0 80H290M0 108H290M28 0V116M68 0V116M108 0V116M148 0V116M188 0V116M228 0V116M268 0V116"/></g>
+          <path class="pipeline-line" d="M42 52H107M183 52H248"/>
+          <path class="pipeline-flow" d="M42 52H107M183 52H248"/>
+          <g class="diagram-node"><rect x="14" y="36" width="32" height="32" rx="4"/><path d="M23 43h10l5 5v13H23zM33 43v6h5M26 53h9m-9 4h7"/></g>
+          <g class="diagram-core"><rect x="106" y="29" width="78" height="46" rx="5"/><path d="m119 52 5 5 9-11M141 45h30m-30 7h24m-24 7h28"/></g>
+          <g class="diagram-node"><rect x="244" y="36" width="32" height="32" rx="4"/><path d="m252 52 5 5 11-12"/></g>
+          <g class="diagram-labels"><text x="30" y="91">INPUT</text><text x="145" y="91">VALIDATE</text><text x="260" y="91">VERDICT</text></g>
+        </svg>
+        <figcaption><span class="signal"></span> ClaimGuard validation pipeline</figcaption>
+      </figure>
     </section>
     <nav class="tabs" aria-label="Workspace views">
-      <a href="#command" data-view="command">Command center</a>
-      <a href="#universe" data-view="universe">Project universe</a>
-      <a href="#recruiter" data-view="recruiter">Recruiter track</a>
-      <a href="#xray" data-view="xray">Code X-Ray</a>
-      <a href="#history" data-view="history">Time machine</a>
-      <a href="#benchmark" data-view="benchmark">Benchmark arena</a>
+      <p class="nav-label">Workspace views</p>
+      <a href="#command" data-view="command"><svg><use href="#i-command"/></svg><span>Command center</span></a>
+      <a href="#universe" data-view="universe"><svg><use href="#i-map"/></svg><span>Project universe</span></a>
+      <a href="#recruiter" data-view="recruiter"><svg><use href="#i-person"/></svg><span>Recruiter track</span></a>
+      <a href="#xray" data-view="xray"><svg><use href="#i-code"/></svg><span>Code X-Ray</span></a>
+      <a href="#history" data-view="history"><svg><use href="#i-time"/></svg><span>Time machine</span></a>
+      <a href="#benchmark" data-view="benchmark"><svg><use href="#i-chart"/></svg><span>Benchmark arena</span></a>
+      <a class="rail-home" href="../">Portfolio home ↗</a>
     </nav>
     <p id="load-error" role="alert" hidden></p>
     <section id="command" class="view">
