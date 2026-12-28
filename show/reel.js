@@ -2,6 +2,7 @@
 // Each letter of the name is a window onto a project. Scrolling flies through the first letter,
 // and every project hands over to the next with something taken from the project itself.
 import { GLYPHS } from './glyphs.js'
+import { createWorld } from './world.js'
 
 const FILMS = [
   { id: 'kusi', focus: .34 },
@@ -35,10 +36,10 @@ void main(){ vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(v*2
 
 const FRAG = COMMON + `
 uniform sampler2D A,B,mask,atlas;
-uniform float fa,fb,fly; uniform vec2 grid; uniform vec4 box[7]; uniform int letter;
+uniform float fa,fb,fly,la,lb; uniform vec2 grid; uniform vec4 box[7]; uniform int letter;
 out vec4 o;
-vec3 a(vec2 uv){ return texture(A,cover(clamp(uv,.001,.999),fa)).rgb; }
-vec3 b(vec2 uv){ return texture(B,cover(clamp(uv,.001,.999),fb)).rgb; }
+vec3 a(vec2 uv){ if(la>.5) return texture(A,clamp(uv,.001,.999)).rgb; return texture(A,cover(clamp(uv,.001,.999),fa)).rgb; }
+vec3 b(vec2 uv){ if(lb>.5) return texture(B,clamp(uv,.001,.999)).rgb; return texture(B,cover(clamp(uv,.001,.999),fb)).rgb; }
 
 vec3 windows(vec2 uv){                       // the name, with a film in each letter
   vec2 px=uv*res; float cov=texture(mask,uv).a; vec3 c=vec3(1);
@@ -157,7 +158,7 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
     return { g, u: n => { if (!names.has(n)) names.set(n, gl.getUniformLocation(g, n)); return names.get(n) } }
   }
   const main = program(VERT, FRAG), grain = program(GRAIN_V, GRAIN_F)
-  gl.bindVertexArray(gl.createVertexArray())
+  const empty = gl.createVertexArray(); gl.bindVertexArray(empty)
 
   const texture = () => {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t)
@@ -228,9 +229,13 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
     }
   }
 
+  // Kusi and Vela are one live world. If a device can't draw it, their films play as before.
+  let world = null
+  const card = gl.getExtension('WEBGL_debug_renderer_info'), soft = card && /swiftshader|llvmpipe|basic render/i.test(gl.getParameter(card.UNMASKED_RENDERER_WEBGL))
+  try { if (!still && !soft) world = createWorld(gl, { light: Math.min(innerWidth, innerHeight) < 700 }) } catch (e) { console.info('Playing the films instead.', e.message) }
   const sources = FILMS.map(f => f.live ? new Floods() : new Source(f.id))
-  const letters = new Source('letters')
-  await Promise.all([letters.poster(), ...sources.map(s => s.poster())])
+  const letters = new Source(world && innerWidth >= 900 && !navigator.connection?.saveData ? 'letters-hd' : 'letters')
+  await Promise.all([letters.poster(), ...sources.map((s, i) => world && i < 2 ? 0 : s.poster())])
 
   // The letters. Outlines at three widths of one variable font, blended here, so a letter can grow wider.
   const mask = document.createElement('canvas'), m = mask.getContext('2d'), maskTex = texture()
@@ -262,7 +267,7 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
   const DOOR = { S: [.5, .5], A: [.5, .86], N: [.5, .5], D: [.17, .5], E: [.19, .5], P: [.2, .4] }
   const door = (g, i) => [DOOR[WORD[i]][0] * g.w, DOOR[WORD[i]][1] * CAP]
   const boxes = new Float32Array(28)
-  let placed = []
+  let placed = [], before = 0, warm = false
   function drawMask(letter, fly) {
     if (mask.width !== W || mask.height !== H) { mask.width = W; mask.height = H }
     m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, W, H)
@@ -291,26 +296,37 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
       const d = aim[i] - wide[i]; wide[i] += d * (still ? 1 : .11); if (Math.abs(d) > .002) moving = true
     }
     letters.play(name && s.p < .7)
-    sources.forEach((q, i) => q.play(name ? i === s.letter && s.p > .02 : i === s.a || (s.mode !== 9 && i === s.b)))
+    sources.forEach((q, i) => q.play(world && i < 2 ? false : name ? i === s.letter && s.p > .02 : i === s.a || (s.mode !== 9 && i === s.b)))
     if (s.hold) wide.splice(0, 7, ...s.hold)
-    if (name) { letters.update(); drawMask(s.letter, s.p) }
+    if (name) letters.update()
     sources[s.a].update(now); if (s.b !== s.a) sources[s.b]?.update(now)
+    let live = null
+    if (world) {
+      placed = layout(); world.tick(s.g ?? 0, Math.min(60, (now - before) * 1000)); before = now
+      const doors = placed.map((q, i) => world.door(placed, i, DOOR[WORD[i]]))
+      if (name) { world.name({ placed, wide, letter: s.letter, p: s.letter ? s.p : s.g ?? s.p, now, doors, atlas: letters.tex, film: sources[s.letter].tex, focus: FILMS[s.letter].focus }); return moving }
+      if (s.a < 2 || s.b < 2) { live = world.view(s.g, now, doors[0], s.a > 1 || s.b > 1); if (s.a < 2 && s.b < 2) return moving }
+      gl.bindVertexArray(empty)
+    } else if (name) drawMask(s.letter, s.p)
     gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.useProgram(main.g)
-    bind(0, sources[s.a].tex, main, 'A'); bind(1, sources[s.b].tex, main, 'B'); bind(2, maskTex, main, 'mask'); bind(3, letters.tex, main, 'atlas')
+    const pick = i => live && i < 2 ? live : sources[i].tex; bind(0, pick(s.a), main, 'A'); bind(1, pick(s.b), main, 'B'); gl.uniform1f(main.u('la'), live && s.a < 2 ? 1 : 0); gl.uniform1f(main.u('lb'), live && s.b < 2 ? 1 : 0); bind(2, maskTex, main, 'mask'); bind(3, letters.tex, main, 'atlas')
     const cell = Math.max(4 * dpr, Math.sqrt(W * H / 62000)), gx = Math.round(W / cell), gy = Math.round(H / cell)
     const shared = q => { gl.uniform2f(q.u('res'), W, H); gl.uniform1f(q.u('p'), s.p); gl.uniform1f(q.u('time'), now % 1000); gl.uniform1i(q.u('mode'), s.mode); gl.uniform2f(q.u('grid'), gx, gy); gl.uniform1f(q.u('fa'), FILMS[s.a].focus) }
     shared(main); gl.uniform1f(main.u('fb'), FILMS[s.b].focus); gl.uniform1f(main.u('fly'), s.p)
     gl.uniform1i(main.u('letter'), s.letter ?? 0); gl.uniform4fv(main.u('box[0]'), boxes)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
     if (s.mode === 1) {
-      gl.useProgram(grain.g); shared(grain); bind(0, sources[s.a].tex, grain, 'A')
+      gl.useProgram(grain.g); shared(grain); bind(0, pick(s.a), grain, 'A')
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.drawArrays(gl.POINTS, 0, gx * gy)
     }
     return moving
   }
   return {
     render,
-    resize(w, h, ratio) { dpr = ratio; W = canvas.width = Math.round(w * ratio); H = canvas.height = Math.round(h * ratio); sources[4].frame(H > W * 1.05) },
+    resize(w, h, ratio) { dpr = ratio; W = canvas.width = Math.round(w * ratio); H = canvas.height = Math.round(h * ratio); sources[4].frame(H > W * 1.05); if (world) { world.size(W, H, ratio); if (!warm) { warm = true; placed = layout(); world.warm({ placed, wide, now: 0, doors: placed.map((q, i) => world.door(placed, i, DOOR[WORD[i]])), atlas: letters.tex, film: sources[2].tex, focus: .5 }) } } },
+    get world() { return world },
+    films() { world = null; sources.slice(0, 2).forEach(s => s.poster()) },
+    point(x, y) { world?.point(x, y) },
     hover(i) { hover = i },
     floor(y) { floor = y }, // the words under the name start here
     spread(list) { list.forEach((v, i) => { wide[i] = v }) },
