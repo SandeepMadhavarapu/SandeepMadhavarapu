@@ -5,7 +5,7 @@ Seeking Summer 2027 software engineering and applied ML internships.
 
 I build software that helps people make decisions with incomplete information. My work ranges from mapping NYC floods to reviewing documents on a phone.
 
-[**Résumé**](RESUME.md)　 [Engineering passport](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/passport/)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
+[**Résumé**](show/Sandeep-Madhavarapu-Resume.pdf)　 [Engineering passport](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/passport/)　 [Portfolio](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
 
 **Hollow Twin · Four merged contributions**  
 [Backend API](https://github.com/anudeep-bonagiri/hollow-twin/pull/1) · [Clock and sensor validation](https://github.com/anudeep-bonagiri/hollow-twin/pull/6) · [ESP32 firmware](https://github.com/anudeep-bonagiri/hollow-twin/pull/8) · [Watch polling fix](https://github.com/anudeep-bonagiri/hollow-twin/pull/9)
@@ -20,7 +20,7 @@ Before the first check-in, the watch polled every 2.5 seconds and got a 404. I u
   <source media="(prefers-color-scheme: dark)" srcset="field/name-dark.webp">
   <img width="100%" alt="The name SANDEEP, with a film of a different project playing inside each letter" src="field/name.webp"></picture></a>
 
-[**Fly through the name**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html). Every letter is a window onto a project, including two new ones:
+[**Fly through the name**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html). Every letter is a window onto a project. Hiring? [Paste your job post](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html#match) and it shows the code that fits.
 
 <table>
 <tr>
@@ -125,6 +125,12 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 <td></td>
 </tr>
 </table>
+
+## Play me at chess
+
+[<img width="300" src="chess/board.svg" alt="The current position in the live chess game">](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/)
+
+This game is live. Visitors share White and I play Black myself. [**Make a move**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/)
 
 ## Engineering notes
 

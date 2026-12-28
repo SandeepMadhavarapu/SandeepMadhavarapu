@@ -35,7 +35,7 @@ void main(){ vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(v*2
 
 const FRAG = COMMON + `
 uniform sampler2D A,B,mask,atlas;
-uniform float fa,fb,fly; uniform vec2 grid; uniform vec4 box[7]; uniform int letter;
+uniform float fa,fb,fly; uniform vec2 grid; uniform vec4 box[7]; uniform float lit[7]; uniform int letter;
 out vec4 o;
 vec3 a(vec2 uv){ return texture(A,cover(clamp(uv,.001,.999),fa)).rgb; }
 vec3 b(vec2 uv){ return texture(B,cover(clamp(uv,.001,.999),fb)).rgb; }
@@ -49,6 +49,7 @@ vec3 windows(vec2 uv){                       // the name, with a film in each le
     vec2 cell=vec2(float(i%4),float(i/4)); l=clamp(l,.004,.996);
     vec3 f=texture(atlas,(cell+l)/vec2(4,2)).rgb;
     if(i==letter) f=mix(f,a(uv),smoothstep(.18,.62,fly));
+    f=mix(mix(vec3(.9),vec3(dot(f,vec3(.3,.59,.11))),.13),f,lit[i]);
     c=mix(vec3(1),f,cov); }
   return c; }
 
@@ -237,6 +238,7 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
   const wide = new Array(7).fill(.45), aim = new Array(7).fill(.45)
   const CAP = 1350
   let W = 1, H = 1, dpr = 1, hover = -1, floor = 1e5
+  const glow = new Float32Array(7).fill(1), want = new Float32Array(7).fill(1)
   function glyph(ch, w) {
     const { o, w: masters } = GLYPHS[ch], i = w < 1 ? 0 : 1, f = clamp(w - i), a = masters[i], b = masters[i + 1]
     const v = k => a[k] + (b[k] - a[k]) * f, path = new Path2D(); let k = 1
@@ -287,7 +289,9 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
     const name = s.mode === 0
     let moving = false
     for (let i = 0; i < 7; i++) {
-      aim[i] = hover < 0 ? .45 + Math.sin(now * .55 + i * .9) * .13 : i === hover ? 1.55 : .16
+      const base = want.every(v => v) ? .45 : want[i] ? .8 : .06
+      aim[i] = hover < 0 ? base + Math.sin(now * .55 + i * .9) * (want[i] ? .13 : .03) : i === hover ? 1.55 : .16
+      glow[i] += (Math.max(want[i], i === hover ? 1 : 0) - glow[i]) * .09
       const d = aim[i] - wide[i]; wide[i] += d * (still ? 1 : .11); if (Math.abs(d) > .002) moving = true
     }
     letters.play(name && s.p < .7)
@@ -300,7 +304,7 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
     const cell = Math.max(4 * dpr, Math.sqrt(W * H / 62000)), gx = Math.round(W / cell), gy = Math.round(H / cell)
     const shared = q => { gl.uniform2f(q.u('res'), W, H); gl.uniform1f(q.u('p'), s.p); gl.uniform1f(q.u('time'), now % 1000); gl.uniform1i(q.u('mode'), s.mode); gl.uniform2f(q.u('grid'), gx, gy); gl.uniform1f(q.u('fa'), FILMS[s.a].focus) }
     shared(main); gl.uniform1f(main.u('fb'), FILMS[s.b].focus); gl.uniform1f(main.u('fly'), s.p)
-    gl.uniform1i(main.u('letter'), s.letter ?? 0); gl.uniform4fv(main.u('box[0]'), boxes)
+    gl.uniform1i(main.u('letter'), s.letter ?? 0); gl.uniform4fv(main.u('box[0]'), boxes); gl.uniform1fv(main.u('lit[0]'), glow)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
     if (s.mode === 1) {
       gl.useProgram(grain.g); shared(grain); bind(0, sources[s.a].tex, grain, 'A')
@@ -312,6 +316,7 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
     render,
     resize(w, h, ratio) { dpr = ratio; W = canvas.width = Math.round(w * ratio); H = canvas.height = Math.round(h * ratio); sources[4].frame(H > W * 1.05) },
     hover(i) { hover = i },
+    light(list) { for (let i = 0; i < 7; i++) want[i] = !list || list.includes(i) ? 1 : 0 },
     floor(y) { floor = y }, // the words under the name start here
     spread(list) { list.forEach((v, i) => { wide[i] = v }) },
     letterAt(x, y) { x *= dpr; y *= dpr; return placed.findIndex(q => x >= q.x && x <= q.x + q.w * q.sx && y <= q.y && y >= q.y - CAP * q.sy) },

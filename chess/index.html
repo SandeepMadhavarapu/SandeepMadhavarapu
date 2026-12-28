@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play Sandeep at chess</title><meta name="description" content="A live chess game against Sandeep Madhavarapu. Visitors play White, one move each. He plays Black himself.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ground:#141715;--ink:#f7f4ec;--soft:#c1c3ba;--mark:#f0b17c;--light:#e6dfcf;--dark:#6f8f85}
+*{box-sizing:border-box;margin:0}body{background:var(--ground);color:var(--ink);font:400 17px/1.5 "Instrument Sans",Arial,sans-serif;min-height:100vh}
+a{color:inherit;text-underline-offset:.22em}:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+nav{display:flex;gap:4px 26px;padding:10px max(16px,3vw);align-items:center}nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500}nav a:first-child{margin-right:auto;font-weight:700}nav a:hover{text-decoration:underline}
+main{display:grid;grid-template-columns:minmax(0,min(78vh,760px)) minmax(280px,1fr);gap:clamp(24px,4vw,64px);padding:8px max(16px,3vw) 48px;align-items:center;max-width:1320px;margin:auto}
+#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;width:100%}
+#board button{position:relative;border:0;padding:0;background:var(--light);cursor:default;min-width:0;aspect-ratio:1}#board button.d{background:var(--dark)}#board button.last{background:var(--mark)}
+#board button.can{cursor:pointer}#board button.on{box-shadow:inset 0 0 0 5px var(--mark)}#board button:focus-visible{outline:4px solid #fff;outline-offset:-4px;z-index:1}
+#board svg{display:block;width:92%;margin:4%;transition:transform .18s}#board .can:hover svg{transform:translateY(-4%)}
+#board .to:after{content:"";position:absolute;inset:34%;border-radius:50%;background:#863912;box-shadow:0 0 0 2px #141715}#board .to.hit:after{inset:5%;background:none;box-shadow:inset 0 0 0 5px #863912}
+h1{font:500 clamp(40px,5vw,78px)/1.02 "Space Grotesk",Arial,sans-serif;letter-spacing:-.067em}main p{margin-top:14px;max-width:42ch}#say{font-size:20px;font-weight:600;min-height:3em}
+.go{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:#98cbbb;color:#141715;border-radius:8px;font-weight:600;text-decoration:none;margin-top:8px}.go[aria-disabled]{display:none}
+#promo{display:flex;gap:8px;margin-top:12px}#promo[hidden]{display:none}#promo button{min-height:48px;padding:0 14px;border:2px solid var(--soft);background:none;color:inherit;font:600 16px "Instrument Sans",Arial,sans-serif;cursor:pointer}#promo button[aria-pressed=true]{background:#fff;color:#141715}
+#log{color:var(--soft);font-variant-numeric:tabular-nums;margin-top:20px;max-height:8.5em;overflow:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);gap:18px}h1{font-size:clamp(34px,10vw,56px)}#side{display:contents}h1{order:-1}#say{min-height:0;margin-top:0}main p{margin-top:0}#log{margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav><a href="../">Sandeep Madhavarapu</a><a href="../reel.html">Reel</a><a href="https://github.com/SandeepMadhavarapu">GitHub</a></nav>
+<main><div id="board" role="group" aria-label="Chess board"></div>
+<div id="side"><h1>Play me at chess</h1><p id="say" role="status">Loading the board.</p>
+<div id="act"><div id="promo" hidden role="group" aria-label="Promote to"></div><a class="go" id="go" aria-disabled="true">Play</a></div>
+<p>Visitors share White, one move each. I play Black myself, so give me a day. You need a GitHub account: the button opens GitHub with your move filled in, and you press Create.</p>
+<p id="log"></p></div></main>
+<script type="module">
+import { Chess } from './rules.mjs'
+import { draw, NAMES } from './pieces.mjs'
+const $ = s => document.querySelector(s), REPO = 'SandeepMadhavarapu/SandeepMadhavarapu', mine = location.hash === '#sandeep'
+let state = { game: 1, moves: [], past: [] }, c = new Chess(), from = null, to = null, promo = 'q'
+async function load() {
+  // GitHub's API has the newest board. The copy beside this page is only as new as the last site build.
+  for (const [u, h] of [[`https://api.github.com/repos/${REPO}/contents/chess/state.json?ref=main`, { Accept: 'application/vnd.github.raw+json' }], ['state.json', {}]])
+    try { const r = await fetch(u, { headers: h, cache: 'no-store' }); if (r.ok) { const s = await r.json(); if (Array.isArray(s.moves)) { state = s; break } } } catch {}
+  c = new Chess(); for (const m of state.moves) c.move({ from: m.from, to: m.to, promotion: m.promotion }); from = to = null; paint(); tell()
+}
+const free = () => c.turn() === (mine ? 'b' : 'w')
+function tell(t) {
+  const l = state.moves.at(-1), d = state.past.at(-1)
+  $('#say').textContent = t || (free() ? (l ? `${l.by} played ${l.san}. ` : d ? `Last game: ${d.result}. ` : '') + (c.inCheck() ? 'You are in check. ' : '') + (mine ? 'Your move, Sandeep.' : 'Your move. Tap a white piece.') : mine ? 'Waiting for a visitor to move.' : `${l.by} played ${l.san}. I’m thinking about my reply.`)
+  let s = ''; state.moves.forEach((m, i) => { s += (i % 2 ? ' ' : `${i ? '   ' : ''}${i / 2 + 1}. `) + m.san }); $('#log').textContent = s
+}
+function paint(keep) {
+  const can = free() && !to ? new Set(c.moves({ verbose: true }).map(m => m.from)) : new Set(free() ? c.moves({ verbose: true }).map(m => m.from) : [])
+  const goes = from ? c.moves({ square: from, verbose: true }) : [], last = state.moves.at(-1), b = $('#board'); b.replaceChildren()
+  const show = new Chess(c.fen()); if (to) show.move({ from, to, promotion: promo })
+  for (let r = 8; r; r--) for (const f of 'abcdefgh') {
+    const at = f + r, p = show.get(at), q = document.createElement('button'), hit = !to && goes.some(m => m.to === at)
+    q.type = 'button'; q.dataset.at = at; q.className = [((f.charCodeAt(0) + r) % 2 ? '' : 'd'), (to ? at === from || at === to : last && (last.from === at || last.to === at)) ? 'last' : '', can.has(at) ? 'can' : '', from === at ? 'on' : '', hit ? 'to can' + (p ? ' hit' : '') : ''].join(' ')
+    q.setAttribute('aria-label', `${at}, ${p ? (p.color === 'w' ? 'white ' : 'black ') + NAMES[p.type] : 'empty'}${hit ? ', can move here' : ''}`)
+    if (p) q.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${draw(p.type, p.color)}</svg>`
+    q.onclick = () => tap(at); b.append(q)
+  }
+  if (keep) b.querySelector(`[data-at=${keep}]`)?.focus({ preventScroll: true })
+}
+function tap(at) {
+  if (!free()) return tell()
+  if (to) { from = to = null }
+  const legal = from && c.moves({ square: from, verbose: true }).find(m => m.to === at)
+  if (legal) to = at
+  else { const p = c.get(at); from = p && p.color === c.turn() && from !== at ? at : null }
+  if (!legal && from && !c.moves({ square: from }).length) { tell(`That ${NAMES[c.get(from).type]} has nowhere to go.`); from = null; paint(at); return offer() }
+  paint(at); offer()
+}
+function offer() {
+  const g = $('#go'), up = to && c.get(from).type === 'p' && /[18]/.test(to[1]); $('#promo').hidden = !up
+  if (!to) { g.setAttribute('aria-disabled', 'true'); g.removeAttribute('href'); return tell(from ? 'Now tap where it should go.' : '') }
+  const san = new Chess(c.fen()).move({ from, to, promotion: promo }).san
+  const title = `chess: ${from}${to}${up ? promo : ''} (game ${state.game}, move ${state.moves.length + 1})`
+  g.href = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent('Press Create to play this move. Please leave the title as it is.')}`
+  g.removeAttribute('aria-disabled'); g.textContent = `Play ${san}`; tell(`${san} looks good to go. Press the button to play it for real.`)
+}
+for (const [k, n] of [['q', 'Queen'], ['r', 'Rook'], ['b', 'Bishop'], ['n', 'Knight']]) { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', k === promo); b.onclick = () => { promo = k; for (const x of $('#promo').children) x.setAttribute('aria-pressed', x === b); paint(); offer() }; $('#promo').append(b) }
+$('#board').onkeydown = e => { const d = { ArrowUp: -8, ArrowDown: 8, ArrowLeft: -1, ArrowRight: 1 }[e.key], a = [...$('#board').children], i = a.indexOf(document.activeElement); if (d && i >= 0 && a[i + d]) { e.preventDefault(); a[i + d].focus() } }
+paint(); load(); document.addEventListener('visibilitychange', () => { if (!document.hidden && !to) load() })
+</script></body></html>

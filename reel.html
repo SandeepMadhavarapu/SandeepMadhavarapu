@@ -28,6 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dark .top{color:var(--on)}.past .top{background:var(--paper);color:var(--ink)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:transform .15s}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.plain{border:0;background:none;padding:0;min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:.22em}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
 .film .btn{background:#fff;color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
@@ -44,6 +45,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .film .say{font-size:clamp(20px,1.9vw,28px);line-height:1.25;font-weight:600;margin:14px 0 8px;max-width:30ch;text-wrap:balance}
 .film .what{max-width:54ch;margin-bottom:6px}
 .film .proof{max-width:54ch;font-weight:600;margin-bottom:18px}
+
+[hidden]{display:none!important}
+.why{max-width:60ch;margin:4px 0 16px}.why li{margin:7px 0;line-height:1.4}.why b{margin-right:4px}.why a{white-space:nowrap;font-weight:600}.fits .what,.fits .proof{display:none}
+#fit{margin-bottom:clamp(72px,13vh,150px)}#rows{margin:clamp(24px,4vh,44px) 0 28px;border-bottom:1px solid var(--line)}#rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 5vw;padding:16px 0;border-top:1px solid var(--line)}#rows b{font:900 clamp(21px,2vw,30px)/1.1 var(--display);font-stretch:75%}#rows p+p{margin-top:4px}#rows a{white-space:nowrap;font-weight:600}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 5vw;margin-bottom:30px}.pair h3{font-size:20px;margin-bottom:6px}
+#url{flex:1 1 280px;min-height:48px;padding:0 14px;border:1px solid var(--soft);font:16px/1 inherit;font-family:inherit;color:var(--ink);background:#fff}
+#ask{background:#fff;color:var(--ink);width:min(94vw,680px);overflow:auto}#ask form{padding:clamp(20px,4vw,38px);display:grid;gap:8px}#ask h2{font:900 clamp(30px,5vw,46px)/.95 var(--display);font-stretch:84%}#ask label{font-weight:600;margin-top:10px}#ask input,#ask textarea{width:100%;font:16px/1.45 Schibsted,Arial,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:12px 14px;border-radius:0}#ask textarea{height:min(34dvh,260px);resize:vertical}#ask .row{margin-top:10px}#ask .btn{background:var(--ink);color:#fff}#ask .plain{min-width:0}#note{min-height:1.5em;font-weight:600}
 
 /* Live layout: one fixed stage, the page scrolls the story */
 .live #reel{position:relative}
@@ -79,11 +87,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .end p{max-width:48ch;margin-bottom:20px}
 footer{margin-top:clamp(56px,9vh,110px);padding-top:18px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
 
-dialog{border:0;padding:0;background:#000;color:#fff;width:min(96vw,1280px);max-height:96dvh;overflow:hidden}
+#ask{border:0;padding:0;max-height:96dvh}
+#film{border:0;padding:0;background:#000;color:#fff;width:min(96vw,1280px);max-height:96dvh;overflow:hidden}
 dialog::backdrop{background:#0a090ce8}
-dialog video{display:block;width:100%;max-height:calc(96dvh - 56px);background:#000}
-dialog div{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 4px 18px;min-height:56px}
-dialog button{border:0;background:none;min-width:64px;min-height:48px;font-weight:600}
+#film video{display:block;width:100%;max-height:calc(96dvh - 56px);background:#000}
+#film div{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 4px 18px;min-height:56px}
+#film button{border:0;background:none;min-width:64px;min-height:48px;font-weight:600}
 
 @media(min-width:761px){.film h2{font-size:clamp(60px,8.2vw,132px)}}
 @media(max-width:760px){
@@ -103,7 +112,7 @@ dialog button{border:0;background:none;min-width:64px;min-height:48px;font-weigh
 </head>
 <body>
 <a class="skip" href="#rest">Skip the reel</a>
-<header class="top"><a class="me" href="#top">Sandeep Madhavarapu</a><a href="./">Portfolio</a><a href="https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/blob/main/RESUME.md">Résumé</a><a class="wide" href="https://github.com/SandeepMadhavarapu">GitHub</a><a class="wide" href="https://www.linkedin.com/in/sandeep-madhavarapu/">LinkedIn</a></header>
+<header class="top"><a class="me" href="#top">Sandeep Madhavarapu</a><a href="./">Portfolio</a><a href="show/Sandeep-Madhavarapu-Resume.pdf">Résumé</a><a class="wide" href="https://github.com/SandeepMadhavarapu">GitHub</a><a class="wide" href="https://www.linkedin.com/in/sandeep-madhavarapu/">LinkedIn</a></header>
 <main>
 <div id="reel"><div id="stage">
  <canvas aria-hidden="true"></canvas>
@@ -111,7 +120,7 @@ dialog button{border:0;background:none;min-width:64px;min-height:48px;font-weigh
   <img src="show/name.webp" width="1160" height="364" alt="SANDEEP, with a different project showing through each letter">
   <h1><span>Seven letters.</span> <span>Seven things I built.</span></h1>
   <div><p>I’m Sandeep, a computer science student at George Mason University, from Nairobi. I’m looking for a Summer 2027 software or machine learning internship.</p>
-  <div class="row"><a class="btn" id="fly" href="#kusi">Fly in</a><a href="https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/blob/main/RESUME.md">Read the résumé</a></div></div>
+  <div class="row"><a class="btn" id="fly" href="#kusi">Fly in</a><button class="btn line" data-ask>Paste a job post</button><a id="cv" href="show/Sandeep-Madhavarapu-Resume.pdf">Résumé (PDF)</a><a id="see" href="#fit" hidden>See the proof</a><button class="plain" id="again" hidden>Start over</button></div></div>
  </section>
  <span class="tag" aria-hidden="true"></span>
 
@@ -161,6 +170,9 @@ dialog button{border:0;background:none;min-width:64px;min-height:48px;font-weigh
 </div></div>
 
 <section id="rest">
+ <div id="fit" hidden><h2>Your list, with proof.</h2><ul id="rows"></ul>
+  <div class="pair"><div id="learning"><h3>Learning now</h3><p></p></div><div id="gaps"><h3>Not shown yet</h3><p></p></div></div>
+  <div class="row"><button class="btn" id="share">Copy a link to this version</button><input id="url" readonly hidden aria-label="Link to this version"></div></div>
  <h2>Ten more, when you have a minute.</h2>
  <ul id="list">
   <li><a data-v="path" href="./#path"><b>PathWise</b><span>Eleven rule engines that ask for missing evidence before they decide.</span></a></li>
@@ -175,11 +187,17 @@ dialog button{border:0;background:none;min-width:64px;min-height:48px;font-weigh
   <li><a data-v="meridian" href="./#meridian"><b>Meridian</b><span>One house, explored by scrolling.</span></a></li>
  </ul>
  <div class="end"><h2>Let’s build the eighth.</h2>
-  <div><p>I work in TypeScript, React, Python, C and SQL, and I graduate in May 2029. I’m free for Summer 2027.</p>
-  <div class="row"><a class="btn" href="https://www.linkedin.com/in/sandeep-madhavarapu/">Message me on LinkedIn</a><a href="https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/blob/main/RESUME.md">Résumé</a><a href="https://github.com/SandeepMadhavarapu">GitHub</a></div></div></div>
+  <div><p>I work in TypeScript, React, Python and SQL, I’m learning C, and I graduate in 2029. I’m free for Summer 2027.</p>
+  <div class="row"><a class="btn" href="https://www.linkedin.com/in/sandeep-madhavarapu/">Message me on LinkedIn</a><a href="show/Sandeep-Madhavarapu-Resume.pdf">Résumé</a><a href="https://github.com/SandeepMadhavarapu">GitHub</a><a href="chess/">Play me at chess</a></div></div></div>
  <footer><span>The films use sample data. Some were made with AI tools.</span><a href="https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/blob/main/show/reel.js">This page is plain WebGL2 with no libraries. Read the shaders.</a></footer>
 </section>
 </main>
-<dialog aria-labelledby="ft"><div><span id="ft"></span><button>Close</button></div><video controls playsinline preload="none"></video></dialog>
+<dialog id="ask" aria-labelledby="askh"><form id="askform"><h2 id="askh">Paste a job post</h2>
+ <p>I’ll match it to code I’ve published, and say what I haven’t shown yet. The text stays in your browser.</p>
+ <label for="post">Job post</label><textarea id="post" spellcheck="false" maxlength="60000"></textarea>
+ <label for="who">Company (optional)</label><input id="who" maxlength="32" autocomplete="organization">
+ <p id="note" role="status"></p>
+ <div class="row"><button class="btn">Show me the match</button><button type="button" class="plain" id="sample">Use an example</button><button type="button" class="plain" id="cancel">Close</button></div></form></dialog>
+<dialog id="film" aria-labelledby="ft"><div><span id="ft"></span><button>Close</button></div><video controls playsinline preload="none"></video></dialog>
 <script type="module" src="show/page.js"></script>
 </body></html>
