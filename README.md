@@ -20,7 +20,7 @@ Before the first check-in, the watch polled every 2.5 seconds and got a 404. I u
   <source media="(prefers-color-scheme: dark)" srcset="field/name-dark.webp">
   <img width="100%" alt="The name SANDEEP, with a film of a different project playing inside each letter" src="field/name.webp"></picture></a>
 
-[**Fly through the name**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html). Every letter is a window onto a project. Hiring? [Paste your job post](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html#match) and it shows the code that fits.
+[**Fly through the name**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html). Every letter is a window onto a project. Hiring? [Paste your job post](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html#match) and it shows the code that fits. Or [play me at chess](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/).
 
 <table>
 <tr>
@@ -125,12 +125,6 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 <td></td>
 </tr>
 </table>
-
-## Play me at chess
-
-[<img width="300" src="chess/board.svg" alt="The current position in the live chess game">](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/)
-
-This game is live. Visitors share White and I play Black myself. [**Make a move**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/)
 
 ## Engineering notes
 

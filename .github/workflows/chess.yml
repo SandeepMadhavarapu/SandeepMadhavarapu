@@ -2,12 +2,13 @@ name: Chess
 on:
   issues:
     types: [opened]
+  workflow_dispatch:
 permissions: {}
 concurrency:
   group: chess
 jobs:
   move:
-    if: startsWith(github.event.issue.title, 'chess:')
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'chess:')
     runs-on: ubuntu-latest
     timeout-minutes: 4
     permissions:
@@ -33,6 +34,7 @@ jobs:
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 4; done
           test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
       - name: Reply and close
+        if: github.event_name == 'issues'
         env:
           GH_TOKEN: ${{ github.token }}
           NUMBER: ${{ github.event.issue.number }}
