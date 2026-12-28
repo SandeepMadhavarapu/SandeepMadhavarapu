@@ -1,0 +1,183 @@
+/* The homepage keeps its original artwork and content. These rules refine its layout. */
+html {
+  --home-line: color-mix(in srgb, var(--fg) 19%, transparent);
+  --home-soft: color-mix(in srgb, var(--fg) 5%, transparent);
+  --home-focus: #a9d5ca;
+}
+html[data-theme=light] { --home-focus: #246653 }
+body { width: min(92%, 1440px); overflow-wrap: anywhere }
+nav {
+  min-height: 82px; gap: clamp(14px, 1.7vw, 28px);
+  border-color: var(--home-line);
+}
+nav .logo { flex: none; margin-right: auto }
+nav .logo svg { width: 56px; height: 38px }
+.nav-links, nav .controls {
+  display: flex; align-items: center; gap: clamp(14px, 1.6vw, 27px);
+}
+.nav-links a {
+  position: relative; padding: 10px 0; color: var(--muted);
+  font-size: 15px; font-weight: 550; white-space: nowrap;
+}
+.nav-links a::after {
+  content: ""; position: absolute; bottom: 4px; left: 0; right: 0; height: 1px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform .22s cubic-bezier(.22,1,.36,1);
+}
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--fg) }
+.nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1) }
+nav .controls {
+  gap: 5px; padding-left: clamp(12px,1.6vw,26px); border-left: 1px solid var(--home-line);
+}
+nav .controls button {
+  min-height: 38px; padding: 0 10px; border: 1px solid var(--home-line);
+  border-radius: 6px; font-size: 12px; color: var(--muted);
+  transition: color .18s, background .18s, border-color .18s;
+}
+nav .controls button:hover { color: var(--fg); border-color: var(--edge); background: var(--home-soft) }
+header {
+  display: grid; grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
+  align-items: center; gap: clamp(28px, 5vw, 86px);
+  min-height: min(640px, calc(100svh - 100px));
+  padding: clamp(32px,4vw,64px) 0;
+}
+header .intro { min-width: 0; pointer-events: auto; align-self: center }
+.intro .status {
+  display: inline-flex; align-items: center; gap: 9px;
+  color: var(--muted); font: 500 12px/1.5 "IBM Plex Mono", Consolas, monospace;
+  letter-spacing: .01em;
+}
+.intro .status::before { margin: 0; width: 8px; height: 8px }
+header h1 {
+  font-size: clamp(48px, 6.1vw, 96px); line-height: .98; letter-spacing: -.072em;
+  margin: 22px 0 25px; overflow-wrap: normal;
+}
+.intro .lead {
+  max-width: 32ch; font-size: clamp(20px, 1.85vw, 29px);
+  line-height: 1.28; letter-spacing: -.035em; margin: 0 0 18px;
+}
+.intro .credentials {
+  color: var(--muted); font-size: clamp(14px,1.1vw,17px);
+  line-height: 1.55; letter-spacing: 0;
+}
+.intro .links {
+  display: flex; align-items: center; gap: 12px 18px; margin: 26px 0 0;
+  font-size: 15px; font-weight: 600;
+}
+.intro .primary {
+  background: var(--home-focus); color: #15251f; border: 1px solid transparent;
+  border-radius: 7px; padding: 12px 18px; min-height: 46px;
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: background .2s, box-shadow .2s, transform .2s;
+}
+.intro .primary:hover { background: #c4e5da; box-shadow: 0 5px 20px #0002 }
+html[data-theme=light] .intro .primary { background: #246653; color: white }
+.intro .secondary {
+  display: inline-flex; align-items: center; min-height: 46px;
+  color: var(--fg); border: 1px solid var(--home-line); border-radius: 7px; padding: 10px 15px;
+  transition: background .2s, border-color .2s;
+}
+.intro .secondary:hover { background: var(--home-soft); border-color: var(--edge) }
+.intro .byline {
+  display: flex; gap: 8px 17px; flex-wrap: wrap; align-items: center;
+  margin: 21px 0 0; font-size: 13px; color: var(--muted);
+}
+.intro .byline a { white-space: nowrap; padding: 3px 0 }
+.intro .byline a:hover { color: var(--fg); text-decoration: underline }
+header .sculpt {
+  min-width: 0; width: 100%; max-width: 640px; justify-self: end;
+  padding: 0 0 8px; overflow: hidden;
+  border-block: 1px solid var(--home-line);
+  background: radial-gradient(ellipse at 50% 43%, #45719d12, transparent 65%);
+}
+header .sculpt::before {
+  content: ""; position: absolute; inset: 42px 0 72px; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--home-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--home-soft) 1px, transparent 1px);
+  background-size: 32px 32px; mask-image: radial-gradient(ellipse, #000 15%, transparent 75%);
+}
+.sculpt .readout {
+  border: 0; padding: 13px 2px 0; gap: 8px;
+}
+.sculpt .readout small { font-size: 12px; color: var(--accent) }
+.sculpt canvas { aspect-ratio: 1.29; width: 100%; height: auto }
+.sculpt .hint { margin: 0 0 12px; font-size: 11px; color: var(--muted) }
+.sculpt .switch {
+  background: var(--home-soft); border: 1px solid var(--home-line);
+  border-radius: 8px; padding: 4px; gap: 3px;
+}
+.sculpt .switch button {
+  min-width: 0; min-height: 40px; border-radius: 5px; font-size: 13px;
+  transition: color .2s, background .2s, box-shadow .2s;
+}
+.sculpt .switch button[aria-pressed=true] {
+  background: var(--bg); color: var(--fg) !important;
+  box-shadow: 0 0 0 1px var(--home-line);
+}
+.chapter, section, #updates, footer { border-color: var(--home-line) }
+.chapter { padding-block: clamp(38px, 5vw, 76px) }
+.chapter .index { gap: 8px 18px; margin-top: 16px }
+.chapter .index a { padding: 5px 0; text-decoration: underline; text-decoration-color: var(--home-line) }
+.chapter .index a:hover { text-decoration-color: var(--accent) }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion=on] .intro .byline { animation-delay: .24s }
+  html[data-motion=on] li { animation: none }
+  @supports (animation-timeline: view()) {
+    @keyframes home-reveal {
+      from { opacity: .7; transform: translateY(12px) }
+      to { opacity: 1; transform: translateY(0) }
+    }
+    html[data-motion=on] section {
+      animation: home-reveal linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 24%;
+    }
+    html[data-motion=on] section:focus-within { animation: none }
+  }
+}
+@media (max-width: 1050px) {
+  nav { gap: 12px }
+  .nav-links, nav .controls { gap: 11px }
+  .nav-links a { font-size: 13px }
+  nav .controls { gap: 4px; padding-left: 10px }
+  nav .controls button { padding: 0 7px }
+  header { gap: 30px }
+}
+@media (max-width: 850px) {
+  body { width: 92% }
+  nav { min-height: 64px; flex-wrap: wrap; gap: 0 12px; padding: 10px 0 0 }
+  nav .logo { order: 0 }
+  nav .controls { order: 1; border: 0; padding: 0 }
+  .nav-links { order: 2; width: 100%; gap: 8px 22px; flex-wrap: wrap }
+  .nav-links a { padding: 9px 0; font-size: 14px }
+  header {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.95fr);
+    gap: 22px; min-height: 0; padding: 38px 0;
+  }
+  header h1 { font-size: clamp(36px,6.4vw,56px); margin: 16px 0 18px }
+  .intro .lead { font-size: clamp(18px,2.5vw,23px) }
+  .intro .links { margin-top: 18px; gap: 8px; font-size: 13px }
+  .intro .primary, .intro .secondary { padding: 9px 12px; min-height: 42px }
+  .intro .byline { margin-top: 12px; gap: 4px 12px; font-size: 12px }
+  header .sculpt { width: 100%; align-self: center }
+  .sculpt .switch { flex-wrap: wrap }
+  .sculpt .switch button { flex: 1 1 42%; min-height: 34px; font-size: 11px }
+}
+@media (max-width: 620px) {
+  .nav-links { gap: 6px 18px }
+  .nav-links .wide { display: none }
+  nav .logo svg { width: 46px; height: 32px }
+  nav .controls button { min-height: 38px; padding: 0 8px }
+  header { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding: 28px 0 30px }
+  header .intro { align-self: stretch }
+  header h1 { font-size: clamp(43px,11.5vw,72px); line-height: .98; margin: 17px 0 19px }
+  .intro .lead { font-size: clamp(19px,5.1vw,24px); max-width: 32ch; margin-bottom: 12px }
+  .intro .credentials { font-size: 14px }
+  .intro .status { font-size: 11px }
+  .intro .links { margin-top: 18px }
+  .sculpt .switch { flex-wrap: nowrap }
+  .sculpt .switch button { flex: 1 1 0; min-height: 38px; font-size: clamp(10px,2.9vw,13px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a::after, nav .controls button, .intro .primary, .intro .secondary,
+  .sculpt .switch button { transition: none }
+}

@@ -1,0 +1,24 @@
+name: Engineering workspace checks
+on:
+  pull_request:
+    paths: ['command-center/**', 'projects.json', 'index.html', 'home-polish.css', '.github/workflows/workspace-check.yml']
+  push:
+    paths: ['command-center/**', 'projects.json', 'index.html', 'home-polish.css', '.github/workflows/workspace-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node --test command-center/engine.test.mjs
+      - run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node command-center/browser-check.cjs

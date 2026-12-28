@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['lab/**','projects.json','atlas/**','passport/**','os/**','index.html','reel.html','field/*.webp','show/**','reel-check.cjs','chess/index.html','chess/*.mjs','studio.cjs','home-check.cjs','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
+    paths: ['lab/**','command-center/**','projects.json','atlas/**','passport/**','os/**','index.html','home-polish.css','reel.html','field/*.webp','show/**','reel-check.cjs','chess/index.html','chess/*.mjs','studio.cjs','home-check.cjs','ask.html','research.html','build_public.py', 'assets/**', '.github/workflows/site.yml']
 permissions:
   contents: read
   pages: write
@@ -28,13 +28,14 @@ jobs:
           persist-credentials: false
       - run: |
           mkdir -p public/assets
-          cp index.html reel.html public/
+          cp index.html home-polish.css reel.html public/
           mkdir -p public/field && cp field/*.webp public/field/
           cp -r show chess public/
           cp -r lab public/
           cp projects.json public/lab/
           node public/lab/scenario.js 6
-          cp -r atlas passport public/
+          cp -r atlas passport command-center public/
+          cp projects.json public/
           mkdir -p public/reel
           for file in reel/*; do
             case "$file" in reel/maze.*|reel/library.*|reel/python.*) continue ;; esac

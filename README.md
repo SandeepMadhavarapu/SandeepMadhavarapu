@@ -12,6 +12,8 @@ I build software that helps people make decisions with incomplete information. M
 
 Before the first check-in, the watch polled every 2.5 seconds and got a 404. I updated the API to return an empty list (`200 []`) for a valid group with no readings. Missing input still returns `400`. I added three regression tests.
 
+[**Engineering workspace**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/command-center/) - Run the ClaimGuard validator, inspect source and compare synthetic fixtures.
+
 [**Break my project**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/lab/) · Try six simulated failure scenarios or [explore thermal waves](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/lab/#angstrom-lab).
 
 ## Seven letters, seven projects
