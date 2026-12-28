@@ -20,7 +20,7 @@ Before the first check-in, the watch polled every 2.5 seconds and got a 404. I u
   <source media="(prefers-color-scheme: dark)" srcset="field/name-dark.webp">
   <img width="100%" alt="The name SANDEEP, with a film of a different project playing inside each letter" src="field/name.webp"></picture></a>
 
-[**Fly through the name**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html). Every letter is a window onto a project. Hiring? [Paste your job post](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html#match) and it shows the code that fits. Or [play me at chess](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/).
+[**Fly through the name**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html). Every letter is a window onto a project. You can also [play me at chess](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/).
 
 <table>
 <tr>
