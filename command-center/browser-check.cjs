@@ -39,7 +39,10 @@ const assert=require('node:assert/strict');
       for(const view of ['command','universe','recruiter','xray','history','benchmark']){
         await page.goto((process.env.WORKSPACE_URL||'http://127.0.0.1:8765/command-center/')+'#'+view);
         await page.locator('#'+view).waitFor({state:'visible'});
-        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),view+' overflows at '+width);
+        const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,
+          outside:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1)
+            .slice(0,8).map(e=>[e.tagName,e.id,e.className,e.getBoundingClientRect().right])}));
+        assert.ok(layout.scroll<=layout.width,view+' overflows at '+width+' '+JSON.stringify(layout));
       }
     }
     assert.deepEqual(errors,[]);

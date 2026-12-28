@@ -1,6 +1,6 @@
 :root{color-scheme:dark;--bg:#101614;--panel:#19221e;--line:#34443c;--text:#f4f1e8;--muted:#b5c3b9;--accent:#a9e5c0;--warm:#ffc08c;--bad:#ff9c90}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 80% 0%,#22392c 0,transparent 40%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#22392c 0,transparent 40%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif;min-height:100vh;overflow-wrap:anywhere}
 a{color:var(--accent);text-underline-offset:4px}
 button,select,input{font:inherit}
 button,select{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
@@ -10,7 +10,7 @@ button:hover,select:hover{border-color:var(--accent)}
 [hidden]{display:none!important}
 .skip{position:absolute;left:12px;top:-100px;background:var(--bg);padding:10px;z-index:10}.skip:focus{top:12px}
 .top,main,footer{width:min(1160px,92%);margin:auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:700}
 .brand small{display:block;color:var(--muted);font-weight:400;font-size:13px}
 .mark{display:grid;place-items:center;border:1px solid var(--accent);border-radius:12px;width:44px;height:44px;color:var(--accent);font-family:Georgia,serif}
@@ -29,6 +29,7 @@ p{margin:0 0 16px;max-width:75ch}
 .tabs a[aria-current=page],button[aria-pressed=true]{background:var(--accent);color:#102219;border-color:var(--accent)}
 .view{padding:32px 0;min-height:400px}
 .section-head{justify-content:space-between;align-items:baseline}
+.section-head>div,.check>div{min-width:0}
 .section-head .eyebrow{margin-bottom:6px}
 .badge{border:1px solid var(--line);border-radius:30px;padding:6px 12px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px}
