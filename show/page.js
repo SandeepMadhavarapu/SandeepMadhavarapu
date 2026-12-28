@@ -12,7 +12,7 @@ for (const b of $$('[data-film]')) b.onclick = () => {
   $('#ft').textContent = b.closest('.film').querySelector('h2').textContent
   // A sharper copy for bigger screens. Phones and data savers keep the light one.
   const hd = 'hd' in b.dataset && innerWidth >= 900 && !navigator.connection?.saveData
-  player.src = `show/full/${b.dataset.film}${hd ? '-1080' : ''}.mp4`; box.showModal(); playing = true; reel?.pause(); player.play().catch(() => {})
+  player.src = `show/full/${b.dataset.film}${hd ? '-hd' : ''}.mp4`; box.showModal(); playing = true; reel?.pause(); player.play().catch(() => {})
 }
 box.querySelector('button').onclick = () => box.close()
 box.onclick = e => { if (e.target === box) box.close() }
