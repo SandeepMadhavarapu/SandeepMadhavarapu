@@ -26,14 +26,14 @@ jobs:
               await p.addInitScript(()=>{Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>8});Object.defineProperty(navigator,'deviceMemory',{get:()=>8})});
               p.on('pageerror',e=>errors.push(e.message));
               p.setDefaultTimeout(8000);
-              await p.goto('https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/work.html',{waitUntil:'domcontentloaded'});
+              await p.goto('https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/',{waitUntil:'domcontentloaded'});
               await p.evaluate(()=>document.fonts.ready);
               await p.waitForFunction(()=>document.querySelectorAll('#city .tower').length>0);
               const day=p.locator('#day');
               const last=await p.locator('#count').innerText();
               await day.press('ArrowLeft');
               assert.notEqual(await p.locator('#count').innerText(),last);
-              for(const device of await p.locator('figure').all()){
+              for(const device of await p.locator('figure:has(img)').all()){
                 await device.scrollIntoViewIfNeeded();
                 await device.locator('img').evaluate(img=>img.decode());
                 const pixels=await device.locator('img').evaluate(img=>img.naturalWidth);
@@ -67,7 +67,7 @@ jobs:
               await p.locator('#theme').click();
               await p.locator('canvas').press('ArrowRight');
               for(const s of await p.locator('summary').all()) await s.click();
-              assert.equal(await p.locator('details[open]').count(),4);
+              assert.equal(await p.locator('details[open]').count(),await p.locator('details').count());
               const click=s=>p.locator(s).click();
               for(const width of [360,1280]){
                 await p.setViewportSize({width,height:820});

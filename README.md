@@ -24,8 +24,8 @@ Before the first check-in, the watch polled every 2.5 seconds and got a 404. I u
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html#kusi"><img width="100%" src="field/kusi.webp" alt="Kusi's forecast blowing away in grains to show Vela's boats"><br><strong>Kusi</strong></a><br><sub>A money app for Kenya that shows the month before it happens</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html#vela"><img width="100%" src="field/vela.webp" alt="Vela's boats as the tide rises over them"><br><strong>Vela</strong></a><br><sub>Finds forgotten subscriptions and helps cancel them</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html#kusi"><img width="100%" src="field/kusi.webp" alt="Kusi drawing a month of bills as falling ground"><br><strong>Kusi</strong></a><br><sub>A money app for Kenya that shows the month before it happens</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html#vela"><img width="100%" src="field/vela.webp" alt="Vela showing every charge as a boat at sea"><br><strong>Vela</strong></a><br><sub>Finds forgotten subscriptions and helps cancel them</sub></td>
 </tr>
 </table>
 
