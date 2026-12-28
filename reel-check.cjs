@@ -6,15 +6,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  // Plain page: less motion asked for
  const calm=await browser.newPage({reducedMotion:'reduce'}),errors=[]
  calm.on('pageerror',e=>errors.push(e.message))
- await calm.goto(base);await calm.waitForTimeout(500)
+ await calm.goto(base+'reel.html');await calm.waitForTimeout(500)
  assert.equal(await calm.locator('html.live').count(),0)
  assert.equal(await calm.locator('.film:visible').count(),7)
  for(const width of [320,360,390,430,768,1024,1440]){await calm.setViewportSize({width,height:820});assert(await calm.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'plain overflow '+width)}
- await calm.goto('about:blank');await calm.goto(base+'#heat');await calm.waitForURL('**/work.html#heat')
  // Live page
  for(const [width,height] of [[390,844],[1280,800]]){
  const p=await browser.newPage({viewport:{width,height}});p.on('pageerror',e=>errors.push(e.message))
- await p.goto(base);await p.waitForSelector('html.live',{timeout:30000})
+ await p.goto(base+'reel.html');await p.waitForSelector('html.live',{timeout:30000})
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width)
  for(const i of [0,4,6]){
    const id=['kusi','vela','night','urithi','silence','hollow','claims'][i]
@@ -29,6 +28,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  assert.equal(await p.evaluate(()=>window.__reel.reel.gl.getError()),0)
  await p.close()}
  assert.deepEqual(errors,[])
- console.log('Reel verified: plain page, live page, jumps, film window, old links')
+ console.log('Reel verified: plain page, live page, jumps, film window')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)})

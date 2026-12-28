@@ -6,7 +6,7 @@ const {chromium}=require('playwright')
  const page=await browser.newPage({reducedMotion:'reduce'})
  const errors=[]
  page.on('pageerror',err=>errors.push(err.message))
- await page.goto((process.env.HOME_URL||'http://127.0.0.1:8765/')+'work.html',{waitUntil:'domcontentloaded'})
+ await page.goto(process.env.HOME_URL||'http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'})
  page.setDefaultTimeout(10000)
  assert.deepEqual(await page.locator('#work section h2').allTextContents(),['SILENCE','ClaimGuard','Urithi','PathWise','Angstrom Lab','AAC Lab'])
  assert.equal(await page.locator('#archive article').count(),11)

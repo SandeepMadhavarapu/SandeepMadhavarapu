@@ -42,7 +42,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),{execFileSync}=requ
  await p.close();
  const test=await browser.newPage({reducedMotion:'reduce'});
  const errors=[];test.on('pageerror',e=>errors.push(e.message));
- await test.goto(local+'work.html',{waitUntil:'domcontentloaded'});
+ await test.goto(local,{waitUntil:'domcontentloaded'});
  if(await test.locator('#landscape').count()){
  await test.waitForTimeout(1200);
  console.log('Studio renderer',await test.locator('canvas').first().getAttribute('data-engine'));
