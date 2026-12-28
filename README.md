@@ -26,7 +26,7 @@ I build software that helps people make decisions with incomplete information, f
 
 ## Selected work
 
-Six projects, shown running. [Skip to the other 11 ↓](#more-work)
+Six projects, shown running. [Skip to 11 more ↓](#more-work)
 
 ### SILENCE · Mapping unreported floods
 
@@ -149,7 +149,7 @@ I wrote the backend and sensor code for a simulated city below ground. Four of m
 <!-- recent:end -->
 
 
-[All 17 projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Explore the code](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Proof for every number](PROOF.md)
+[Index of 17 projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Explore the code](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Proof for every number](PROOF.md)
 
 <details>
 <summary>Explore by role and try difficult cases</summary>
