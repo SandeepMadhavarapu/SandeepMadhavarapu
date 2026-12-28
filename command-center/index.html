@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Sandeep Madhavarapu's engineering work through executable checks, source, benchmarks and project history.">
+  <title>Engineering workspace · Sandeep Madhavarapu</title>
+  <link rel="stylesheet" href="workspace.css">
+  <script type="module" src="workspace.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="top">
+    <a class="brand" href="../"><span class="mark">SM</span><span>Sandeep Madhavarapu<small>Engineering workspace</small></span></a>
+    <a class="home" href="../">Portfolio home ↗</a>
+  </header>
+  <main id="main">
+    <section class="intro">
+      <p class="eyebrow"><span class="dot"></span> Engineering workspace</p>
+      <h1>Explore the work.</h1>
+      <p>Run a real validation engine, inspect its source and trace the decisions behind the projects.</p>
+    </section>
+    <nav class="tabs" aria-label="Workspace views">
+      <a href="#command" data-view="command">Command center</a>
+      <a href="#universe" data-view="universe">Project universe</a>
+      <a href="#recruiter" data-view="recruiter">Recruiter track</a>
+      <a href="#xray" data-view="xray">Code X-Ray</a>
+      <a href="#history" data-view="history">Time machine</a>
+      <a href="#benchmark" data-view="benchmark">Benchmark arena</a>
+    </nav>
+    <p id="load-error" role="alert" hidden></p>
+    <section id="command" class="view">
+      <div class="section-head"><div><p class="eyebrow">01 / Execute</p><h2>ClaimGuard command center</h2></div><span class="badge">Local execution</span></div>
+      <p>Choose a synthetic claim and run the same deterministic validator used in ClaimGuard. No OCR, model or payer connection is involved.</p>
+      <div class="split">
+        <div class="panel">
+          <label for="fixture">Scenario</label>
+          <select id="fixture"></select>
+          <p id="fixture-desc" class="muted"></p>
+          <div class="row"><button id="run" class="primary">Run validation</button><button id="reset">Reset</button></div>
+          <h3>Execution trace</h3>
+          <ol id="trace" class="trace" aria-live="polite"></ol>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">Result</p>
+          <div id="verdict" class="verdict" role="status">Awaiting run</div>
+          <p id="summary" class="muted">Run a scenario to inspect each check.</p>
+          <div id="checks" class="checks"></div>
+          <a href="#xray">Inspect the validator source →</a>
+        </div>
+      </div>
+    </section>
+    <section id="universe" class="view" hidden>
+      <div class="section-head"><div><p class="eyebrow">02 / Navigate</p><h2>Project universe</h2></div></div>
+      <p>Select a project on the map or from the list. Rotate the map with the controls.</p>
+      <div class="split">
+        <div class="panel universe">
+          <div class="orbit" id="orbit" aria-label="Project map"></div>
+          <div class="row"><button id="left" aria-label="Rotate left">←</button><button id="right" aria-label="Rotate right">→</button><button id="center">Center</button></div>
+        </div>
+        <div class="panel">
+          <label for="project">Project</label><select id="project"></select>
+          <article id="project-detail"></article>
+        </div>
+      </div>
+    </section>
+    <section id="recruiter" class="view" hidden>
+      <div class="section-head"><div><p class="eyebrow">03 / Review</p><h2>Recruiter track</h2></div><span class="badge">60-second overview</span></div>
+      <p>Choose a role for a short reading list with outcomes, limitations and evidence.</p>
+      <div class="row" id="roles"></div>
+      <div id="role-cards" class="cards"></div>
+      <p><a href="../show/Sandeep-Madhavarapu-Resume.pdf">Résumé PDF ↗</a> · <a href="../passport/">Engineering passport ↗</a></p>
+    </section>
+    <section id="xray" class="view" hidden>
+      <div class="section-head"><div><p class="eyebrow">04 / Inspect</p><h2>Code X-Ray</h2></div></div>
+      <p>Inspect the exact validator bundled in this workspace. Select a check to locate its implementation.</p>
+      <div class="split">
+        <div class="panel"><label for="check-select">Check</label><select id="check-select"></select>
+          <p id="source-note" class="muted"></p>
+          <a id="source-link" href="https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/blob/211e702ea15306ed771a17fc8ac268bfbf72b74c/evidence-review/claim-check.mjs">View upstream source ↗</a>
+        </div>
+        <div class="panel code-panel"><pre id="source-code" tabindex="0" aria-label="Validator source code"></pre></div>
+      </div>
+    </section>
+    <section id="history" class="view" hidden>
+      <div class="section-head"><div><p class="eyebrow">05 / Trace</p><h2>Engineering time machine</h2></div></div>
+      <p>Browse real commits that changed ClaimGuard’s validator. This is a saved GitHub history snapshot.</p>
+      <div class="panel">
+        <label for="revision">Revision</label><input type="range" id="revision" min="0" value="0">
+        <div class="row"><button id="older">Older</button><button id="newer">Newer</button></div>
+        <h3 id="commit-title"></h3><p id="commit-meta" class="muted"></p>
+        <a id="commit-link">Open commit ↗</a>
+        <pre id="diff" tabindex="0" aria-label="Commit diff"></pre>
+      </div>
+    </section>
+    <section id="benchmark" class="view" hidden>
+      <div class="section-head"><div><p class="eyebrow">06 / Measure</p><h2>Benchmark arena</h2></div><span class="badge">Synthetic fixtures</span></div>
+      <p>Compare the real validator with a deliberately simple reference-only baseline. Results run in your browser and cover only these generated cases.</p>
+      <div class="panel">
+        <label for="rounds">Fixture repetitions</label>
+        <select id="rounds"><option value="10">10</option><option value="100" selected>100</option><option value="1000">1,000</option></select>
+        <div class="row"><button class="primary" id="bench-run">Run benchmark</button></div>
+        <div id="bench-results" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer>Built by Sandeep Madhavarapu · <a href="https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon">ClaimGuard source</a> · <a href="CLAIMGUARD-LICENSE.txt">Source license</a> · <a href="CLAIMGUARD-NOTICE.txt">Notice</a></footer>
+</body>
+</html>
