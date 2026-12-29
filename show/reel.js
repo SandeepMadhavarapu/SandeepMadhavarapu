@@ -2,6 +2,7 @@
 // Each letter of the name is a window onto a project. Scrolling flies through the first letter,
 // and every project hands over to the next with something taken from the project itself.
 import { GLYPHS } from './glyphs.js'
+import { createWorld } from './world.js'
 
 const FILMS = [
   { id: 'kusi', focus: .34 },
@@ -157,7 +158,7 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
     return { g, u: n => { if (!names.has(n)) names.set(n, gl.getUniformLocation(g, n)); return names.get(n) } }
   }
   const main = program(VERT, FRAG), grain = program(GRAIN_V, GRAIN_F)
-  gl.bindVertexArray(gl.createVertexArray())
+  const empty = gl.createVertexArray(); gl.bindVertexArray(empty)
 
   const texture = () => {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t)
@@ -191,11 +192,8 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
   // SILENCE has no film. It is drawn live from the study: 209 measured floods, 59 storms.
   class Floods {
     constructor() { this.tex = texture(); this.c = document.createElement('canvas'); this.c.width = 1280; this.c.height = 720; this.g = this.c.getContext('2d'); this.t = 0; this.label = '' }
-    async poster() {
-      const d = this.data = await fetch(base + 'floods.json').then(r => r.json())
-      this.storms = d.storms.map((date, i) => ({ date, all: d.floods.filter(f => f[4] === i) }))
-      this.frame(false)
-    }
+    async load() { this.data = await fetch(base + 'floods.json').then(r => r.json()); this.storms = this.data.storms }
+    async poster() { this.frame(false) }
     // On a tall screen only a narrow strip of the picture shows, so the map is drawn smaller and higher.
     frame(tall) {
       const d = this.data, z = this.z = tall ? .5 : 1, cy = tall ? 215 : 372
@@ -210,9 +208,14 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
       this.draw(0); upload(this.tex, this.c)
     }
     play(on) { this.want = on }
+    // Which storm the map has reached, and the line under it
+    clock(now) {
+      const S = this.storms, step = world ? .3 : .62, cur = (now + 9) % (S.length * step + 5) / step, i = Math.min(S.length - 1, Math.floor(cur)), seen = this.data.floods.filter(f => f[4] <= i)
+      this.label = `${S[i]}. Measured so far: ${seen.length}. Never reported: ${seen.filter(f => f[2]).length}.`; return cur
+    }
     update(now) { if (!this.want || !this.pts || now - (this.prev || 0) < .03) return; this.prev = now; this.draw(now); upload(this.tex, this.c) }
     draw(now) {
-      const g = this.g, S = this.storms, step = .62, hold = 5, len = S.length * step + hold, t = (now + 9) % len, cur = t / step
+      const g = this.g, cur = this.clock(now)
       g.drawImage(this.land, 0, 0)
       for (const p of this.pts) {
         const age = cur - p.storm; if (age < 0) continue
@@ -223,14 +226,17 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
         if (age < 2.6) { g.globalAlpha = (1 - age / 2.6) * .9; g.lineWidth = 2; g.strokeStyle = p.silent ? '#ffd84d' : '#d8f3f2'; g.beginPath(); g.arc(x, y, r + age * 26 * this.z, 0, TAU); g.stroke() }
         g.globalAlpha = 1
       }
-      const i = Math.min(S.length - 1, Math.floor(cur)), seen = this.pts.filter(p => p.storm <= i)
-      this.label = `${S[i].date}. Measured so far: ${seen.length}. Never reported: ${seen.filter(p => p.silent).length}.`
     }
   }
 
-  const sources = FILMS.map(f => f.live ? new Floods() : new Source(f.id))
-  const letters = new Source('letters')
-  await Promise.all([letters.poster(), ...sources.map(s => s.poster())])
+  // All seven projects are one live flight. If a device can't draw it, the films play as before.
+  const map = new Floods(); await map.load()
+  let world = null
+  const card = gl.getExtension('WEBGL_debug_renderer_info'), soft = card && /swiftshader|llvmpipe|basic render/i.test(gl.getParameter(card.UNMASKED_RENDERER_WEBGL))
+  try { if (!still && !soft) world = createWorld(gl, { light: Math.min(innerWidth, innerHeight) < 700, floods: map.data }) } catch (e) { console.info('Playing the films instead.', e.message) }
+  const big = innerWidth >= 900 && !navigator.connection?.saveData, sources = FILMS.map(f => f.live ? map : new Source(f.id))
+  const letters = new Source(world && big ? 'letters-hd' : 'letters'), story = world && new Source(big ? 'urithi-hd' : 'urithi') // the film behind the rainy window
+  await Promise.all([letters.poster(), ...(world ? [story] : sources).map(s => s.poster())])
 
   // The letters. Outlines at three widths of one variable font, blended here, so a letter can grow wider.
   const mask = document.createElement('canvas'), m = mask.getContext('2d'), maskTex = texture()
@@ -262,7 +268,7 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
   const DOOR = { S: [.5, .5], A: [.5, .86], N: [.5, .5], D: [.17, .5], E: [.19, .5], P: [.2, .4] }
   const door = (g, i) => [DOOR[WORD[i]][0] * g.w, DOOR[WORD[i]][1] * CAP]
   const boxes = new Float32Array(28)
-  let placed = []
+  let placed = [], before = 0, warm = false
   function drawMask(letter, fly) {
     if (mask.width !== W || mask.height !== H) { mask.width = W; mask.height = H }
     m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, W, H)
@@ -291,10 +297,19 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
       const d = aim[i] - wide[i]; wide[i] += d * (still ? 1 : .11); if (Math.abs(d) > .002) moving = true
     }
     letters.play(name && s.p < .7)
-    sources.forEach((q, i) => q.play(name ? i === s.letter && s.p > .02 : i === s.a || (s.mode !== 9 && i === s.b)))
+    sources.forEach((q, i) => q.play(world ? false : name ? i === s.letter && s.p > .02 : i === s.a || (s.mode !== 9 && i === s.b)))
     if (s.hold) wide.splice(0, 7, ...s.hold)
-    if (name) { letters.update(); drawMask(s.letter, s.p) }
+    if (name) letters.update()
+    if (world) {
+      placed = layout(); world.tick(s.g ?? 0, Math.min(60, (now - before) * 1000)); before = now
+      story.play(name ? s.letter === 3 && s.p > .02 : s.g > 3.2 && s.g < 8.3 || s.b === 3); story.update(); world.feed(story.tex, map.clock(now))
+      const doors = placed.map((q, i) => world.door(placed, i, DOOR[WORD[i]]))
+      if (name) world.name({ placed, wide, letter: s.letter, p: s.letter ? s.p : s.g ?? s.p, now, doors, atlas: letters.tex, g: s.at })
+      else world.view(s.g, now, doors[0], s.far)
+      return moving
+    }
     sources[s.a].update(now); if (s.b !== s.a) sources[s.b]?.update(now)
+    if (name) drawMask(s.letter, s.p)
     gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.useProgram(main.g)
     bind(0, sources[s.a].tex, main, 'A'); bind(1, sources[s.b].tex, main, 'B'); bind(2, maskTex, main, 'mask'); bind(3, letters.tex, main, 'atlas')
     const cell = Math.max(4 * dpr, Math.sqrt(W * H / 62000)), gx = Math.round(W / cell), gy = Math.round(H / cell)
@@ -310,13 +325,16 @@ export async function createReel(canvas, { base = 'show/', still = false } = {})
   }
   return {
     render,
-    resize(w, h, ratio) { dpr = ratio; W = canvas.width = Math.round(w * ratio); H = canvas.height = Math.round(h * ratio); sources[4].frame(H > W * 1.05) },
+    resize(w, h, ratio) { dpr = ratio; W = canvas.width = Math.round(w * ratio); H = canvas.height = Math.round(h * ratio); if (!world) map.frame(H > W * 1.05); if (world) { world.size(W, H, ratio); if (!warm) { warm = true; placed = layout(); world.warm({ placed, wide, now: 0, doors: placed.map((q, i) => world.door(placed, i, DOOR[WORD[i]])), atlas: letters.tex }) } } },
+    get world() { return world },
+    films() { world = null; story.play(false); gl.bindVertexArray(empty); gl.bindFramebuffer(gl.FRAMEBUFFER, null); sources.forEach(s => s.poster()); if (H > W * 1.05) map.frame(true) },
+    point(x, y) { world?.point(x, y) },
     hover(i) { hover = i },
     floor(y) { floor = y }, // the words under the name start here
     spread(list) { list.forEach((v, i) => { wide[i] = v }) },
     letterAt(x, y) { x *= dpr; y *= dpr; return placed.findIndex(q => x >= q.x && x <= q.x + q.w * q.sx && y <= q.y && y >= q.y - CAP * q.sy) },
     letterBox(i) { const q = placed[i]; return q && { x: q.x / dpr, w: q.w * q.sx / dpr, y: (q.y - CAP * q.sy) / dpr, h: CAP * q.sy / dpr } },
-    pause() { letters.play(false); sources.forEach(q => q.play(false)) },
+    pause() { letters.play(false); story?.play(false); sources.forEach(q => q.play(false)) },
     floodLabel: () => sources[4].label,
     sources, letters, gl, mask,
   }
