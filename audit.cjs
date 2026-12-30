@@ -7,7 +7,7 @@ for(const [repo,pattern] of [['angstrom-lab',/angstrom|ångström|diffusivity/i]
  assert(row&&row[8].startsWith('https://'))
  demos.push([repo,row[8],pattern])
 }
-demos.push(['lab',profile+'lab/',/Break my project/i])
+demos.push(['portfolio',profile,/Put my work to the test/i])
 const problems=[]
 async function check(name,test){
  try{const verified=await test();console.log(verified===false?'CHECK UNVERIFIED':'CHECK OK',name)}catch(e){console.error('CHECK FAIL',name,e.message.slice(0,140));problems.push(name)}
@@ -22,11 +22,6 @@ for(let [id,url,pattern] of demos)await check(id,async()=>{
  assert(r.ok(),String(r.status()))
  await p.waitForFunction(()=>document.body.innerText.trim().length>160,null,{timeout:12000})
  assert(pattern.test(await p.title()+' '+await p.locator('body').innerText()))
- if(id==='lab'){
-   await p.waitForSelector('#tabs button',{timeout:10000})
-   assert.equal(await p.locator('#tabs button').count(),6)
-   assert(await p.locator('#action').isEnabled())
- }
  if(id==='silence')await p.waitForFunction(()=>document.querySelectorAll('#storm option').length>1,null,{timeout:8000})
  }finally{await p.close()}
 })

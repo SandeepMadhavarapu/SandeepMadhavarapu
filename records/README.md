@@ -1,6 +1,6 @@
 # Engineering OS · Measurement archive
 
-[Browse the interactive timeline](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#history/0) · [Latest browser report](performance.json) · [Test history](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/reproduce.yml) · [Profile health](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/audit.yml)
+[Latest browser report](performance.json) · [Test history](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/reproduce.yml) · [Profile health](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/audit.yml)
 
 ## Reading a version
 

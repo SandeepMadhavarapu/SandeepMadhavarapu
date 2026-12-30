@@ -22,11 +22,16 @@ const limit=setTimeout(()=>{console.error('Homepage check ran out of time');chro
  const p=await open('')
  await p.until("window.blocks?.still||document.querySelector('.still,#still')",'opening')
  for(const [w,h] of [[320,640],[360,740],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900]]){await p.size(w,h);await sleep(120);assert(await p.run('document.documentElement.scrollWidth<=innerWidth'),'sideways scroll at '+w)}
- for(const a of ['work','silence','claims','urithi','path','heat','aac','kusi','vela','night','hollow','cup','helios','mediz','radar','ihh','zuri','meridian','city','certificates','outside','contact'])assert(await p.run(`!!document.getElementById('${a}')`),'missing #'+a)
+ for(const a of ['work','silence','claims','urithi','path','heat','aac','kusi','vela','night','hollow','cup','helios','mediz','radar','ihh','zuri','meridian','city','test','ask','break','wrong','certificates','outside','contact'])assert(await p.run(`!!document.getElementById('${a}')`),'missing #'+a)
  assert.equal(await p.run("document.querySelectorAll('h1').length"),1)
  assert.equal(await p.run("document.querySelectorAll('img:not([alt])').length"),0)
  assert.deepEqual(await p.run("[...document.querySelectorAll('a[href^=\"#\"]')].map(a=>a.getAttribute('href')).filter(h=>h.length>1&&!document.querySelector(h))"),[],'broken page links')
  assert.deepEqual(await p.run("(async()=>{const u=new Set([...document.querySelectorAll('a[href],img[src],video[src],video[poster],source[src]')].flatMap(e=>[e.href,e.src,e.poster]).filter(x=>typeof x==='string'&&x.startsWith(location.origin)).map(x=>x.split('#')[0])),bad=[];for(const x of u)if(!(await fetch(x,{method:'HEAD'})).ok)bad.push(x);return bad})()"),[],'missing files')
+ // Ask my code answers from the index, admits when it can't, and links every line
+ await p.run("document.querySelector('#ask').scrollIntoView()");await p.until("document.querySelectorAll('#ao li a').length>0",'search')
+ for(let i=0;i<5;i++){await p.run(`document.querySelectorAll('.eg button')[${i}].click()`);assert(await p.run("[...document.querySelectorAll('#ao a')].length>0&&[...document.querySelectorAll('#ao a')].every(a=>a.href.startsWith('https://github.com/SandeepMadhavarapu/'))"),'example question '+i)}
+ await p.run("document.querySelector('#aq').value='xyzzyxyzzy';document.querySelector('#ask form').requestSubmit()");assert.equal(await p.run("document.querySelectorAll('#ao li').length"),0)
+ for(let i=0;i<6;i++)assert(await p.run(`(()=>{document.querySelectorAll('.pick button')[${i}].click();const a=document.querySelector('#break .a').textContent;document.querySelector('#break .btn').click();return a!==document.querySelector('#break .a').textContent})()`),'break '+i)
  await p.close()
  // The opening moves, every sculpture can be chosen, and it stops when asked
  const m=await open('',{calm:false});await m.until('window.blocks?.info?.frames>2','moving opening')
@@ -36,7 +41,7 @@ const limit=setTimeout(()=>{console.error('Homepage check ran out of time');chro
  for(const width of [390,1280]){const c=await open('chess/',{width});await c.until("document.querySelectorAll('#board button').length===64",'chess board');assert(await c.run('document.documentElement.scrollWidth<=innerWidth'),'chess width '+width);await c.close()}
  const e=await open('chess/');assert.match(await e.run("new Promise((ok,no)=>{const w=new Worker(new URL('./engine.mjs',location),{type:'module'});w.onmessage=x=>ok(x.data.move);w.onerror=()=>no(Error('engine'));w.postMessage({moves:['e2e4','a7a6','d2d4'],ms:300})})"),/^[a-h][1-8][a-h][1-8]/);await e.close()
  // Old links still arrive
- for(const [from,to] of [['reel.html','#work'],['reel.html#kusi','#kusi']]){const r=await open(from);await r.until(`location.hash==='${to}'&&!location.pathname.includes('reel')&&!!document.querySelector('${to}')`,from);await r.close()}
+ for(const [from,to] of [['reel.html','#work'],['reel.html#kusi','#kusi'],['atlas/','#work'],['atlas/#0/8','#mediz'],['atlas/#0/15','#verify'],['atlas/#lab','#test'],['passport/','#test'],['lab/#urithi','#break'],['os/#engineer/0','#test'],['ask.html','#ask']]){const r=await open(from);await r.until(`location.hash==='${to}'&&!/reel|atlas|passport|lab|os\\/|ask/.test(location.pathname)&&!!document.querySelector('${to}')`,from);await r.close()}
  assert.deepEqual(errors,[])
- console.log('Homepage verified: eight widths, every page link and file, eight sculptures, pause, chess, old links')
+ console.log('Homepage verified: eight widths, every page link and file, eight sculptures, pause, search, break tests, chess, old links')
 })().then(()=>0,e=>{console.error(e);return 1}).then(async code=>{clearTimeout(limit);await send('Browser.close').catch(()=>{});await sleep(400);try{fs.rmSync(dir,{recursive:true,force:true,maxRetries:3})}catch{}process.exit(code)})

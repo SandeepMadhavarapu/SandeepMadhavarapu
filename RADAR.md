@@ -1,6 +1,6 @@
 # TriAgent Radar
 
-[Open the dashboard](https://triagent-radar.vercel.app/) · [Watch an illustrated walkthrough](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/9)
+[Open the dashboard](https://triagent-radar.vercel.app/) · [Watch an illustrated walkthrough](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#radar)
 
 ![Dashboard preview](showcase/radar.webp)
 
