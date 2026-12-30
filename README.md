@@ -9,18 +9,16 @@ I build software that helps people make decisions with incomplete information, f
 
 [**Résumé**](show/Sandeep-Madhavarapu-Resume.pdf)　 [**Portfolio**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [40-second film](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/motion/short-film.mp4)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
 
-## Seven letters, seven projects
+## Every project finds something missing
 
-<a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="field/name-dark.webp">
-  <img width="100%" alt="The name SANDEEP, with a film of a different project playing inside each letter" src="field/name.webp"></picture></a>
+<a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/"><img width="100%" alt="A small footballer in a number 10 shirt kicks a glowing ball into a sculpture made of blocks, and the missing piece lights up red" src="field/number-10.webp"></a>
 
-[**Fly through the name**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html). Every letter is a window onto a project. You can also [play me at chess](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/).
+[**Open my portfolio**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/) and watch the number 10 score the missing piece of each project. You can also [play my chess engine](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/).
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html#kusi"><img width="100%" src="field/kusi.webp" alt="Kusi drawing a month of bills as falling ground"><br><strong>Kusi</strong></a><br><sub>A money app for Kenya that shows the month before it happens</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html#vela"><img width="100%" src="field/vela.webp" alt="Vela showing every charge as a boat at sea"><br><strong>Vela</strong></a><br><sub>Finds forgotten subscriptions and helps cancel them</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#kusi"><img width="100%" src="field/kusi.webp" alt="Kusi drawing a month of bills as falling ground"><br><strong>Kusi</strong></a><br><sub>A money app for Kenya that shows the month before it happens</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#vela"><img width="100%" src="field/vela.webp" alt="Vela showing every charge as a boat at sea"><br><strong>Vela</strong></a><br><sub>Finds forgotten subscriptions and helps cancel them</sub></td>
 </tr>
 </table>
 
@@ -200,7 +198,7 @@ I wrote the backend and sensor code for a simulated city below ground. Four of m
   <img width="100%" alt="26 weeks of GitHub contributions, with one tower per day" src="showcase/skyline-light.svg">
 </picture>
 
-[Inspect individual days on the interactive skyline](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#updates)
+[See the last months as a city](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#city)
 
 </details>
 
