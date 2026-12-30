@@ -1,26 +1,18 @@
-![Sandeep Madhavarapu · Software engineering and applied ML](field/identity.gif)
+<a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/"><img width="100%" alt="Sandeep builds software for what’s missing. A small footballer in a number 10 shirt kicks a glowing ball into a sculpture, and the missing piece lights up red" src="field/number-10.webp"></a>
 
 **Computer Science at George Mason University · Class of 2029**  
 Looking for a Summer 2027 internship in software engineering or applied ML.
 
 **1st place, ChallengeX Fall 2026** · **3.82 GPA, Dean’s List** · **76 of 209** NYC floods found with no nearby report
 
-I build software that helps people make decisions with incomplete information, from mapping NYC floods to checking hospital claims on a phone.
+[**Open my portfolio**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [**Résumé**](show/Sandeep-Madhavarapu-Resume.pdf)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
 
-[**Résumé**](show/Sandeep-Madhavarapu-Resume.pdf)　 [**Portfolio**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [40-second film](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/motion/short-film.mp4)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
-
-## Seven letters, seven projects
-
-<a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="field/name-dark.webp">
-  <img width="100%" alt="The name SANDEEP, with a film of a different project playing inside each letter" src="field/name.webp"></picture></a>
-
-[**Fly through the name**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html). Every letter is a window onto a project. You can also [play me at chess](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/).
+It has my main projects, 22 certificates and a few things to play with. You can [ask my portfolio a question](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#ask), [try to break a project](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#break) or [play my chess engine](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/).
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html#kusi"><img width="100%" src="field/kusi.webp" alt="Kusi drawing a month of bills as falling ground"><br><strong>Kusi</strong></a><br><sub>A money app for Kenya that shows the month before it happens</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/reel.html#vela"><img width="100%" src="field/vela.webp" alt="Vela showing every charge as a boat at sea"><br><strong>Vela</strong></a><br><sub>Finds forgotten subscriptions and helps cancel them</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#kusi"><img width="100%" src="field/kusi.webp" alt="Kusi drawing a month of bills as falling ground"><br><strong>Kusi</strong></a><br><sub>A money app for Kenya that shows the month before it happens</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#vela"><img width="100%" src="field/vela.webp" alt="Vela showing every charge as a boat at sea"><br><strong>Vela</strong></a><br><sub>Finds forgotten subscriptions and helps cancel them</sub></td>
 </tr>
 </table>
 
@@ -88,18 +80,18 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 
 [![AAC Lab turning sound into frequencies, then compressing them](motion/aac.webp)](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#aac)
 
-[**View benchmark**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/5) · [Code](https://github.com/SandeepMadhavarapu/AAC/blob/2b9591ab49e7700ede36acae03ee5387c8bacc99/bench.py#L15-L43) · [Results](https://github.com/SandeepMadhavarapu/AAC/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/AAC/blob/main/engineering/decisions/01.md)
+[**View benchmark**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#aac) · [Code](https://github.com/SandeepMadhavarapu/AAC/blob/2b9591ab49e7700ede36acae03ee5387c8bacc99/bench.py#L15-L43) · [Results](https://github.com/SandeepMadhavarapu/AAC/blob/main/engineering/results.csv) · [Decision](https://github.com/SandeepMadhavarapu/AAC/blob/main/engineering/decisions/01.md)
 
 ## More work
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/12"><img width="100%" src="motion/meridian.webp" alt="Meridian in motion"><br><strong>Meridian</strong></a><br><sub>Walk through a house by scrolling</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/7"><img width="100%" src="motion/helios.webp" alt="HELIOS in motion"><br><strong>HELIOS</strong></a><br><sub>A power station for the lunar night</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#meridian"><img width="100%" src="motion/meridian.webp" alt="Meridian in motion"><br><strong>Meridian</strong></a><br><sub>Walk through a house by scrolling</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#helios"><img width="100%" src="motion/helios.webp" alt="HELIOS in motion"><br><strong>HELIOS</strong></a><br><sub>A power station for the lunar night</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/6"><img width="100%" src="motion/cup.webp" alt="WorldCup Oracle in motion"><br><strong>WorldCup Oracle</strong></a><br><sub>Tournament odds from repeated simulations</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/19"><img width="100%" src="motion/study.webp" alt="LLM efficiency study in motion"><br><strong>LLM efficiency study</strong></a><br><sub>Can small edits make a model talk longer?</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#cup"><img width="100%" src="motion/cup.webp" alt="WorldCup Oracle in motion"><br><strong>WorldCup Oracle</strong></a><br><sub>Tournament odds from repeated simulations</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#study"><img width="100%" src="motion/study.webp" alt="LLM efficiency study in motion"><br><strong>LLM efficiency study</strong></a><br><sub>Can small edits make a model talk longer?</sub></td>
 </tr>
 </table>
 
@@ -108,19 +100,19 @@ For 80 seconds of stereo audio on two CPU threads, trial quantization took **4.1
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/8"><img width="100%" src="motion/mediz.webp" alt="MediZ in motion"><br><strong>MediZ</strong></a><br><sub>Medicine guides in plain language</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/11"><img width="100%" src="motion/zuri.webp" alt="Zuri Connect Africa in motion"><br><strong>Zuri Connect Africa</strong></a><br><sub>Mobile money with a ledger behind it</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#mediz"><img width="100%" src="motion/mediz.webp" alt="MediZ in motion"><br><strong>MediZ</strong></a><br><sub>Medicine guides in plain language</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#zuri"><img width="100%" src="motion/zuri.webp" alt="Zuri Connect Africa in motion"><br><strong>Zuri Connect Africa</strong></a><br><sub>Mobile money with a ledger behind it</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/10"><img width="100%" src="motion/ihh.webp" alt="Immigrant Hall of Honor in motion"><br><strong>Immigrant Hall of Honor</strong></a><br><sub>Real records, explained line by line</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/9"><img width="100%" src="motion/radar.webp" alt="TriAgent Radar in motion"><br><strong>TriAgent Radar</strong></a><br><sub>Internships, hackathons and visa news</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#ihh"><img width="100%" src="motion/ihh.webp" alt="Immigrant Hall of Honor in motion"><br><strong>Immigrant Hall of Honor</strong></a><br><sub>Real records, explained line by line</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#radar"><img width="100%" src="motion/radar.webp" alt="TriAgent Radar in motion"><br><strong>TriAgent Radar</strong></a><br><sub>Internships, hackathons and visa news</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/15"><img width="100%" src="motion/verify.webp" alt="VerifyTech in motion"><br><strong>VerifyTech</strong></a><br><sub>A pipeline that animates tech news</sub></td>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/13"><img width="100%" src="motion/kinetic.webp" alt="Kinetic Imaging Lab in motion"><br><strong>Kinetic Imaging Lab</strong></a><br><sub>Website for a fictional imaging lab</sub></td>
+<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#verify"><img width="100%" src="motion/verify.webp" alt="VerifyTech in motion"><br><strong>VerifyTech</strong></a><br><sub>A pipeline that animates tech news</sub></td>
+<td width="50%" valign="top"><a href="https://github.com/SandeepMadhavarapu/kinetic-lab"><img width="100%" src="motion/kinetic.webp" alt="Kinetic Imaging Lab in motion"><br><strong>Kinetic Imaging Lab</strong></a><br><sub>Website for a fictional imaging lab</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/18"><img width="100%" src="motion/portfolio.webp" alt="Earlier portfolio in motion"><br><strong>Earlier portfolio</strong></a><br><sub>A compass you steer</sub></td>
+<td width="50%" valign="top"><a href="https://github.com/SandeepMadhavarapu/-Sandeep-madhavarapu-portfolio"><img width="100%" src="motion/portfolio.webp" alt="Earlier portfolio in motion"><br><strong>Earlier portfolio</strong></a><br><sub>A compass you steer</sub></td>
 <td></td>
 </tr>
 </table>
@@ -137,7 +129,7 @@ I wrote the backend and sensor code for a simulated city below ground. Four of m
 
 ### Test my work
 
-[**Break my project**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/lab/) · [Choose an engineering challenge](CHALLENGES.md) · [What went wrong](FIELD.md#failure-museum) · [How I tested it](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/passport/)
+[**Try to break it**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#break) · [What went wrong](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#wrong) · [Proof for every number](PROOF.md) · [Engineering challenges](CHALLENGES.md) · [Field notes](FIELD.md)
 
 **Recent engineering changes**
 
@@ -147,62 +139,6 @@ I wrote the backend and sensor code for a simulated city below ground. Four of m
 - 2026-12-21 · [urithi](https://github.com/SandeepMadhavarapu/urithi/commit/c0d5ae10bc9c8cd69b0eec04fa049703a34df28b) — Account for replenished slots in local container test and reject unexpected statuses
 - 2026-12-21 · [SILENCE](https://github.com/SandeepMadhavarapu/SILENCE/commit/5256e16024706c6b3f714bffe16e5043389c6c9c) — Document clean setup, test scope and Codespaces entry
 <!-- recent:end -->
-
-
-[Index of 17 projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)　 [Explore the code](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/)　 [Compare results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab)　 [Proof for every number](PROOF.md)
-
-<details>
-<summary>Explore by role and try difficult cases</summary>
-
-[Software](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#1) · [Machine learning](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#2) · [Scientific computing](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#3) · [Systems](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#4) · [Frontend](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#5)
-
-[Try synthetic edge cases](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#play/0) · [Inspect source dependencies](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/0) · [Replay commit history](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#history/0) · [Ask about the code](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/ask.html)
-
-[Research lab](FIELD.md#research-lab) · [What went wrong](FIELD.md#failure-museum) · [System diagrams](FIELD.md#engineering-x-rays) · [Project clips](FIELD.md#project-screenings) · [Contribute](CONTRIBUTE.md)
-
-</details>
-
-<details>
-<summary>Project history</summary>
-
-[Engineering journal](showcase/journal.md) · [Geography](FIELD.md#places) · [Timeline](field/timeline.md)
-
-</details>
-
-<details>
-<summary>Engineering artwork and activity</summary>
-
-[Explore the 3D portrait](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#sculpture/0)
-
-[![Artwork based on language mix and activity](field/signal.gif)](FIELD.md#digital-fingerprint)
-
-[How to read this](FIELD.md#digital-fingerprint) · [Test and benchmark reports](field/metrics.md) · [Profile health](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/audit.yml)
-
-</details>
-
-<details>
-<summary>View daily commit counts by project</summary>
-
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="showcase/network-dark.svg">
-  <img width="100%" alt="28-day activity by project. Larger nodes and faster pulses indicate more commits." src="showcase/network-light.svg"></picture>
-
-[SILENCE](https://github.com/SandeepMadhavarapu/SILENCE) · [ClaimGuard](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) · [Urithi](https://github.com/SandeepMadhavarapu/urithi) · [PathWise](https://github.com/SandeepMadhavarapu/PathWise) · [Weekly changes](showcase/journal.md)
-
-</details>
-
-<details>
-<summary>Explore the 26-week contribution skyline</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="showcase/skyline-dark.svg">
-  <img width="100%" alt="26 weeks of GitHub contributions, with one tower per day" src="showcase/skyline-light.svg">
-</picture>
-
-[Inspect individual days on the interactive skyline](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#updates)
-
-</details>
 
 <details>
 <summary>Check current builds, test runs and evaluation results</summary>

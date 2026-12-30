@@ -1,6 +1,6 @@
 # Evidence vault
 
-[Browse by role](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/) · [Compare measurements](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#lab) · [Revision archive](records/README.md) · [Reproduction logs](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/reproduce.yml)
+[See the projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#work) · [Test them](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#test) · [Revision archive](records/README.md) · [Reproduction logs](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/reproduce.yml)
 
 Results below describe the named experiment or deliverable. A workflow badge describes a separate automated check. Open the linked source to inspect its assumptions.
 
@@ -15,9 +15,9 @@ Results below describe the named experiment or deliverable. A workflow badge des
 
 Python · Geospatial analysis · Storms / sensor match / inspection ranking
 
-Review the primary sample and change the storm filter in Researcher mode.
+Change the matching radius in the [storm replay](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/).
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/0) · [Source](https://github.com/SandeepMadhavarapu/SILENCE) · [Evidence](https://github.com/SandeepMadhavarapu/SILENCE/blob/HEAD/docs/robustness.md) · [Build history](https://github.com/SandeepMadhavarapu/SILENCE/actions) · [Reproduce](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/0/run)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#silence) · [Source](https://github.com/SandeepMadhavarapu/SILENCE) · [Evidence](https://github.com/SandeepMadhavarapu/SILENCE/blob/HEAD/docs/robustness.md) · [Build history](https://github.com/SandeepMadhavarapu/SILENCE/actions)
 
 </details>
 
@@ -32,9 +32,9 @@ Review the primary sample and change the storm filter in Researcher mode.
 
 Web · iOS · Firebase AI Logic · Local OCR / masked layout / review
 
-Compare both on-device models on the same 50 pages in Researcher mode.
+Compare both on-device models on the same 50 pages in the held-out results.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/1) · [Source](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) · [Evidence](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/tree/HEAD/evaluation/heldout) · [Build history](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/actions) · [Reproduce](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/1/run)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#claims) · [Source](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon) · [Evidence](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/tree/HEAD/evaluation/heldout) · [Build history](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/actions)
 
 </details>
 
@@ -51,7 +51,7 @@ Next.js · TypeScript · PostgreSQL · Family answers / balance rules / visit pa
 
 Try an objection with both reviewers selected.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/2) · [Source](https://github.com/SandeepMadhavarapu/urithi) · [Evidence](https://github.com/SandeepMadhavarapu/urithi/blob/HEAD/README.md#test-it) · [Build history](https://github.com/SandeepMadhavarapu/urithi/actions) · [Reproduce](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/2/run)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#urithi) · [Source](https://github.com/SandeepMadhavarapu/urithi) · [Evidence](https://github.com/SandeepMadhavarapu/urithi/blob/HEAD/README.md#test-it) · [Build history](https://github.com/SandeepMadhavarapu/urithi/actions)
 
 </details>
 
@@ -68,7 +68,7 @@ TypeScript · Next.js · Timeline / dated rules / cited decisions
 
 Remove evidence or a supported jurisdiction in the playground.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/3) · [Source](https://github.com/SandeepMadhavarapu/PathWise) · [Evidence](https://github.com/SandeepMadhavarapu/PathWise/blob/HEAD/README.md#verification) · [Build history](https://github.com/SandeepMadhavarapu/PathWise/actions) · [Reproduce](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/3/run)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#path) · [Source](https://github.com/SandeepMadhavarapu/PathWise) · [Evidence](https://github.com/SandeepMadhavarapu/PathWise/blob/HEAD/README.md#verification) · [Build history](https://github.com/SandeepMadhavarapu/PathWise/actions)
 
 </details>
 
@@ -85,7 +85,7 @@ Python · Signal processing · ESP32 · Heater / two probes / diffusivity fit
 
 Compare the raw trace with the frequency-response plot in Results.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/4) · [Source](https://github.com/SandeepMadhavarapu/angstrom-lab) · [Evidence](https://github.com/SandeepMadhavarapu/angstrom-lab/blob/HEAD/README.md#results) · [Build history](https://github.com/SandeepMadhavarapu/angstrom-lab/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#heat) · [Source](https://github.com/SandeepMadhavarapu/angstrom-lab) · [Evidence](https://github.com/SandeepMadhavarapu/angstrom-lab/blob/HEAD/README.md#results) · [Build history](https://github.com/SandeepMadhavarapu/angstrom-lab/actions)
 
 </details>
 
@@ -102,7 +102,7 @@ PyTorch · DSP · Audio / transform / trial gains
 
 Run python -m pytest -q and python bench.py --streams 16 --seconds 5 after setup.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/5) · [Source](https://github.com/SandeepMadhavarapu/AAC) · [Evidence](https://github.com/SandeepMadhavarapu/AAC/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/AAC/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#aac) · [Source](https://github.com/SandeepMadhavarapu/AAC) · [Evidence](https://github.com/SandeepMadhavarapu/AAC/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/AAC/actions)
 
 </details>
 
@@ -119,7 +119,7 @@ TypeScript · Elo · Poisson · Ratings / score probabilities / tournament
 
 Use the calibration page and compare predicted probabilities with resolved results.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/6) · [Source](https://github.com/SandeepMadhavarapu/worldcup-oracle) · [Evidence](https://github.com/SandeepMadhavarapu/worldcup-oracle/blob/HEAD/docs/model-notes.md) · [Build history](https://github.com/SandeepMadhavarapu/worldcup-oracle/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#cup) · [Source](https://github.com/SandeepMadhavarapu/worldcup-oracle) · [Evidence](https://github.com/SandeepMadhavarapu/worldcup-oracle/blob/HEAD/docs/model-notes.md) · [Build history](https://github.com/SandeepMadhavarapu/worldcup-oracle/actions)
 
 </details>
 
@@ -136,7 +136,7 @@ Python · Thermal modeling · Candidate / thermal screen / requirements
 
 Inspect r5_requirements.json and run python -m unittest test_r5_worker test_r5_supervisor with project dependencies.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/7) · [Source](https://github.com/SandeepMadhavarapu/NASA_BUILD) · [Evidence](https://github.com/SandeepMadhavarapu/NASA_BUILD/blob/HEAD/r5_requirements.json) · [Build history](https://github.com/SandeepMadhavarapu/NASA_BUILD/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#helios) · [Source](https://github.com/SandeepMadhavarapu/NASA_BUILD) · [Evidence](https://github.com/SandeepMadhavarapu/NASA_BUILD/blob/HEAD/r5_requirements.json) · [Build history](https://github.com/SandeepMadhavarapu/NASA_BUILD/actions)
 
 </details>
 
@@ -153,7 +153,7 @@ Mobile web · React · Clinician / guide link / reader
 
 Compare the patient view and clinician workspace linked in the README.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/8) · [Source](https://github.com/SandeepMadhavarapu/impiricus) · [Evidence](https://github.com/SandeepMadhavarapu/impiricus/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/impiricus/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#mediz) · [Source](https://github.com/SandeepMadhavarapu/impiricus) · [Evidence](https://github.com/SandeepMadhavarapu/impiricus/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/impiricus/actions)
 
 </details>
 
@@ -170,7 +170,7 @@ TypeScript · Next.js · Sources / categories / original listing
 
 Switch categories and compare a listing with its original source.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/9) · [Public case study](RADAR.md)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#radar) · [Public case study](RADAR.md)
 
 </details>
 
@@ -187,7 +187,7 @@ WordPress · Node.js · Sources / content review / handover
 
 Inspect handover/ and run node qa/integrity.mjs .
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/10) · [Source](https://github.com/SandeepMadhavarapu/ihh-proof-of-arrival) · [Evidence](https://github.com/SandeepMadhavarapu/ihh-proof-of-arrival/tree/HEAD/handover) · [Build history](https://github.com/SandeepMadhavarapu/ihh-proof-of-arrival/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#ihh) · [Source](https://github.com/SandeepMadhavarapu/ihh-proof-of-arrival) · [Evidence](https://github.com/SandeepMadhavarapu/ihh-proof-of-arrival/tree/HEAD/handover) · [Build history](https://github.com/SandeepMadhavarapu/ihh-proof-of-arrival/actions)
 
 </details>
 
@@ -204,7 +204,7 @@ React · Supabase · Request / server decision / ledger
 
 Follow the repository setup and inspect the documented payment flow.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/11) · [Source](https://github.com/SandeepMadhavarapu/zuri-connect-africa) · [Evidence](https://github.com/SandeepMadhavarapu/zuri-connect-africa/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/zuri-connect-africa/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#zuri) · [Source](https://github.com/SandeepMadhavarapu/zuri-connect-africa) · [Evidence](https://github.com/SandeepMadhavarapu/zuri-connect-africa/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/zuri-connect-africa/actions)
 
 </details>
 
@@ -221,7 +221,7 @@ Canvas · JavaScript · Scroll / camera / house
 
 Open index.html and run node tools/scroll-audit.js after setup.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/12) · [Source](https://github.com/SandeepMadhavarapu/demo-website) · [Evidence](https://github.com/SandeepMadhavarapu/demo-website/blob/HEAD/index.html) · [Build history](https://github.com/SandeepMadhavarapu/demo-website/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#meridian) · [Source](https://github.com/SandeepMadhavarapu/demo-website) · [Evidence](https://github.com/SandeepMadhavarapu/demo-website/blob/HEAD/index.html) · [Build history](https://github.com/SandeepMadhavarapu/demo-website/actions)
 
 </details>
 
@@ -238,7 +238,7 @@ HTML · CSS · JavaScript · Programs / people / example papers
 
 Open index.html and follow a sample publication.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/13) · [Source](https://github.com/SandeepMadhavarapu/kinetic-lab) · [Evidence](https://github.com/SandeepMadhavarapu/kinetic-lab/blob/HEAD/index.html) · [Build history](https://github.com/SandeepMadhavarapu/kinetic-lab/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#work) · [Source](https://github.com/SandeepMadhavarapu/kinetic-lab) · [Evidence](https://github.com/SandeepMadhavarapu/kinetic-lab/blob/HEAD/index.html) · [Build history](https://github.com/SandeepMadhavarapu/kinetic-lab/actions)
 
 </details>
 
@@ -255,7 +255,7 @@ Java · ANSI · Depth-first generation / A-star / path
 
 Run javac *.java and java Main from the source directory.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/14) · [Source](https://github.com/SandeepMadhavarapu/MazeRunner) · [Evidence](https://github.com/SandeepMadhavarapu/MazeRunner/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/MazeRunner/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#work) · [Source](https://github.com/SandeepMadhavarapu/MazeRunner) · [Evidence](https://github.com/SandeepMadhavarapu/MazeRunner/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/MazeRunner/actions)
 
 </details>
 
@@ -272,7 +272,7 @@ Python · Media automation · Story / fact check / human review
 
 Read the local workflow and review a story offline.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/15) · [Source](https://github.com/SandeepMadhavarapu/TechVideos) · [Evidence](https://github.com/SandeepMadhavarapu/TechVideos/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/TechVideos/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#verify) · [Source](https://github.com/SandeepMadhavarapu/TechVideos) · [Evidence](https://github.com/SandeepMadhavarapu/TechVideos/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/TechVideos/actions)
 
 </details>
 
@@ -289,7 +289,7 @@ Object-oriented programming · Catalog / borrower / loan
 
 Follow the example usage in the README.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/16) · [Source](https://github.com/SandeepMadhavarapu/library-management-system-) · [Evidence](https://github.com/SandeepMadhavarapu/library-management-system-/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/library-management-system-/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#work) · [Source](https://github.com/SandeepMadhavarapu/library-management-system-) · [Evidence](https://github.com/SandeepMadhavarapu/library-management-system-/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/library-management-system-/actions)
 
 </details>
 
@@ -306,7 +306,7 @@ Python · Input / algorithm / result
 
 Choose a utility from the README and reproduce its example.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/17) · [Source](https://github.com/SandeepMadhavarapu/Python-Projects) · [Evidence](https://github.com/SandeepMadhavarapu/Python-Projects/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/Python-Projects/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#work) · [Source](https://github.com/SandeepMadhavarapu/Python-Projects) · [Evidence](https://github.com/SandeepMadhavarapu/Python-Projects/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/Python-Projects/actions)
 
 </details>
 
@@ -323,7 +323,7 @@ HTML · CSS · JavaScript · Dial / time / palette
 
 Open the introduction locally.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/18) · [Source](https://github.com/SandeepMadhavarapu/-Sandeep-madhavarapu-portfolio) · [Evidence](https://github.com/SandeepMadhavarapu/-Sandeep-madhavarapu-portfolio/blob/HEAD/index.html) · [Build history](https://github.com/SandeepMadhavarapu/-Sandeep-madhavarapu-portfolio/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#work) · [Source](https://github.com/SandeepMadhavarapu/-Sandeep-madhavarapu-portfolio) · [Evidence](https://github.com/SandeepMadhavarapu/-Sandeep-madhavarapu-portfolio/blob/HEAD/index.html) · [Build history](https://github.com/SandeepMadhavarapu/-Sandeep-madhavarapu-portfolio/actions)
 
 </details>
 
@@ -340,6 +340,6 @@ Python · ML · Research question / evaluation / limits
 
 Read the scope and limitations before interpreting results.
 
-[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/19) · [Source](https://github.com/SandeepMadhavarapu/llm_efficiency_attack) · [Evidence](https://github.com/SandeepMadhavarapu/llm_efficiency_attack/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/llm_efficiency_attack/actions)
+[Project highlight](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#study) · [Source](https://github.com/SandeepMadhavarapu/llm_efficiency_attack) · [Evidence](https://github.com/SandeepMadhavarapu/llm_efficiency_attack/blob/HEAD/README.md) · [Build history](https://github.com/SandeepMadhavarapu/llm_efficiency_attack/actions)
 
 </details>
