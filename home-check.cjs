@@ -29,8 +29,13 @@ const limit=setTimeout(()=>{console.error('Homepage check ran out of time');chro
  assert.deepEqual(await p.run("(async()=>{const u=new Set([...document.querySelectorAll('a[href],img[src],video[src],video[poster],source[src]')].flatMap(e=>[e.href,e.src,e.poster]).filter(x=>typeof x==='string'&&x.startsWith(location.origin)).map(x=>x.split('#')[0])),bad=[];for(const x of u)if(!(await fetch(x,{method:'HEAD'})).ok)bad.push(x);return bad})()"),[],'missing files')
  // Ask my code answers from the index, admits when it can't, and links every line
  await p.run("document.querySelector('#ask').scrollIntoView()");await p.until("document.querySelectorAll('#ao li a').length>0",'search')
- for(let i=0;i<5;i++){await p.run(`document.querySelectorAll('.eg button')[${i}].click()`);assert(await p.run("[...document.querySelectorAll('#ao a')].length>0&&[...document.querySelectorAll('#ao a')].every(a=>a.href.startsWith('https://github.com/SandeepMadhavarapu/'))"),'example question '+i)}
+ for(let i=0;i<5;i++){await p.run(`document.querySelectorAll('.eg button')[${i}].click()`);assert(await p.run("[...document.querySelectorAll('#ao a')].length>0&&[...document.querySelectorAll('#ao a')].every(a=>a.href.startsWith('https://github.com/SandeepMadhavarapu/')||a.getAttribute('href')[0]==='#'&&document.querySelector(a.getAttribute('href')))"),'example question '+i)}
  await p.run("document.querySelector('#aq').value='xyzzyxyzzy';document.querySelector('#ask form').requestSubmit()");assert.equal(await p.run("document.querySelectorAll('#ao li').length"),0)
+ // Pressing Ask always changes something, everyday questions are answered, and every figure in those answers is on the page
+ const ask=q=>p.run(`(()=>{document.querySelector('#aq').value=${JSON.stringify(q)};document.querySelector('#ask .btn').click();return document.querySelector('#as').textContent+' '+document.querySelector('#ao').textContent})()`)
+ assert.notEqual(await ask('What is your GPA?'),await ask('What is your GPA?'));assert.match(await ask(''),/Type a question/)
+ for(const [q,a] of [['What is your GPA?',/3\.82/],['Are you looking for an internship?',/Summer 2027/],['Do you play football?',/captain/],['What is Kusi?',/M-PESA/],['What are the limits of ClaimGuard?',/misread 5/]])assert.match(await ask(q),a,q)
+ assert.deepEqual(await p.run("import('./show/ask.js').then(({page})=>{const c=document.body.cloneNode(true);c.querySelector('#ask').remove();const t=c.textContent;return page.filter(([,x,id])=>!document.getElementById(id)||(x.match(/\\d[\\d.,]*\\d/g)||[]).some(n=>!t.includes(n))).map(r=>r[1])})"),[])
  for(let i=0;i<6;i++)assert(await p.run(`(()=>{document.querySelectorAll('.pick button')[${i}].click();const a=document.querySelector('#break .a').textContent;document.querySelector('#break .btn').click();return a!==document.querySelector('#break .a').textContent})()`),'break '+i)
  await p.close()
  // The opening moves, every sculpture can be chosen, and it stops when asked

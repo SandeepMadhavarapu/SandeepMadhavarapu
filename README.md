@@ -7,7 +7,7 @@ Looking for a Summer 2027 internship in software engineering or applied ML.
 
 [**Open my portfolio**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/)　 [**Résumé**](show/Sandeep-Madhavarapu-Resume.pdf)　 [LinkedIn](https://www.linkedin.com/in/sandeep-madhavarapu/)
 
-It has my main projects, 22 certificates and a few things to play with. You can [ask my code a question](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#ask), [try to break a project](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#break) or [play my chess engine](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/).
+It has my main projects, 22 certificates and a few things to play with. You can [ask my portfolio a question](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#ask), [try to break a project](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/#break) or [play my chess engine](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/chess/).
 
 <table>
 <tr>
