@@ -22,11 +22,18 @@ const limit=setTimeout(()=>{console.error('Homepage check ran out of time');chro
  const p=await open('')
  await p.until("window.blocks?.still||document.querySelector('.still,#still')",'opening')
  for(const [w,h] of [[320,640],[360,740],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900]]){await p.size(w,h);await sleep(120);assert(await p.run('document.documentElement.scrollWidth<=innerWidth'),'sideways scroll at '+w)}
- for(const a of ['work','silence','claims','urithi','path','heat','aac','kusi','vela','night','hollow','cup','helios','mediz','radar','ihh','zuri','meridian','city','test','ask','break','wrong','certificates','outside','contact'])assert(await p.run(`!!document.getElementById('${a}')`),'missing #'+a)
+ for(const a of ['work','silence','claims','urithi','path','heat','aac','kusi','vela','night','hollow','cup','helios','mediz','radar','ihh','zuri','meridian','city','match','fit','test','ask','break','wrong','certificates','outside','contact'])assert(await p.run(`!!document.getElementById('${a}')`),'missing #'+a)
  assert.equal(await p.run("document.querySelectorAll('h1').length"),1)
  assert.equal(await p.run("document.querySelectorAll('img:not([alt])').length"),0)
  assert.deepEqual(await p.run("[...document.querySelectorAll('a[href^=\"#\"]')].map(a=>a.getAttribute('href')).filter(h=>h.length>1&&!document.querySelector(h))"),[],'broken page links')
  assert.deepEqual(await p.run("(async()=>{const u=new Set([...document.querySelectorAll('a[href],img[src],video[src],video[poster],source[src]')].flatMap(e=>[e.href,e.src,e.poster]).filter(x=>typeof x==='string'&&x.startsWith(location.origin)).map(x=>x.split('#')[0])),bad=[];for(const x of u)if(!(await fetch(x,{method:'HEAD'})).ok)bad.push(x);return bad})()"),[],'missing files')
+ // The job match lines up a post, links every yes to proof, counts fairly and says when a role doesn't fit
+ await p.run("document.querySelector('#match').scrollIntoView()");await p.until('window.fit?.result?.items.length>5','job match')
+ const post=t=>p.run(`(()=>{const b=document.querySelector('#fit textarea');b.value=${JSON.stringify(t)};b.dispatchEvent(new InputEvent('input',{inputType:'insertFromPaste'}));return 1})()`)
+ for(let i=1;i<4;i++){await p.run(`document.querySelectorAll('#fit .pre button')[${i}].click()`);assert(await p.run("fit.result.items.every(i=>i.status==='no'||i.href&&(i.href[0]!=='#'||document.querySelector(i.href)))&&document.querySelectorAll('.glow mark').length===fit.result.spans.length&&document.querySelector('.glow').textContent.trim()===document.querySelector('#fit textarea').value.trim()"),'sample post '+i)}
+ await post('Backend Intern, Summer 2027\nPython, Go or Rust. Kubernetes. PhD required.');await p.until('fit.result.items.some(i=>i.name==="Kubernetes")','pasted post')
+ assert.deepEqual(await p.run('[fit.result.shown,fit.result.total,fit.result.blockers]'),[4,6,['Graduate degree']]);assert.match(await p.run("document.querySelector('#fit .note').textContent"),/Graduate degree/);assert.match(await p.run('fit.summary()'),/Not yet: .*Kubernetes/)
+ await post('');await p.until("/Paste a job post/.test(document.querySelector('#fit .sum').textContent)",'empty post')
  // Ask my code answers from the index, admits when it can't, and links every line
  await p.run("document.querySelector('#ask').scrollIntoView()");await p.until("document.querySelectorAll('#ao li a').length>0",'search')
  for(let i=0;i<5;i++){await p.run(`document.querySelectorAll('.eg button')[${i}].click()`);assert(await p.run("[...document.querySelectorAll('#ao a')].length>0&&[...document.querySelectorAll('#ao a')].every(a=>a.href.startsWith('https://github.com/SandeepMadhavarapu/')||a.getAttribute('href')[0]==='#'&&document.querySelector(a.getAttribute('href')))"),'example question '+i)}
@@ -48,5 +55,5 @@ const limit=setTimeout(()=>{console.error('Homepage check ran out of time');chro
  // Old links still arrive
  for(const [from,to] of [['reel.html','#work'],['reel.html#kusi','#kusi'],['atlas/','#work'],['atlas/#0/8','#mediz'],['atlas/#0/15','#verify'],['atlas/#lab','#test'],['passport/','#test'],['lab/#urithi','#break'],['os/#engineer/0','#test'],['ask.html','#ask']]){const r=await open(from);await r.until(`location.hash==='${to}'&&!/reel|atlas|passport|lab|os\\/|ask/.test(location.pathname)&&!!document.querySelector('${to}')`,from);await r.close()}
  assert.deepEqual(errors,[])
- console.log('Homepage verified: eight widths, every page link and file, eight sculptures, pause, search, break tests, chess, old links')
+ console.log('Homepage verified: eight widths, every page link and file, eight sculptures, pause, job match, search, break tests, chess, old links')
 })().then(()=>0,e=>{console.error(e);return 1}).then(async code=>{clearTimeout(limit);await send('Browser.close').catch(()=>{});await sleep(400);try{fs.rmSync(dir,{recursive:true,force:true,maxRetries:3})}catch{}process.exit(code)})

@@ -3,14 +3,17 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '31 13 * * *'
-  push:
+  # After a merge, wait until the new page is published before checking it
+  workflow_run:
+    workflows: [Portfolio]
+    types: [completed]
     branches: [main]
-    paths: ['.github/workflows/audit.yml','engineering/recent.cjs','metrics.cjs','audit.cjs','FIELD.md','README.md']
 concurrency: profile-health
 permissions:
   contents: read
 jobs:
   evidence:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -29,7 +32,7 @@ jobs:
           git diff --cached --quiet || (git commit -m 'Refresh published engineering measurements' && git pull --rebase && git push)
   monitor:
     needs: evidence
-    if: always()
+    if: always() && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
