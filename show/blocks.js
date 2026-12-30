@@ -170,8 +170,8 @@ export function mount(cv, { calm = false, onscene = () => {}, data = 'show/flood
   function place() { if (act) return; act = { x: S[0] * K, y: S[1] * K, z: 1, hd: .9, ph: 0, a: POSE.stand(0), body: null }; ball = { m: 'in', p: [...gc], r: shift(0, 0, 0), s: 0 } }
   // One goal: collect the ball, dribble round, strike, celebrate. Times are seconds after the shape begins to change.
   function play(was, first) {
-    place(); hit = -1; const e = small ? .62 : 1, here = first ? pos([4, -46]) : [act.x, act.y]; if (first) { act.x = here[0]; act.y = here[1] }
-    const pts = first ? [here, pos([-2 * e, -24]), pos([-4 * e, -9]), pos([0, 0])] : [here, pos([13 * e, -10]), pos([7 * e, -18]), pos([-5 * e, -13]), pos([0, 0])], c = []
+    place(); hit = -1; const e = small ? .62 : 1, here = first ? pos(small ? [-58, 3] : [4, -46]) : [act.x, act.y]; if (first) { act.x = here[0]; act.y = here[1] }
+    const pts = first && small ? [here, pos([-34, -7]), pos([-14, -9]), pos([0, 0])] : first ? [here, pos([-2 * e, -24]), pos([-4 * e, -9]), pos([0, 0])] : [here, pos([13 * e, -10 * e]), pos([7 * e, -18 * e]), pos([-5 * e, -13 * e]), pos([0, 0])], c = []
     for (let i = 0; i < pts.length - 1; i++) { const a = pts[Math.max(0, i - 1)], b = pts[i], d = pts[i + 1], f = pts[Math.min(pts.length - 1, i + 2)]; for (let j = 0; j < 14; j++) { const t = j / 14, q = k => .5 * (2 * b[k] + (d[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * d[k] - f[k]) * t * t + (3 * b[k] - a[k] - 3 * d[k] + f[k]) * t * t * t); c.push([q(0), q(1)]) } } c.push(pts.at(-1))
     const L = [0]; for (let i = 1; i < c.length; i++) L.push(L[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1])); const len = L.at(-1), go = first ? .1 : .25, run = len / K / 37
     path = { c, L, len, go, kick: go + run + .02, meet: first ? 0 : Math.min(.95, go + run * .55) }; path.end = path.kick + .3; path.goal = path.end + .4
